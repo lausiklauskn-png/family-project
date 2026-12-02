@@ -1779,3 +1779,18 @@ Karte mehr an der Grenze; jetzt wird die Ursache gemessen: `FP_MARKT_BLAETTERN.l
 PAAR fiel unter dem Nachbarnamen derselben Zusicherung („unten links neben Melden"). Danach **13 · 0 · 0 · 0**.
 
 Cache **v188 → v189**, `ASSET_V` und alle `?v=` mitgezogen. ⚠ Am Handy nicht gesehen.
+
+## 🏢 Familienbüro im Regal · Spezial-Text aufgefrischt (Klaus 2026-12-02)
+
+Klaus: *„Zu 1 ja. Text und Bild auffrischen."* (Brief `Familienbuero-Pro/docs/BRIEF_SITZUNG_2026-12-03_OFFENE-PUNKTE.md`)
+- Eintrag **`eigen-familienbuero`** (`…/Familienbuero-Pro/`, Symbol `icons/document-512.png`), Kategorie „Büro", hinten vor der Marke,
+  mit `vorstellung` und `besonders`, ohne Gedankenstrich. Dieselbe Kennung in PWA Toolpoint (dort PR #207). Kein Messziel, keine Reihe:
+  der Markt-Lauf misst ab der nächsten Nacht.
+- Spezial-Karte `familienbuero-pro`: Text mit Spracheingabe und Co-Pilot. **Das Bild blieb:** `familienbuero-pro.png` ist das heutige
+  Zeichen, nur auf 128 px verkleinert.
+- `statische-listen` (markt.html 39), `detailseiten`, `sitemap-bauen` (53). Cache **v189 → v190**, `ASSET_V` und alle `?v=`.
+- Gemessen: alle 54 `tests/smoke_*.mjs` (Browser über `PW_CHROMIUM=/opt/pw-browsers/chromium`; ohne die Angabe sucht Playwright hier
+  `chromium-1194` und 23 Proben laufen gar nicht erst) — 51 mit Rückgabe 0.
+- ⚠ **Befund, auf `main` genauso rot, nicht von dieser Arbeit:** `smoke_knoepfe` (wartet auf `#fpReload`), `smoke_start` (`#themeBtn`),
+  `smoke_uebersetzung` (`#langBtn`). Seit dem ☰-Kopf-Menü (2026-11-28) liegen diese Knöpfe zugeklappt im Menü; die drei Proben öffnen es
+  nicht. Am Stand `origin/main` nachgefahren, gleiche Zeilen. Abhilfe: in den drei Proben vorher `#kopfMenue` öffnen — nicht hier gebaut.

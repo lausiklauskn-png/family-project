@@ -870,6 +870,26 @@ window.FP_LISTINGS = [
     "category": "Büro",
     "own": true
   },
+  {
+    "label": "Familienbüro",
+    "anchorId": "eigen-familienbuero",
+    "text": "Büropaket für zu Hause: Briefe, Tabellen und Folien öffnen, bearbeiten und speichern. Mit den Editoren von ONLYOFFICE, ganz auf dem Gerät, ohne Konto und ohne Server. PDF bearbeitbar öffnen, Diktieren per Spracheingabe, Workflow PDF zum Scannen und Ausfüllen dabei. Co-Pilot mit KI über den eigenen Schlüssel: verdeckt Namen und Anschriften, bevor etwas hinausgeht, und schlägt nur vor. Quelltext offen (AGPL). Textverarbeitung, Tabellenkalkulation, Präsentation, docx, xlsx, pptx, PDF.",
+    "text_en": "An office suite for home: open, edit and save letters, spreadsheets and slides. With the ONLYOFFICE editors, entirely on the device, with no account and no server. Open PDFs as editable documents, dictate by voice, Workflow PDF for scanning and filling in included. An AI co-pilot using your own key: it hides names and addresses before anything leaves the device, and only makes suggestions. Open source (AGPL). Word processing, spreadsheets, presentations, docx, xlsx, pptx, PDF.",
+    "vorstellung": [
+      "Für alle, die Briefe, Tabellen und Folien zu Hause bearbeiten",
+      "Öffnet und speichert docx, xlsx und pptx",
+      "PDF bearbeitbar öffnen, Scannen mit Workflow PDF",
+      "Diktieren per Spracheingabe",
+      "Co-Pilot mit KI über den eigenen Schlüssel",
+      "Auf dem Gerät, ohne Konto und ohne Server"
+    ],
+    "besonders": "Der Co-Pilot verdeckt Namen und Anschriften, bevor etwas zur KI geht, und ändert nichts ohne deinen Tipp.",
+    "by": "@klaus",
+    "url": "https://lausiklauskn-png.github.io/Familienbuero-Pro/",
+    "img": "https://lausiklauskn-png.github.io/Familienbuero-Pro/icons/document-512.png",
+    "category": "Büro",
+    "own": true
+  },
   // FP_LISTINGS_INSERT_HERE — freigabe.php fügt freigegebene Einträge hier ein
   // (davor, mit abschließendem Komma). Die Marke NICHT entfernen.
 ];
