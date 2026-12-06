@@ -21,6 +21,20 @@ die nächste Seite von vornherein gebaut wird.
 
 <!-- forschung:auto -->
 
+### 2026-11-30 · Sage-Protokol
+
+<https://lausiklauskn-png.github.io/Sage-Protokol/> · Quelle der Zahlen: Google PageSpeed Insights
+
+- **Leistung 63 → 100** (↑ 37, am 2026-12-06 noch 100)
+
+> Gesehen am 2026-11-30, **bestätigt durch die Messung vom 2026-12-06**. Ein Sprung allein macht keinen Eintrag mehr — er muss die nächste Messung überstehen (Klaus 2026-08-06, siehe `LEHREN.md` Lehre 6c).
+- Beanstandung weg: leistung: Erzwungener dynamischer Umbruch
+- Beanstandung weg: leistung: Total Blocking Time
+- Beanstandung neu: leistung: CSS komprimieren
+- Beanstandung neu: leistung: Effiziente Verweildauer im Cache verwenden
+
+**Warum:** _(noch nicht eingetragen)_
+
 ### 2026-11-05 · Jasons-Tresor
 
 <https://lausiklauskn-png.github.io/Jasons-Tresor/> · Quelle der Zahlen: Google PageSpeed Insights
