@@ -1794,3 +1794,5 @@ Klaus: *„Zu 1 ja. Text und Bild auffrischen."* (Brief `Familienbuero-Pro/docs/
 - ⚠ **Befund, auf `main` genauso rot, nicht von dieser Arbeit:** `smoke_knoepfe` (wartet auf `#fpReload`), `smoke_start` (`#themeBtn`),
   `smoke_uebersetzung` (`#langBtn`). Seit dem ☰-Kopf-Menü (2026-11-28) liegen diese Knöpfe zugeklappt im Menü; die drei Proben öffnen es
   nicht. Am Stand `origin/main` nachgefahren, gleiche Zeilen. Abhilfe: in den drei Proben vorher `#kopfMenue` öffnen — nicht hier gebaut.
+
+**Windows-Hinweis (Klaus 2026-12-07):** Sobald ein Windows-Installer bereitliegt, steht oben auf der Spezial-Seite einmal der Satz, dass Windows beim ersten Start warnt (nicht signiert) und wie man trotzdem startet („Weitere Informationen“ → „Trotzdem ausführen“). `assets/spezial-seite.js` (`winHin`, `[data-sp-win-hin]`), byte-gleich in PWA Toolpoint. Cache v191. ⚠ Ohne eigenen Wächter (benannt).

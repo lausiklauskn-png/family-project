@@ -14,6 +14,7 @@
       ok: "✓ Freigeschaltet für {n}", nichtfrei: "nicht in deinem Passkey", ohne: "Noch keinen Passkey? Du bekommst ihn vom Anbieter als Link oder QR-Code. Ein Tipp darauf öffnet diese Seite freigeschaltet, du musst nichts abtippen.",
       android: "Android (APK)", windows: "Windows (Installer)", keine: "noch keine Datei", holt: "Link wird geholt …",
       offline: "Der Server antwortet gerade nicht. Bitte später noch einmal.", fassung: "Fassung",
+      winHin: "Windows warnt beim ersten Start („Der Computer wurde durch Windows geschützt“), weil der Installer noch nicht signiert ist. Tippe auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.",
       zuTitel: "🔒 Dein Passkey ist mit einem Code verschlossen.", zuHin: "Gib den Code ein, den du getrennt bekommen hast (z. B. am Telefon).",
       zuFeld: "Code, z. B. K7M4-P9XR", zuOeffnen: "Öffnen", zuLaeuft: "Wird geöffnet …", zuFalsch: "Der Code passt nicht. Bitte noch einmal genau eingeben.",
       warum: { form: "Das ist kein Passkey dieser Seite. Er beginnt mit „{p}.“ — bitte genau so einfügen, wie du ihn bekommen hast.",
@@ -30,6 +31,7 @@
       ok: "✓ Unlocked for {n}", nichtfrei: "not in your passkey", ohne: "No passkey yet? You get it from the provider as a link or QR code. Tapping it opens this page unlocked, nothing to type.",
       android: "Android (APK)", windows: "Windows (installer)", keine: "no file yet", holt: "Fetching link …",
       offline: "The server is not answering right now. Please try again later.", fassung: "Version",
+      winHin: "Windows warns on the first start („Windows protected your PC“) because the installer is not signed yet. Choose „More info“ and then „Run anyway“.",
       zuTitel: "🔒 Your passkey is locked with a code.", zuHin: "Enter the code you received separately (e.g. by phone).",
       zuFeld: "Code, e.g. K7M4-P9XR", zuOeffnen: "Open", zuLaeuft: "Opening …", zuFalsch: "The code does not fit. Please enter it again exactly.",
       warum: { form: "This is not a passkey for this site. It starts with “{p}.” — please paste it exactly as you received it.",
@@ -74,7 +76,9 @@
   function zeichne() {
     var stand = {}; (KATALOG.apps || []).forEach(function (a) { stand[a.id] = a; });
     // „bald“: die nächsten Pro-Fassungen erscheinen erst, wenn der Server eine Datei für sie hat.
-    el.liste.innerHTML = (C.apps || []).filter(function (a) { var s = stand[a.id]; return !a.bald || (s && (s.android || s.windows)); }).map(function (a) {
+    // Ein Hinweis für die ganze Seite, sobald es einen Windows-Installer gibt (Klaus 2026-12-07: die Installer sind nicht signiert).
+    var mitWindows = (C.apps || []).some(function (a) { return stand[a.id] && stand[a.id].windows; });
+    el.liste.innerHTML = (mitWindows ? '<p class="sp-win-hin" data-sp-win-hin>🪟 ' + esc(t("winHin")) + "</p>" : "") + (C.apps || []).filter(function (a) { var s = stand[a.id]; return !a.bald || (s && (s.android || s.windows)); }).map(function (a) {
       var s = stand[a.id] || {}, frei = FREI && FREI.indexOf(a.id) >= 0;
       var knoepfe = ["android", "windows"].map(function (art) {
         var d = s[art];
