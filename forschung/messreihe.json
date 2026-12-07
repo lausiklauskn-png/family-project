@@ -5265,7 +5265,7 @@
     },
     {
      "von": "2026-11-05",
-     "bis": "2026-11-30",
+     "bis": "2026-12-07",
      "leistung": 83,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -6081,6 +6081,25 @@
      "von": "2026-12-06",
      "bis": "2026-12-06",
      "leistung": 73,
+     "bedienbarkeit": 94,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Berührungszielbereiche haben eine unzureichende Größe oder einen unzureichenden Abstand.",
+      "bedienbarkeit: Dokument hat keine Hauptmarkierung.",
+      "gute_praxis: Fehlende Quellzuordnungen für große eigene JavaScript-Dateien",
+      "leistung: JavaScript komprimieren",
+      "leistung: Reduziere nicht verwendete CSS",
+      "leistung: Reduziere nicht verwendetes JavaScript"
+     ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 74,
      "bedienbarkeit": 94,
      "gute_praxis": 100,
      "auffindbarkeit": 100,
@@ -12954,27 +12973,26 @@
       "leistung: Reduziere nicht verwendete CSS",
       "leistung: Reduziere nicht verwendetes JavaScript"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 96,
+     "bedienbarkeit": 97,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "bedienbarkeit: Links sind durch Farbe erkennbar.",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: Erzwungener dynamischer Umbruch",
+      "leistung: JavaScript komprimieren"
+     ]
     }
-   ],
-   "verdacht": {
-    "gesehen": "2026-12-06",
-    "sprung": [
-     {
-      "k": "leistung",
-      "alt": 98,
-      "neu": 78,
-      "d": -20
-     }
-    ],
-    "weg": [
-     "leistung: CSS komprimieren"
-    ],
-    "dazu": [
-     "leistung: Reduziere nicht verwendete CSS"
-    ],
-    "quelle": "google",
-    "quellwechsel": null
-   }
+   ]
   },
   "eigen-family-projekt": {
    "name": "family-projekt.de (Start)",
@@ -14328,7 +14346,7 @@
     },
     {
      "von": "2026-12-06",
-     "bis": "2026-12-06",
+     "bis": "2026-12-07",
      "leistung": 81,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -15504,6 +15522,23 @@
       "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
       "leistung: JavaScript komprimieren",
       "leistung: Reduziere nicht verwendete CSS",
+      "leistung: Reduziere nicht verwendetes JavaScript"
+     ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 87,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "leistung: CSS komprimieren",
+      "leistung: JavaScript komprimieren",
       "leistung: Reduziere nicht verwendetes JavaScript"
      ]
     }
@@ -17647,7 +17682,7 @@
     },
     {
      "von": "2026-10-31",
-     "bis": "2026-11-30",
+     "bis": "2026-12-07",
      "leistung": 91,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -17973,7 +18008,7 @@
     },
     {
      "von": "2026-11-30",
-     "bis": "2026-11-30",
+     "bis": "2026-12-07",
      "leistung": 100,
      "bedienbarkeit": 93,
      "gute_praxis": 100,
@@ -20506,6 +20541,23 @@
       "leistung: Erzwungener dynamischer Umbruch",
       "leistung: Netzwerkabhängigkeitsbaum"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 99,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "computer",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: Erzwungener dynamischer Umbruch",
+      "leistung: Netzwerkabhängigkeitsbaum"
+     ]
     }
    ]
   },
@@ -21723,7 +21775,7 @@
     },
     {
      "von": "2026-12-06",
-     "bis": "2026-12-06",
+     "bis": "2026-12-07",
      "leistung": 99,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -23261,6 +23313,23 @@
       "leistung: Effiziente Verweildauer im Cache verwenden",
       "leistung: JavaScript komprimieren",
       "leistung: Reduziere nicht verwendetes JavaScript"
+     ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 100,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "computer",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "leistung: Anfragen zum Blockieren des Renderings",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: Netzwerkabhängigkeitsbaum"
      ]
     }
    ]
@@ -25189,6 +25258,24 @@
       "leistung: Erzwungener dynamischer Umbruch",
       "leistung: Netzwerkabhängigkeitsbaum"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 98,
+     "bedienbarkeit": 94,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Dokument hat keine Hauptmarkierung.",
+      "bedienbarkeit: Links sind durch Farbe erkennbar.",
+      "leistung: Anfragen zum Blockieren des Renderings",
+      "leistung: Erzwungener dynamischer Umbruch",
+      "leistung: Netzwerkabhängigkeitsbaum"
+     ]
     }
    ]
   },
@@ -26340,6 +26427,23 @@
       "leistung: Effiziente Verweildauer im Cache verwenden",
       "leistung: Reduziere nicht verwendete CSS"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 98,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "leistung: CSS komprimieren",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: Reduziere nicht verwendete CSS"
+     ]
     }
    ]
   },
@@ -26825,7 +26929,7 @@
     },
     {
      "von": "2026-12-05",
-     "bis": "2026-12-06",
+     "bis": "2026-12-07",
      "leistung": 100,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -27154,7 +27258,7 @@
     },
     {
      "von": "2026-12-06",
-     "bis": "2026-12-06",
+     "bis": "2026-12-07",
      "leistung": 97,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -27866,7 +27970,7 @@
     },
     {
      "von": "2026-11-28",
-     "bis": "2026-11-30",
+     "bis": "2026-12-07",
      "leistung": 98,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -28830,7 +28934,7 @@
     },
     {
      "von": "2026-12-06",
-     "bis": "2026-12-06",
+     "bis": "2026-12-07",
      "leistung": 78,
      "bedienbarkeit": 100,
      "gute_praxis": 100,
@@ -29583,6 +29687,23 @@
       "leistung: Umfangreiche Layoutverschiebungen vermeiden",
       "leistung: Verursacher von Layout Shifts"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 80,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "computer",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "leistung: Erzwungener dynamischer Umbruch",
+      "leistung: Netzwerkabhängigkeitsbaum",
+      "leistung: Verursacher von Layout Shifts"
+     ]
     }
    ]
   },
@@ -29827,6 +29948,23 @@
       "leistung: Reduziere nicht verwendete CSS",
       "leistung: Reduziere nicht verwendetes JavaScript"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 82,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "gute_praxis: Fehlende Quellzuordnungen für große eigene JavaScript-Dateien",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: JavaScript komprimieren",
+      "leistung: Reduziere nicht verwendetes JavaScript"
+     ]
     }
    ]
   },
@@ -30046,6 +30184,24 @@
       "leistung: Bildübermittlung verbessern",
       "leistung: Effiziente Verweildauer im Cache verwenden",
       "leistung: Erzwungener dynamischer Umbruch"
+     ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 100,
+     "bedienbarkeit": 96,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "bedienbarkeit: Das Kontrastverhältnis von Hintergrund- und Vordergrundfarben ist nicht ausreichend.",
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "leistung: Bildübermittlung verbessern",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: LCP-Anfrageerkennung"
      ]
     }
    ]
@@ -30967,6 +31123,22 @@
       "leistung: JavaScript komprimieren",
       "leistung: Reduziere nicht verwendetes JavaScript"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 93,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: JavaScript komprimieren",
+      "leistung: Reduziere nicht verwendetes JavaScript"
+     ]
     }
    ]
   },
@@ -31390,8 +31562,42 @@
       "leistung: Reduziere nicht verwendete CSS",
       "leistung: Reduziere nicht verwendetes JavaScript"
      ]
+    },
+    {
+     "von": "2026-12-07",
+     "bis": "2026-12-07",
+     "leistung": 63,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "google",
+     "werkzeug": "13.6.0",
+     "mangel": [
+      "gute_praxis: Fehlende Quellzuordnungen für große eigene JavaScript-Dateien",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: Reduziere nicht verwendete CSS",
+      "leistung: Reduziere nicht verwendetes JavaScript"
+     ]
     }
-   ]
+   ],
+   "verdacht": {
+    "gesehen": "2026-12-07",
+    "sprung": [
+     {
+      "k": "leistung",
+      "alt": 99,
+      "neu": 63,
+      "d": -36
+     }
+    ],
+    "weg": [
+     "bedienbarkeit: Berührungszielbereiche haben eine unzureichende Größe oder einen unzureichenden Abstand."
+    ],
+    "dazu": [],
+    "quelle": "google",
+    "quellwechsel": null
+   }
   },
   "eigen-familienakte--computer": {
    "name": "Meine Familienakte (Computer)",
@@ -31585,5 +31791,5 @@
    ]
   }
  },
- "gepflegt": "2026-12-06"
+ "gepflegt": "2026-12-07"
 }
