@@ -112,10 +112,10 @@ try {
       }
       ok(!a.raus.length && !a.quer, `${s}: nichts ragt aus dem Fenster`, JSON.stringify(a.raus) + (a.quer ? " quer" : ""));
       ok(a.reloadText !== null && !/[A-Za-zÄÖÜäöü]/.test(a.reloadText), `${s}: der Aktualisieren-Knopf zeigt nur das Zeichen`, JSON.stringify(a.reloadText));
-      ok(/^(DE|EN)$/.test(a.langText || ""), `${s}: der Sprachknopf zeigt nur die aktuelle Sprache`, JSON.stringify(a.langText));
+      ok(a.langText === "EN" && b.langText === "EN", `${s}: der Sprachknopf zeigt das ZIEL (EN), mit und ohne JavaScript`, JSON.stringify([a.langText, b.langText]));
       ok(Math.abs(a.kopf - b.kopf) <= 1, `${s}: mit und ohne JavaScript gleich hoch (kein Sprung)`, `${b.kopf} → ${a.kopf} px`);
     }
-    // Die Auswahl, auf der Startseite.
+    // Sprach- und Themen-Knopf, auf der Startseite.
     await pm.goto(`${base}/index.html`, { waitUntil: "load" }); await pm.waitForTimeout(400);
     await pm.evaluate(() => { try { localStorage.removeItem("fp_lang_wahl"); localStorage.removeItem("fp_lang"); } catch (e) {} });
     await pm.reload({ waitUntil: "load" }); await pm.waitForTimeout(400);
@@ -128,31 +128,34 @@ try {
     ok(mo.sicht, "ein Tipp auf ☰ zeigt ↻, Sprache, Thema und Bewegung");
     ok(mo.drin, "das offene Menü liegt ganz im Fenster");
     ok(mo.kopf === kopf0, "das offene Menü verschiebt die Kopfleiste nicht", `${kopf0} → ${mo.kopf}`);
-    await pm.click("#langBtn");
-    const menu = await pm.waitForSelector("#langMenu", { timeout: 2000 }).catch(() => null);
-    ok(!!menu, "ein Tipp auf den Sprachknopf öffnet die Auswahl");
-    if (menu) {
-      const m = await pm.evaluate(() => { const r = document.getElementById("langMenu").getBoundingClientRect();
-        return { n: document.querySelectorAll("#langMenu [data-lang]").length,
-          drin: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight,
-          kopf: Math.round(document.querySelector("header").getBoundingClientRect().height),
-          exp: document.getElementById("langBtn").getAttribute("aria-expanded") }; });
-      ok(m.n === 2, "die Auswahl trägt Deutsch und English", String(m.n));
-      ok(m.drin, "die Auswahl liegt ganz im Fenster");
-      ok(m.kopf === kopf0, "die offene Auswahl verschiebt die Kopfleiste nicht", `${kopf0} → ${m.kopf}`);
-      ok(m.exp === "true", "aria-expanded sagt, dass sie offen ist");
-      await pm.click('#langMenu [data-lang="en"]'); await pm.waitForTimeout(150);
-      const n = await pm.evaluate(() => ({ lang: document.documentElement.lang, txt: document.getElementById("langBtn").innerText.trim(),
-        zu: !document.getElementById("langMenu"), wahl: localStorage.getItem("fp_lang_wahl") }));
-      ok(n.lang === "en" && n.txt === "EN", "die Wahl setzt die Sprache, der Knopf zeigt EN", JSON.stringify(n));
-      ok(n.zu, "nach der Wahl ist die Auswahl zu");
-      ok(n.wahl === "1", "die Wahl ist als ausdrückliche Wahl gemerkt");
-      await pm.click("#langBtn"); await pm.waitForSelector("#langMenu");
-      await pm.mouse.click(5, 700); await pm.waitForTimeout(100);
-      ok(await pm.evaluate(() => !document.getElementById("langMenu") && document.documentElement.lang === "en"),
-        "ein Tipp daneben schließt die Auswahl und ändert nichts");
-      ok(await pm.evaluate(() => !document.getElementById("kopfMenue").open), "… und schließt auch das Menü");
-    }
+    /* ⚠ TAFEL-EVOLUTION (Klaus 2026-12-10): „Was ich beim Klicken auf einen
+     * Knopf erwarte, muss auf dem Knopf stehen – nicht, was gerade ist."
+     * Bei zwei Sprachen trägt der Knopf das ZIEL und schaltet sofort; die
+     * Auswahl (2026-10-06) gibt es erst ab drei Sprachen. */
+    const v = await pm.evaluate(() => ({ lang: document.documentElement.lang,
+      txt: document.getElementById("langBtn").innerText.trim(),
+      popup: document.getElementById("langBtn").hasAttribute("aria-haspopup"),
+      thema: document.getElementById("themeName").textContent.trim(), name: document.getElementById("langBtn").getAttribute("aria-label") || "" }));
+    ok(v.lang === "de" && v.txt === "EN", "der Sprachknopf zeigt das ZIEL: Deutsch aktiv → EN", JSON.stringify(v));
+    ok(!v.popup, "bei zwei Sprachen verspricht er keine Auswahl (kein aria-haspopup)");
+    ok(v.name.startsWith("EN") && /Englisch/.test(v.name), "der Vorlese-Name sagt das Ziel (auf Englisch umschalten)", v.name);
+    ok(v.thema === "Neon", "der Themen-Knopf zeigt das NÄCHSTE Thema: Dunkel aktiv → Neon", v.thema);
+    await pm.click("#langBtn"); await pm.waitForTimeout(150);
+    const n = await pm.evaluate(() => ({ lang: document.documentElement.lang, txt: document.getElementById("langBtn").innerText.trim(),
+      menu: !!document.getElementById("langMenu"), wahl: localStorage.getItem("fp_lang_wahl") }));
+    ok(n.lang === "en" && n.txt === "DE", "ein Tipp schaltet auf EN, danach zeigt der Knopf DE (das neue Ziel)", JSON.stringify(n));
+    ok(!n.menu, "ein Tipp öffnet keine Auswahl, er schaltet");
+    ok(n.wahl === "1", "die Wahl ist als ausdrückliche Wahl gemerkt");
+    const kopf1 = await pm.evaluate(() => Math.round(document.querySelector("header").getBoundingClientRect().height));
+    ok(kopf1 === kopf0, "der Wechsel verschiebt die Kopfleiste nicht", `${kopf0} → ${kopf1}`);
+    const thVor = await pm.evaluate(() => document.getElementById("themeName").textContent.trim());
+    await pm.click("#themeBtn"); await pm.waitForTimeout(150);
+    const th = await pm.evaluate(() => ({ bg: getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(),
+      txt: document.getElementById("themeName").textContent.trim() }));
+    ok(thVor === "Neon" && th.bg === "#08081a" && th.txt === "Light", "ein Tipp auf »Neon« schaltet auf Neon, danach steht das nächste da (Light)", JSON.stringify({ thVor, ...th }));
+    await pm.evaluate(() => { try { localStorage.removeItem("fp_theme"); } catch (e) {} });
+    await pm.mouse.click(5, 700); await pm.waitForTimeout(100);
+    ok(await pm.evaluate(() => !document.getElementById("kopfMenue").open), "ein Tipp daneben schließt das Menü");
     await mit.close(); await ohne.close();
   }
 } catch (e) { fail++; console.log("  ✗ die Probe ist unterwegs gestolpert —", e.message); }
