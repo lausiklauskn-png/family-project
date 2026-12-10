@@ -104,6 +104,10 @@ async function seite(rel, vorLaden) {
   const page = await browser.newPage();
   if (vorLaden) await page.addInitScript(vorLaden);
   await page.goto(base + rel, { waitUntil: "domcontentloaded" });
+  /* Seit 2026-11-28 liegen die Kopf-Knöpfe im ☰-Menü (`<details>`), zugeklappt
+   * beim Laden. Gemessen wird, was ein Nutzer nach dem Aufklappen erreicht. */
+  await page.waitForSelector("#fpReload", { state: "attached", timeout: 15000 });
+  await page.evaluate(() => { const m = document.getElementById("kopfMenue"); if (m) m.open = true; });
   await page.waitForSelector("#fpReload", { timeout: 15000 });
   await page.waitForSelector(".fp-sw, .fp-sw-restore", { timeout: 15000 });
   return page;
@@ -160,20 +164,16 @@ console.log("\nTeil C — die Enter-Taste bewirkt wirklich etwas");
 {
   const page = await seite("/index.html");
 
-  /* Sprache: ⚠ TAFEL-EVOLUTION (Klaus 2026-10-06). Enter auf dem Sprachknopf
-   * öffnet die Auswahl; Pfeil ab wählt die andere Sprache, Enter bestätigt.
-   * Gemessen wird weiter die Wirkung: <html lang> schaltet um. */
+  /* Sprache: ⚠ TAFEL-EVOLUTION (Klaus 2026-12-10). Der Knopf trägt das ZIEL
+   * und schaltet mit Enter sofort; die Auswahl vom 2026-10-06 gibt es erst ab
+   * drei Sprachen. Gemessen wird die Wirkung: <html lang> schaltet um. */
   const vorher = await page.evaluate(() => document.documentElement.lang);
   await page.focus("#langBtn");
-  await page.keyboard.press("Enter");
-  await page.waitForSelector("#langMenu", { timeout: 3000 })
-    .then(() => ok(true, "Sprache — Enter öffnet die Auswahl"))
-    .catch(() => ok(false, "Sprache — Enter öffnet die Auswahl"));
-  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.waitForFunction((v) => document.documentElement.lang !== v, vorher, { timeout: 3000 })
     .then(() => ok(true, "Sprache — Enter schaltet die Sprache wirklich um"))
     .catch(() => ok(false, "Sprache — Enter schaltet die Sprache wirklich um"));
+  ok(await page.evaluate(() => !document.getElementById("langMenu")), "Sprache — Enter öffnet keine Auswahl, er schaltet");
 
   /* Thema: applyTheme() setzt KEIN data-theme, sondern CSS-Variablen und den
    * sichtbaren Namen in #themeName. Gemessen wird deshalb der Name — das ist

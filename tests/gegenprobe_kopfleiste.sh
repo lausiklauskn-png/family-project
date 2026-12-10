@@ -59,14 +59,30 @@ else echo "  ✗ schon OHNE Eingriff rot — die Gegenprobe misst so nichts:"; g
 echo
 echo "═══ KOPFLEISTE ═══"
 # Muster ohne Umlaute (C-Locale: ein Umlaut sind zwei Bytes).
-fall 'AUSWAHL: ein Tipp auf den Sprachknopf oeffnet nichts' assets/app.js \
-  '      document.body.appendChild(langMenu);' '      /* weg */' \
-  'ffnet die Auswahl'
+# ⚠ TAFEL-EVOLUTION (Klaus 2026-12-10): „Was ich beim Klicken auf einen Knopf
+# erwarte, muss auf dem Knopf stehen." AUSWAHL und WAHL (Menue bei zwei
+# Sprachen) sind ersetzt durch ZIEL, SOFORT, POPUP, STATISCH, THEMA.
+fall 'ZIEL: der Sprachknopf zeigt wieder die aktuelle Sprache' assets/app.js \
+  'return SPRACHEN.length > 2 ? "🌐" : sprachZiel().toUpperCase();' \
+  'return SPRACHEN.length > 2 ? "🌐" : lang.toUpperCase();' \
+  'zeigt das ZIEL: Deutsch aktiv'
 
-fall 'WAHL: die Wahl im Menue setzt die Sprache nicht' assets/app.js \
-  'b.addEventListener("click", function () { langZu(true); waehleSprache(o[0]); });' \
-  'b.addEventListener("click", function () { langZu(true); });' \
-  'die Wahl setzt die Sprache'
+fall 'SOFORT: bei zwei Sprachen oeffnet der Knopf wieder eine Auswahl' assets/app.js \
+  '      if (SPRACHEN.length <= 2) { waehleSprache(sprachZiel()); return; }' '      /* weg */' \
+  'ein Tipp schaltet auf EN'
+
+fall 'POPUP: der Knopf verspricht wieder eine Auswahl' assets/app.js \
+  'if (lb && SPRACHEN.length <= 2) { lb.removeAttribute("aria-haspopup");' \
+  'if (lb && SPRACHEN.length <= 2) { lb.setAttribute("aria-haspopup", "true");' \
+  'kein aria-haspopup'
+
+fall 'STATISCH: ohne JavaScript steht wieder DE im Knopf' index.html \
+  'id="langBtn" title="Sprache / Language">EN</span>' 'id="langBtn" title="Sprache / Language">DE</span>' \
+  'ZIEL (EN), mit und ohne JavaScript'
+
+fall 'THEMA: der Themen-Knopf zeigt wieder das aktuelle Thema' assets/app.js \
+  '    var naechstes = THEMES[(ti + 1) % THEMES.length];' '    var naechstes = THEMES[ti];' \
+  'Themen-Knopf zeigt das N'
 
 # Die Beschriftung setzt app.js bei JEDEM Laden neu (setLabel) — eine Sabotage
 # an index.html kommt dort nie an und war deshalb blind. Sabotiert wird die Quelle.
@@ -74,10 +90,6 @@ fall 'RELOAD: das Wort Aktualisieren steht wieder sichtbar im Knopf' assets/app.
   "      pill.innerHTML = '<span class=\"rl-ic\" aria-hidden=\"true\">↻</span>';" \
   "      pill.innerHTML = '<span class=\"rl-ic\" aria-hidden=\"true\">↻</span> Aktualisieren';" \
   'zeigt nur das Zeichen'
-
-fall 'SPRACHE: der Sprachknopf zeigt wieder das ganze Wort' assets/app.js \
-  'lbx.textContent = lang === "en" ? "EN" : "DE";' 'lbx.textContent = lang === "en" ? "English" : "Deutsch";' \
-  'nur die aktuelle Sprache'
 
 fall 'REIHEN: ohne die Verdichtung bricht die Kopfleiste in vier Reihen' assets/style.css \
   '@media (max-width:360px){nav.top{gap:5px}nav.top a{padding:7px 8px;font-size:.86rem}}' '' \
@@ -95,7 +107,7 @@ fall 'MYCEL: die Mycel-Pille hat keinen Platz mehr im Menue' index.html \
 
 fall 'DANEBEN: ein Tipp daneben schliesst das Menue nicht' assets/app.js \
   '      if (m.open && !gehoert(e.target)) m.open = false;' '      /* weg */' \
-  'schließt auch das Menü'
+  'Tipp daneben schlie'
 
 fall 'EINPASSEN: der offene Teil ragt links aus dem Fenster' assets/app.js \
   '      if (!teil || !m.open) return;' '      return;' \
