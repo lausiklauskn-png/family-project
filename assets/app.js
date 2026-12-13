@@ -69,10 +69,25 @@
        (Klaus: „DE, EN kann man einfach nur die Sprache, die aktuell ist").
        Gesetzt wird sie hier, weil hier die Sprache wechselt — eine zweite
        Stelle liefe auseinander. */
-    try { var lbx = document.getElementById("langBtn"); if (lbx) lbx.textContent = lang === "en" ? "EN" : "DE"; } catch (_e) {}
+    /* ⚠ TAFEL-EVOLUTION (Klaus 2026-12-10): „Was ich beim Klicken auf einen
+       Knopf erwarte, muss auf dem Knopf stehen – nicht, was gerade ist."
+       Bei ZWEI Sprachen trägt die Pille deshalb die ANDERE Sprache (das Ziel),
+       und ein Tipp schaltet sofort um. Erst bei mehr als zwei Sprachen heißt
+       sie „🌐" und öffnet eine Liste, die aktive dort mit Haken. */
+    try { var lbx = document.getElementById("langBtn"); if (lbx) lbx.textContent = sprachKnopfText(); } catch (_e) {}
     try { global.dispatchEvent(new CustomEvent("fp:lang", { detail: { lang: lang } })); } catch (_e) {}
   }
   function getLang() { return lang; }
+  /* Die Sprachen der Oberfläche. Eine dritte hier eintragen schaltet den
+     Knopf von selbst auf „🌐 + Liste" um (Regel Klaus 2026-12-10). */
+  var SPRACHEN = [["de", "Deutsch"], ["en", "English"]];
+  function sprachZiel() {
+    for (var i = 0; i < SPRACHEN.length; i++) if (SPRACHEN[i][0] !== lang) return SPRACHEN[i][0];
+    return lang;
+  }
+  function sprachKnopfText() {
+    return SPRACHEN.length > 2 ? "🌐" : sprachZiel().toUpperCase();
+  }
 
   /* ---- Sprachriegel: die Wahl IN DER APP schlaegt den Auto-Uebersetzer ----
    *
@@ -201,11 +216,19 @@
   }
   function langerDruckZuruecknehmen(el) {
     if (!el) return;
-    var uhr = null;
-    var los = function () { uhr = global.setTimeout(wahlZuruecknehmen, 1500); };
+    var uhr = null, geschehen = false;
+    var los = function () { geschehen = false; uhr = global.setTimeout(function () { geschehen = true; wahlZuruecknehmen(); }, 1500); };
     var stop = function () { if (uhr) { global.clearTimeout(uhr); uhr = null; } };
     el.addEventListener("pointerdown", los);
     ["pointerup", "pointerleave", "pointercancel"].forEach(function (e) { el.addEventListener(e, stop); });
+    /* Seit der Knopf bei zwei Sprachen sofort umschaltet (2026-12-10), folgt
+       dem Loslassen nach einem LANGEN Druck ein Klick — und der schaltete die
+       Sprache und setzte die eben zurückgenommene Wahl neu. Der Klick nach
+       einem langen Druck wird deshalb verschluckt (Fangphase, vor alsKnopf). */
+    el.addEventListener("click", function (e) {
+      if (!geschehen) return;
+      geschehen = false; e.preventDefault(); e.stopImmediatePropagation();
+    }, true);
   }
 
   function waehleSprache(l) {
@@ -262,7 +285,11 @@
      * Und `translate="no"` steht am Knopf (assets/notranslate.js), weil Googles
      * Uebersetzer das deutsche „Hell" fuer das ENGLISCHE Wort haelt und
      * „Hoelle" daraus macht. Klaus hat genau das am 2026-09-14 fotografiert. */
-    if (nameEl) nameEl.textContent = (th.anzeige && th.anzeige[lang]) || th.name;
+    /* ⚠ SEIT 2026-12-10 STEHT HIER DAS NÄCHSTE THEMA, nicht das aktuelle
+       (Klaus: „Was ich beim Klicken auf einen Knopf erwarte, muss auf dem
+       Knopf stehen"). Ein Tipp schaltet genau auf das Wort, das dasteht. */
+    var naechstes = THEMES[(ti + 1) % THEMES.length];
+    if (nameEl) nameEl.textContent = (naechstes.anzeige && naechstes.anzeige[lang]) || naechstes.name;
     try { themeBtnNachziehen(); } catch (_e) {}   // Vorlese-Name folgt dem neuen Wort
     if (global.MycelBg && typeof global.MycelBg.setTheme === "function") {
       global.MycelBg.setTheme(th.name);
@@ -1026,19 +1053,21 @@
     var langAuf = function () {
       if (!lb) return;
       if (langMenu) { langZu(false); return; }
+      /* Zwei Sprachen: der Knopf trägt das Ziel, ein Tipp schaltet sofort. */
+      if (SPRACHEN.length <= 2) { waehleSprache(sprachZiel()); return; }
       var r = lb.getBoundingClientRect();
       langMenu = document.createElement("div");
       langMenu.id = "langMenu";
       langMenu.setAttribute("role", "menu");
       langMenu.setAttribute("aria-label", getLang() === "de" ? "Sprache wählen" : "choose language");
-      [["de", "Deutsch"], ["en", "English"]].forEach(function (o) {
+      SPRACHEN.forEach(function (o) {
         var b = document.createElement("button");
         b.type = "button";
         b.setAttribute("role", "menuitemradio");
         b.setAttribute("aria-checked", o[0] === getLang() ? "true" : "false");
         b.setAttribute("data-lang", o[0]);
         b.setAttribute("lang", o[0]);
-        b.textContent = o[1];
+        b.textContent = (o[0] === getLang() ? "✓ " : "") + o[1];
         b.addEventListener("click", function () { langZu(true); waehleSprache(o[0]); });
         langMenu.appendChild(b);
       });
@@ -1055,20 +1084,23 @@
       try { (aktiv || langMenu.firstChild).focus(); } catch (_e) {}
     };
     alsKnopf(lb, langAuf,
-      function () { return nameMitSichtbarem(lb, getLang() === "de"
-        ? "Sprache wählen, Deutsch oder Englisch. Langer Druck: Browser-Übersetzer wieder zulassen"
-        : "choose language, German or English. Long press: allow the browser translator again"); });
+      function () { return nameMitSichtbarem(lb, SPRACHEN.length > 2
+        ? (getLang() === "de" ? "Sprache wählen. Langer Druck: Browser-Übersetzer wieder zulassen"
+                              : "choose language. Long press: allow the browser translator again")
+        : (getLang() === "de" ? "auf Englisch umschalten. Langer Druck: Browser-Übersetzer wieder zulassen"
+                              : "switch to German. Long press: allow the browser translator again")); });
+    if (lb && SPRACHEN.length <= 2) { lb.removeAttribute("aria-haspopup"); lb.removeAttribute("aria-expanded"); }
     langerDruckZuruecknehmen(lb);
     var tb = document.getElementById("themeBtn");
     alsKnopf(tb, function () { applyTheme(ti + 1); },
-      function () { return nameMitSichtbarem(tb, getLang() === "de" ? "Farbthema wechseln" : "switch colour theme"); });
+      function () { return nameMitSichtbarem(tb, getLang() === "de" ? "zu diesem Farbthema wechseln" : "switch to this colour theme"); });
     /* Der Themen-Knopf ändert seinen sichtbaren Text („Dunkel" → „Hell"), ohne
      * dass die Sprache wechselt. Ohne dieses Nachziehen bliebe der Vorlese-Name
      * beim alten Wort stehen — dann stimmte er wieder nicht mit dem überein,
      * was dasteht. `fp:lang` allein reicht dafür nicht. */
     themeBtnNachziehen = function () {
       if (tb) tb.setAttribute("aria-label",
-        nameMitSichtbarem(tb, getLang() === "de" ? "Farbthema wechseln" : "switch colour theme"));
+        nameMitSichtbarem(tb, getLang() === "de" ? "zu diesem Farbthema wechseln" : "switch to this colour theme"));
     };
     /* ── PAUSE-SCHALTER FUER DEN HINTERGRUND (Klaus 2026-09-02) ───────────
      *
