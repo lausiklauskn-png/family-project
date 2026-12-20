@@ -144,8 +144,8 @@ probe "sie setzt dirty statt wacheDirty" \
     renderList();'
 probe "der englische Knopf-Text fehlt" \
       assets/studio-markt.js tests/smoke_studio_markt.mjs \
-      '      wa_wartung: "🛠 Maintenance",' \
-      '      wa_wartungNIEMALS: "🛠 Maintenance",'
+      '      wa_wartung: "🛠 Start maintenance",' \
+      '      wa_wartungNIEMALS: "🛠 Start maintenance",'
 
 aufraeumen
 trap - INT TERM EXIT

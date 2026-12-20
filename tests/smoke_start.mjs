@@ -97,18 +97,23 @@ ok(await page.evaluate(() => !!document.getElementById("discName") && document.g
 ok(await page.evaluate(() => !!document.querySelector(".mic")), "Mikrofon-Knopf am Suchfeld");
 
 // Thema wechseln (Hell) -> Variable + Hintergrund-Hook
+/* Die Knöpfe liegen seit 2026-11-28 im ☰-Menü — erst aufklappen. Und seit
+ * 2026-12-10 trägt der Themen-Knopf das NÄCHSTE Thema (Regel Klaus): ab Dunkel
+ * steht „Neon" da, nach zwei Tipps (Hell aktiv) wieder „Dunkel". */
+await page.click("#kopfMenue > summary"); await page.waitForTimeout(100);
+ok(await page.evaluate(() => document.getElementById("themeName").textContent === "Neon"), "der Themen-Knopf zeigt das nächste Thema (Neon)");
 await page.click("#themeBtn"); await page.waitForTimeout(100);
 await page.click("#themeBtn"); await page.waitForTimeout(100);
-ok(await page.evaluate(() => document.getElementById("themeName").textContent === "Hell"), "Thema-Wechsel auf Hell");
+ok(await page.evaluate(() => document.getElementById("themeName").textContent === "Dunkel"), "Thema-Wechsel auf Hell, der Knopf zeigt danach Dunkel");
 ok(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#f4f6fa"), "Hell-Thema setzt hellen Hintergrund");
 
 // Sprache wechseln (EN)
-/* ⚠ TAFEL-EVOLUTION (Klaus 2026-10-06): ein Tipp auf den Sprachknopf wechselt
- * nicht mehr selbst, er öffnet eine Auswahl. Gewählt wird darin. */
-await page.click("#langBtn"); await page.waitForSelector("#langMenu [data-lang=\"en\"]");
-await page.click("#langMenu [data-lang=\"en\"]"); await page.waitForTimeout(100);
-ok(await page.evaluate(() => document.documentElement.lang === "en"), "Sprach-Wechsel auf EN (über die Auswahl)");
-ok(await page.evaluate(() => document.getElementById("langBtn").textContent.trim() === "EN"), "der Sprachknopf zeigt danach nur die aktuelle Sprache (EN)");
+/* ⚠ TAFEL-EVOLUTION (Klaus 2026-12-10): der Sprachknopf trägt das ZIEL und
+ * schaltet sofort; die Auswahl vom 2026-10-06 gibt es erst ab drei Sprachen. */
+ok(await page.evaluate(() => document.getElementById("langBtn").textContent.trim() === "EN"), "der Sprachknopf zeigt das Ziel (EN), solange Deutsch aktiv ist");
+await page.click("#langBtn"); await page.waitForTimeout(100);
+ok(await page.evaluate(() => document.documentElement.lang === "en"), "Sprach-Wechsel auf EN mit einem Tipp");
+ok(await page.evaluate(() => document.getElementById("langBtn").textContent.trim() === "DE"), "der Sprachknopf zeigt danach das neue Ziel (DE)");
 ok(await page.evaluate(() => document.querySelector('[data-i18n="nav_market"]').textContent === "Marketplace"), "EN-Texte angewandt");
 
 await browser.close();
