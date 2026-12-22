@@ -21,6 +21,19 @@ die nächste Seite von vornherein gebaut wird.
 
 <!-- forschung:auto -->
 
+### 2026-12-21 · Private-Akte
+
+<https://lausiklauskn-png.github.io/Private-Akte/> · Quelle der Zahlen: Google PageSpeed Insights
+
+- **Leistung 98 → 61** (↓ 37, am 2026-12-22 noch 54)
+
+> Gesehen am 2026-12-21, **bestätigt durch die Messung vom 2026-12-22**. Ein Sprung allein macht keinen Eintrag mehr — er muss die nächste Messung überstehen (Klaus 2026-08-06, siehe `LEHREN.md` Lehre 6c).
+- Beanstandung weg: leistung: Reduziere nicht verwendete CSS
+- Beanstandung neu: gute_praxis: Fehlende Quellzuordnungen für große eigene JavaScript-Dateien
+- Beanstandung neu: leistung: CSS komprimieren
+
+**Warum:** _(noch nicht eingetragen)_
+
 ### 2026-12-13 · Private Brain
 
 <https://lausiklauskn-png.github.io/Privat-Brain-Pro-V3/> · Quelle der Zahlen: Google PageSpeed Insights
