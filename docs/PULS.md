@@ -4,6 +4,11 @@ Aktueller Stand, was offen ist, nächste Schritte. Zu Beginn jeder Sitzung lesen
 
 ---
 
+## 📒 2026-12-23: BookLedger Pro, Kartentext im Marktplatz Spezial
+
+Die Karte trägt den von Klaus freigegebenen Wortlaut (Freigabe über HS-WPP gemeldet). **Nicht auf der Karte, aber offen (BLP 0.1.33):**
+bei „Stapel prüfen“ können in einem abgetrennten Beleg Reste weggelassener Seiten bleiben. Soll mit 0.1.34 behoben sein.
+
 ## 📋 2026-08-09 (abends): Planmodus `semantic-match-demo` — kein Code, ein Plan und ein Befund
 
 Auftrag war Analyse, kein Bau. Das Repo wurde frisch geklont (`031ab12`, ein
