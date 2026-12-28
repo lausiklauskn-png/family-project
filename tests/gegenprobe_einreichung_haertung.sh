@@ -64,6 +64,27 @@ grep -q '"ziel":"toolpoint"' "$ARBEIT/warteschlange.jsonl" \
 AUSGABE="$(cd "$ARBEIT" && HERK=https://pwa-toolpoint.de GROSS=1 php lauf.php 2>/dev/null)"
 lauf "eine riesige Anfrage wird abgewiesen" 'zu_gross'
 
+# ---- Eingangsbestaetigung (Klaus 2026-12-28), mit nachgestelltem Postausgang --
+POST="$ARBEIT/post"; mkdir "$POST"
+printf '#!/bin/sh\ncat > "%s/$(date +%%s%%N)-$$"\n' "$POST" > "$ARBEIT/sm.sh"; chmod +x "$ARBEIT/sm.sh"
+schick() { rm -f "$ARBEIT/.ratelimit.json"
+  (cd "$ARBEIT" && HERK=https://pwa-toolpoint.de php -d sendmail_path="$ARBEIT/sm.sh" lauf.php >/dev/null 2>&1); }
+an_einsender() { grep -l '^To: du@example.com' "$POST"/* 2>/dev/null; }
+gleich() { if [ "$2" = "$3" ]; then echo "  ✓ $1"; gruen=$((gruen+1)); else echo "  ✗ $1 ($2 statt $3)"; rot=$((rot+1)); fi; }
+rm -f "$ARBEIT/.bestaetigt.json"; schick
+gleich "BESTAETIGUNG: der Einsender bekommt genau eine" "$(an_einsender | wc -l)" 1
+gleich "BESTAETIGUNG: nichts aus dem Formular steht darin" "$(an_einsender | xargs -r grep -l 'Testapp\|example.org' | wc -l)" 0
+gleich "BESTAETIGUNG: Antworten gehen an info@" "$(an_einsender | xargs -r grep -l '^Reply-To: info@family-projekt.de' | wc -l)" 1
+gleich "BESTAETIGUNG: keine Klar-Adresse in der Merk-Datei" "$(grep -c 'du@example' "$ARBEIT/.bestaetigt.json")" 0
+schick
+gleich "BESTAETIGUNG: dieselbe Adresse am selben Tag nicht noch einmal" "$(an_einsender | wc -l)" 1
+rm -f "$ARBEIT/.bestaetigt.json"; mkdir "$ARBEIT/.bestaetigt.json"; schick
+gleich "BESTAETIGUNG: ohne Merk-Datei geht keine hinaus" "$(an_einsender | wc -l)" 1
+rmdir "$ARBEIT/.bestaetigt.json"
+sed -i "s/'zweck'=>'eintrag'/'zweck'=>'kontakt','email'=>'du@example.com','nachricht'=>'Hallo'/" "$ARBEIT/lauf.php"; rm -f "$ARBEIT/.bestaetigt.json"; schick
+gleich "BESTAETIGUNG: eine Kontakt-Anfrage loest keine aus" "$(an_einsender | wc -l)" 1
+sed -i "s/'zweck'=>'kontakt','email'=>'du@example.com','nachricht'=>'Hallo'/'zweck'=>'eintrag'/" "$ARBEIT/lauf.php"
+
 rm -f "$ARBEIT/warteschlange.jsonl"; mkdir "$ARBEIT/warteschlange.jsonl"
 AUSGABE="$(cd "$ARBEIT" && HERK=https://pwa-toolpoint.de php lauf.php 2>/dev/null)"
 lauf "geht BEIDES schief, wird es ehrlich gemeldet" 'nicht_gespeichert'
