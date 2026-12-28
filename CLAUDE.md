@@ -1796,3 +1796,7 @@ Klaus: *„Zu 1 ja. Text und Bild auffrischen."* (Brief `Familienbuero-Pro/docs/
   nicht. Am Stand `origin/main` nachgefahren, gleiche Zeilen. Abhilfe: in den drei Proben vorher `#kopfMenue` öffnen — nicht hier gebaut.
 
 **Windows-Hinweis (Klaus 2026-12-07):** Sobald ein Windows-Installer bereitliegt, steht oben auf der Spezial-Seite einmal der Satz, dass Windows beim ersten Start warnt (nicht signiert) und wie man trotzdem startet („Weitere Informationen“ → „Trotzdem ausführen“). `assets/spezial-seite.js` (`winHin`, `[data-sp-win-hin]`), byte-gleich in PWA Toolpoint. Cache v191. ⚠ Ohne eigenen Wächter (benannt).
+
+**Eingangsbestätigung (Klaus 2026-12-28):** Wer eine App einreicht, bekommt sofort eine Mail, dass sie angekommen ist (`server/einreichung.php`, für
+beide Märkte). Fester Text ohne Formular-Inhalt und höchstens eine je Adresse und Tag, sonst könnte man darüber Fremde anschreiben. Gemerkt wird nur
+ein Hash in `.bestaetigt.json`. Proben: `tests/gegenprobe_einreichung_haertung.sh`. Von Klaus per WebFTP hochgeladen und am 2026-12-28 mit einer echten Einreichung bestätigt. ⚠ Der Editor dort bekam beim ersten Einfügen nur 70 von 387 Zeilen: vor dem Speichern immer die letzte Zeile ansehen.

@@ -69,6 +69,12 @@ $CFG = [
   'rate_max'    => 6,      // max. Einsendungen …
   'rate_window' => 3600,   // … pro IP je Stunde (Sekunden)
   'honeypot'    => 'fp_hp_url',   // muss LEER bleiben (Bot-Falle)
+  /* Eingangsbestätigung an den Einsender (Klaus 2026-12-28). Höchstens eine je
+     Adresse und Tag: das Formular nimmt JEDE Adresse an, und ohne die Grenze
+     könnte jemand ein fremdes Postfach darüber zuschütten. */
+  'bestaetigen'       => true,
+  'bestaetigt_file'   => __DIR__ . '/.bestaetigt.json',
+  'bestaetigt_fenster' => 86400,
   'min_fill_ms' => 1500,   // schneller als das = Bot
   /* Salz für den IP-Kürzel in der Warteschlange.
    *
@@ -324,6 +330,58 @@ $gemailt = @mail($CFG['mail_to'], $encSubject, $body, $headers);
  * Text zum Aufheben, statt ihn wegzuwerfen. */
 if (!$inWarteschlange && !$gemailt) {
   out(500, ['ok' => false, 'error' => 'nicht_gespeichert']);
+}
+
+/* ── Eingangsbestätigung an den Einsender (Klaus 2026-12-28) ───────────────
+ * Nur bei Einreichungen, und erst wenn die Einsendung wirklich angekommen ist.
+ *
+ * ⚠ DER TEXT IST FEST. Nichts aus dem Formular steht darin, auch nicht der
+ * App-Name: wer eine fremde Adresse einträgt, könnte sonst über diesen Dienst
+ * Werbung oder Links in fremde Postfächer schreiben.
+ * Ein Fehlschlag bleibt folgenlos — die Einreichung ist trotzdem da. */
+if ($CFG['bestaetigen'] && $zweck === 'eintrag') {
+  $an = $rec['contact'];
+  $merk = [];
+  if (is_file($CFG['bestaetigt_file'])) {
+    $j = json_decode(@file_get_contents($CFG['bestaetigt_file']), true);
+    if (is_array($j)) $merk = $j;
+  }
+  $merk = array_filter($merk, function ($t) use ($now, $CFG) { return ($now - (int) $t) < $CFG['bestaetigt_fenster']; });
+  $anKey = hash('sha256', strtolower($an) . '|' . $CFG['ip_salt']);   // keine Klar-Adresse in der Datei
+  if (!isset($merk[$anKey])) {
+    $merk[$anKey] = $now;
+    /* Lässt sich die Merk-Datei nicht schreiben, geht KEINE Bestätigung hinaus —
+       sonst gäbe es die Grenze oben nur auf dem Papier. */
+    if (@file_put_contents($CFG['bestaetigt_file'], json_encode($merk), LOCK_EX) !== false) {
+      $markt = $hkZiel === 'toolpoint' ? 'PWA Toolpoint' : 'Family Projekt';
+      $text = implode("\n", [
+        'Hallo,',
+        '',
+        'danke für deine Einreichung bei ' . $markt . '. Sie ist gut angekommen.',
+        '',
+        'Ich sehe mir jede App selbst an, bevor sie im Marktplatz erscheint. Weil ich',
+        'das allein mache, kann es ein paar Tage dauern. Du musst nichts weiter tun.',
+        '',
+        'Möchtest du etwas ändern oder ergänzen? Dann antworte einfach auf diese E-Mail.',
+        '',
+        'Viele Grüße',
+        'Klaus',
+        $markt,
+        '',
+        '--',
+        'Diese Bestätigung wurde automatisch verschickt. Du hast nichts eingereicht?',
+        'Dann hat jemand deine Adresse eingetragen. Antworte kurz, und ich lösche sie.',
+        '',
+      ]);
+      @mail($an, '=?UTF-8?B?' . base64_encode('Deine Einreichung bei ' . $markt . ' ist angekommen') . '?=', $text,
+        'From: ' . $markt . ' <' . $CFG['mail_from'] . ">\r\n"
+        . 'Reply-To: ' . $CFG['mail_to'] . "\r\n"
+        . "Auto-Submitted: auto-replied\r\n"          // keine Abwesenheits-Antworten zurück
+        . "Content-Type: text/plain; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: 8bit\r\n"
+        . "MIME-Version: 1.0\r\n");
+    }
+  }
 }
 
 out(200, ['ok' => true]);
