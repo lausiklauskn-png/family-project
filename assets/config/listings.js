@@ -520,14 +520,14 @@ window.FP_LISTINGS = [
   //    auch hier. Kennungen = die vorhandenen Forschungs-Ziele (eigen-…), damit
   //    ihre Messreihe weiterläuft. Alis Moderaum steht auf Wartung (wache-hand).
   {
-    "label": "Workfloh PDF",
+    "label": "Workflow PDF",
     "anchorId": "eigen-workflow-pdf",
-    "text": "Formulare als PDF ausfüllen, ohne Drucker und ohne Konto: PDF oder Foto einlesen, Felder erkennen lassen oder selbst setzen, ausfüllen und als festes oder ausfüllbares PDF ausgeben. Dazu Scannen mit der Kamera samt Blatt-Erkennung, PDF übersetzen (Deutsch, Englisch, Russisch) mit Bildern und Aufbau des Originals, Suche nach Wort und Bedeutung in allen Dokumenten, Ordner, Teilen und Spracheingabe. Mit Erklärvideo. Formular ausfüllen, Behördenformular, Antrag, PDF bearbeiten, Dokument scannen, übersetzen, Unterschrift. Läuft offline im Browser, nichts wird hochgeladen.",
-    "text_en": "Fill in PDF forms without a printer and without an account: load a PDF or a photo, let the app find the fields or place them yourself, fill them in and export a fixed or fillable PDF. Plus scanning with the camera including page detection, translating PDFs (German, English, Russian) with the pictures and layout of the original, search by word and by meaning across all documents, folders, sharing and voice input. With an explainer video. Fill in a form, official form, application, edit a PDF, scan a document, translate, signature. Runs offline in the browser, nothing is uploaded.",
+    "text": "Formulare als PDF ausfüllen, ohne Drucker und ohne Konto: PDF oder Foto einlesen, Felder erkennen lassen oder selbst setzen, ausfüllen und als festes oder ausfüllbares PDF ausgeben. Dazu Scannen mit der Kamera samt Blatt-Erkennung, Texterkennung für Gescanntes, Text markieren, einen Stapel Briefe trennen und einordnen, PDF übersetzen (Deutsch, Englisch, Russisch) mit Bildern und Aufbau des Originals, Suche nach Wort und Bedeutung in allen Dokumenten, Ordner, Teilen und Spracheingabe. Mit Erklärvideo. Formular ausfüllen, Behördenformular, Antrag, PDF bearbeiten, Dokument scannen, übersetzen, Unterschrift. Läuft offline im Browser, nichts wird hochgeladen.",
+    "text_en": "Fill in PDF forms without a printer and without an account: load a PDF or a photo, let the app find the fields or place them yourself, fill them in and export a fixed or fillable PDF. Plus scanning with the camera including page detection, text recognition for scans, highlighting text, splitting and filing a stack of letters, translating PDFs (German, English, Russian) with the pictures and layout of the original, search by word and by meaning across all documents, folders, sharing and voice input. With an explainer video. Fill in a form, official form, application, edit a PDF, scan a document, translate, signature. Runs offline in the browser, nothing is uploaded.",
     "vorstellung": [
       "Für alle, die Formulare ausfüllen müssen und keinen Drucker haben",
       "PDF oder Foto einlesen, die Felder findet die App selbst",
-      "Mit der Kamera scannen, das Blatt wird gerade gezogen",
+      "Mit der Kamera scannen, Blatt gerade ziehen, Text erkennen",
       "PDF übersetzen, Bilder und Aufbau des Originals bleiben",
       "Suche nach Wort und nach Bedeutung in allen Dokumenten",
       "Läuft offline im Browser, nichts wird hochgeladen"
