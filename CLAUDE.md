@@ -1804,3 +1804,5 @@ ein Hash in `.bestaetigt.json`. Proben: `tests/gegenprobe_einreichung_haertung.s
 **Mein Rezeptbuch, Text aufgefrischt (Klaus 2026-12-30: „lade es auf PWA Toolpoint und auf Family Projekt hoch"):** Karte `markt-rezeptbuch` nennt den neuen Einkaufszettel
 (Läden und Abteilungen, gesprochen, Angebotspreise, Prospekt), dazu eine Zeile in `vorstellung`. Adresse, Kennung und Messreihe bleiben. Der Vektor zieht mit der nächsten Nacht nach
 (`vektoren-taeglich.yml`). `statische-listen`, `detailseiten`, `sitemap-bauen`. Cache **v194 → v195**, `ASSET_V` und alle `?v=`.
+Mit 0.59.0 (Klaus 2026-12-30: „Brauchst du einfach nur aktualisieren"): Karte und Eintrag `rezeptbuch-pro` im Marktplatz Spezial noch einmal aufgefrischt, sonst nichts Neues; die Android-Datei
+holt `spiegeln.mjs` stündlich selbst aus der neuesten Ausgabe. Cache **v195 → v196**.

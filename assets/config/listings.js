@@ -80,8 +80,8 @@ window.FP_LISTINGS = [
   {
     "label": "Mein Rezeptbuch",
     "anchorId": "markt-rezeptbuch",
-    "text": "Rezeptbuch und Kochbuch für die Küche: eigene Rezepte sammeln, ordnen, suchen und kochen. Einkaufszettel nach Läden und Abteilungen, auch gesprochen, mit Angebotspreisen und dem Prospekt des Ladens. Zutaten, Mengen, Einkaufsliste und Wochenplan / Menüplan. Läuft offline auf Handy und Tablet, ganz ohne Konto. Essen, Backen, Gerichte, Speisen, Mahlzeiten.",
-    "text_en": "Recipe book and cookbook for the kitchen: collect, sort, search and cook your own recipes. Shopping list by shop and department, by voice too, with offer prices and the leaflet of the shop. Ingredients, amounts and weekly meal plan. Runs offline on phone and tablet, with no account at all. Food, baking, dishes, meals.",
+    "text": "Rezeptbuch und Kochbuch für die Küche: eigene Rezepte sammeln, ordnen, suchen und kochen. Einkaufszettel nach Läden und Abteilungen, auch gesprochen, mit Angebotspreisen und dem Prospekt des Ladens; was im Wagen liegt, rutscht nach unten. Zutaten, Mengen, Einkaufsliste und Wochenplan / Menüplan. Läuft offline auf Handy und Tablet, ganz ohne Konto. Essen, Backen, Gerichte, Speisen, Mahlzeiten.",
+    "text_en": "Recipe book and cookbook for the kitchen: collect, sort, search and cook your own recipes. Shopping list by shop and department, by voice too, with offer prices and the leaflet of the shop; what is in the trolley moves to the bottom. Ingredients, amounts and weekly meal plan. Runs offline on phone and tablet, with no account at all. Food, baking, dishes, meals.",
     "vorstellung": [
       "Für alle, die gern kochen und backen",
       "Eigene Rezepte sammeln, ordnen und wiederfinden",
