@@ -1800,3 +1800,7 @@ Klaus: *„Zu 1 ja. Text und Bild auffrischen."* (Brief `Familienbuero-Pro/docs/
 **Eingangsbestätigung (Klaus 2026-12-28):** Wer eine App einreicht, bekommt sofort eine Mail, dass sie angekommen ist (`server/einreichung.php`, für
 beide Märkte). Fester Text ohne Formular-Inhalt und höchstens eine je Adresse und Tag, sonst könnte man darüber Fremde anschreiben. Gemerkt wird nur
 ein Hash in `.bestaetigt.json`. Proben: `tests/gegenprobe_einreichung_haertung.sh`. Von Klaus per WebFTP hochgeladen und am 2026-12-28 mit einer echten Einreichung bestätigt. ⚠ Der Editor dort bekam beim ersten Einfügen nur 70 von 387 Zeilen: vor dem Speichern immer die letzte Zeile ansehen.
+
+**Mein Rezeptbuch, Text aufgefrischt (Klaus 2026-12-30: „lade es auf PWA Toolpoint und auf Family Projekt hoch"):** Karte `markt-rezeptbuch` nennt den neuen Einkaufszettel
+(Läden und Abteilungen, gesprochen, Angebotspreise, Prospekt), dazu eine Zeile in `vorstellung`. Adresse, Kennung und Messreihe bleiben. Der Vektor zieht mit der nächsten Nacht nach
+(`vektoren-taeglich.yml`). `statische-listen`, `detailseiten`, `sitemap-bauen`. Cache **v194 → v195**, `ASSET_V` und alle `?v=`.
