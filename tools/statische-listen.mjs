@@ -265,6 +265,8 @@ export function markteintraege(listings, wache) {
          * beschneidet (siehe `vorstellung` darüber). Rot: kein Weg zur App. */
         appUrl: aufEis ? "" : safeUrl(x.appUrl),
         video: videoVon(x),
+        /* Die Apps zum Herunterladen (Notizblock, 2026-12-31), nur für die Detailseite. Rot: kein Weg zur App. */
+        laden: aufEis ? {} : { android: safeUrl(x.laden?.android), windows: safeUrl(x.laden?.windows) },
         /* Vermerk „neu gestaltet“ (Klaus 2026-11-25): ein Datum für den Neu-Knopf an der Karte. Diese Liste beschneidet. */
         neu: /^\d{4}-\d{2}-\d{2}$/.test(String(x.neu || "")) ? String(x.neu) : ""
       };

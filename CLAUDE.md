@@ -1810,3 +1810,6 @@ holt `spiegeln.mjs` stündlich selbst aus der neuesten Ausgabe. Cache **v195 →
 **Küchenzettel heißt jetzt Notizblock (Auftrag von Klaus, 2026-12-31):** Karte `eigen-kuechenzettel` mit neuem Namen, Text, `vorstellung` und `besonders`, Kategorie „Büro“. Kennung,
 Adresse und Messreihe bleiben; die Adresse ändert sich erst mit der Umbenennung des Repos (dann auch `forschung/messziele.json` und `tests/gegenprobe_angleichen.sh`).
 `statische-listen`, `detailseiten`, `sitemap-bauen`. Cache **v196 → v197**, `ASSET_V` und alle `?v=`.
+
+**Notizblock für Android und Windows (Auftrag von Klaus, 2026-12-31):** neues Feld `laden: { android, windows }` am Eintrag, gezeigt nur auf der Detailseite, nie bei roter Ampel;
+das Studio nimmt es mit. Die Adressen zeigen auf `…/releases/latest/download/…` und gelten für jede spätere Fassung. Kein Preis, kein Eintrag im Marktplatz Spezial. Cache **v197 → v198**, `ASSET_V` und alle `?v=`.

@@ -215,7 +215,11 @@ export function inhalt(e, punkte, alle) {
            (e.appUrl && e.appUrl !== e.url
              ? ` <a class="btn ghost ext zur-app" href="${esc(e.appUrl)}" target="_blank"` +
                ` rel="${relFuer(e.eigen)}">Zur App</a>`
-             : '') + '</p>');
+             : '') +
+           /* Die App fürs Gerät (Notizblock, 2026-12-31): `laden` in listings.js; bei roter Ampel schon geleert */
+           [['android', 'Für Android'], ['windows', 'Für Windows']].filter(([k]) => e.laden?.[k])
+             .map(([k, wort]) => ` <a class="btn ghost" href="${esc(e.laden[k])}" rel="${relFuer(e.eigen)}">${wort} ⬇</a>`).join('') + '</p>');
+    if (e.laden?.android || e.laden?.windows) T.push('        <p class="det-hinweis">Android und Windows fragen beim ersten Installieren nach, weil die App nicht aus einem Store kommt.</p>');
   } else {
     T.push('        <p class="det-hinweis">Der Link ist zurzeit ausgesetzt. Der Eintrag' +
            ' bleibt sichtbar; der Grund steht im Marktplatz an der Karte.</p>');

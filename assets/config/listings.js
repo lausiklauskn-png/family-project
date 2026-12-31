@@ -21,6 +21,8 @@
  *               und steht beschriftet im Bewertungs-Fenster, damit niemand
  *               zwei Zahlen für dieselbe Sache hält. OHNE dieses Feld ändert
  *               sich nichts: `url` ist dann Link UND Mess-Ziel.
+ *     laden:    optional — { android, windows }: Adressen zum Herunterladen der App fürs Gerät. Nur die Detailseite zeigt sie,
+ *               und nur ohne rote Ampel. Adressen ohne Fassung im Namen nehmen (…/releases/latest/download/…), sonst veralten sie.
  *     img:      PFLICHT — Bild-Link (https, JPG/PNG/WebP; KEIN SVG),
  *     category: optionale Kategorie,
  *     own:      true = Klaus' eigene Beispiel-App (aus seinen Repos). Zählt
@@ -662,8 +664,8 @@ window.FP_LISTINGS = [
   {
     "label": "Notizblock",
     "anchorId": "eigen-kuechenzettel",
-    "text": "Notizen, Erinnerungen, Termine und Einkaufszettel in einer App: geschrieben, gesprochen oder fotografiert, offline auf dem Gerät und ohne Konto. „Erinnere mich morgen um neun“ steht von selbst im Kalender. Einkaufszettel nach Läden und Abteilungen, Zutaten aus Rezepten, Portemonnaie mit Bon-Foto, Taschenrechner und Notizblätter mit gerade gezogenen Fotos, Texterkennung und Ausgabe als PDF oder Word. Wer möchte, gleicht Handy, Tablet und PC verschlüsselt ab. Merkzettel, Tagebuch, Kalender, Einkaufsliste, Haushaltsbuch.",
-    "text_en": "Notes, reminders, appointments and shopping lists in one app: written, spoken or photographed, offline on the device and with no account. “Remind me tomorrow at nine” goes into the calendar by itself. Shopping lists by shop and section, ingredients from recipes, a wallet with receipt photos, a calculator, and note sheets with straightened photos, text recognition and output as PDF or Word. If you like, phone, tablet and PC sync encrypted. Memo, diary, calendar, grocery list, household budget. The app itself speaks German.",
+    "text": "Notizen, Erinnerungen, Termine und Einkaufszettel in einer App: geschrieben, gesprochen oder fotografiert, offline auf dem Gerät und ohne Konto. „Erinnere mich morgen um neun“ steht von selbst im Kalender. Einkaufszettel nach Läden und Abteilungen, Zutaten aus Rezepten, Portemonnaie mit Bon-Foto, Taschenrechner und Notizblätter mit gerade gezogenen Fotos, Texterkennung, Textmarker, Zeichnen und Ausgabe als PDF oder Word. Im Browser, als Android-App und für Windows. Wer möchte, gleicht Handy, Tablet und PC verschlüsselt ab. Merkzettel, Tagebuch, Kalender, Einkaufsliste, Haushaltsbuch.",
+    "text_en": "Notes, reminders, appointments and shopping lists in one app: written, spoken or photographed, offline on the device and with no account. “Remind me tomorrow at nine” goes into the calendar by itself. Shopping lists by shop and section, ingredients from recipes, a wallet with receipt photos, a calculator, and note sheets with straightened photos, text recognition, highlighter, drawing and output as PDF or Word. In the browser, as an Android app and for Windows. If you like, phone, tablet and PC sync encrypted. Memo, diary, calendar, grocery list, household budget. The app itself speaks German.",
     "vorstellung": [
       "Für alles, was schnell festgehalten werden soll",
       "Schreiben, sprechen oder fotografieren",
@@ -676,6 +678,10 @@ window.FP_LISTINGS = [
     "by": "@klaus",
     "url": "https://lausiklauskn-png.github.io/Kuechenzettel/",
     "img": "https://lausiklauskn-png.github.io/Kuechenzettel/icons/icon-512.png",
+    "laden": {
+      "android": "https://github.com/lausiklauskn-png/Kuechenzettel/releases/latest/download/Notizblock.apk",
+      "windows": "https://github.com/lausiklauskn-png/Kuechenzettel/releases/latest/download/Notizblock-Windows-setup.exe"
+    },
     "category": "Büro",
     "own": true
   },
