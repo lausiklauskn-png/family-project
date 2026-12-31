@@ -17900,8 +17900,8 @@
    ]
   },
   "eigen-notizblock": {
-   "name": "Kuechenzettel",
-   "url": "https://lausiklauskn-png.github.io/Kuechenzettel/",
+   "name": "Notizblock",
+   "url": "https://lausiklauskn-png.github.io/Notizblock/",
    "punkte": [
     {
      "von": "2026-08-06",
@@ -17974,6 +17974,23 @@
       "leistung: Anfragen zum Blockieren des Renderings",
       "leistung: Effiziente Verweildauer im Cache verwenden",
       "leistung: Netzwerkabhängigkeitsbaum"
+     ]
+    },
+    {
+     "von": "2026-12-31",
+     "bis": "2026-12-31",
+     "leistung": 94,
+     "bedienbarkeit": 100,
+     "gute_praxis": 100,
+     "auffindbarkeit": 100,
+     "geraet": "handy",
+     "quelle": "eigen",
+     "werkzeug": "12.8.2",
+     "mangel": [
+      "bedienbarkeit: Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen.",
+      "leistung: Effiziente Verweildauer im Cache verwenden",
+      "leistung: JavaScript komprimieren",
+      "leistung: Ressourcen entfernen, die das Rendering blockieren"
      ]
     }
    ]
