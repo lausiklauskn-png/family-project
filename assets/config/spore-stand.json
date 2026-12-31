@@ -1,6 +1,6 @@
 {
   "_hinweis": "Bericht der nächtlichen Prüfung (Katalog-Spore Stufe 2 + 3). Wird von tools/vektoren-bauen.mjs geschrieben — Änderungen von Hand gehen beim nächsten Lauf verloren. Sperren und Freigaben gehören in assets/config/wache-hand.json.",
-  "geprueft": "2026-12-30T09:48:52.383Z",
+  "geprueft": "2026-12-31T09:48:51.334Z",
   "eintraege": {
     "markt-bookledgerpro": {
       "url": "https://lausiklauskn-png.github.io/BookLedgerPro/sbkim/spore.json",
@@ -30,8 +30,7 @@
         "bedienbarkeit": 100,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
-        "stand": "gemessen",
-        "gemessen": "2026-12-26",
+        "gemessen": "2026-12-31",
         "quelle": "google",
         "werkzeug": "13.9.0",
         "hinweise": [
@@ -48,6 +47,7 @@
             "t": "Anfragen zum Blockieren des Renderings"
           }
         ],
+        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/BookLedgerPro/"
       }
     },
@@ -98,11 +98,11 @@
           }
         ],
         "frisch": {
-          "leistung": 95,
+          "leistung": 97,
           "bedienbarkeit": 100,
           "gute_praxis": 100,
           "auffindbarkeit": 100,
-          "gemessen": "2026-12-30",
+          "gemessen": "2026-12-31",
           "quelle": "google",
           "werkzeug": "13.9.0",
           "hinweise": [
@@ -121,7 +121,7 @@
           ]
         },
         "zurueckgehalten": {
-          "zahl": 1,
+          "zahl": 2,
           "noetig": 3,
           "seit": "2026-12-30"
         },
@@ -334,11 +334,14 @@
         "bedienbarkeit": 93,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
-        "stand": "gemessen",
-        "gemessen": "2026-12-26",
+        "gemessen": "2026-12-31",
         "quelle": "google",
         "werkzeug": "13.9.0",
         "hinweise": [
+          {
+            "k": "leistung",
+            "t": "Erzwungener dynamischer Umbruch"
+          },
           {
             "k": "leistung",
             "t": "Netzwerkabhängigkeitsbaum"
@@ -346,10 +349,6 @@
           {
             "k": "leistung",
             "t": "Effiziente Verweildauer im Cache verwenden"
-          },
-          {
-            "k": "leistung",
-            "t": "Bildübermittlung verbessern"
           },
           {
             "k": "bedienbarkeit",
@@ -364,6 +363,7 @@
             "t": "Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen."
           }
         ],
+        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Kimseek/"
       }
     },
@@ -515,8 +515,7 @@
         "bedienbarkeit": 96,
         "gute_praxis": 96,
         "auffindbarkeit": 100,
-        "stand": "gemessen",
-        "gemessen": "2026-12-26",
+        "gemessen": "2026-12-31",
         "quelle": "google",
         "werkzeug": "13.9.0",
         "hinweise": [
@@ -546,6 +545,7 @@
             "t": "Es wurden Browserfehler in der Konsole protokolliert"
           }
         ],
+        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Mein-WorkFloh/"
       }
     },
@@ -572,7 +572,7 @@
           "family-projekt.de",
           "lausiklauskn-png.github.io"
         ],
-        "pruefsumme": "890182c274979bca",
+        "pruefsumme": "c1d24628bc67e14f",
         "status": 200,
         "seit": "2026-12-29",
         "url": "https://pwa-toolpoint.de/"
@@ -725,10 +725,10 @@
         "fehlschlaege": 0,
         "safebrowsing": "nicht_geprueft",
         "ankuendigung": "ohne_spore",
-        "grundlage": "299e805172ea1ebd",
+        "grundlage": "5342761b0cbdf49d",
         "fgrundlage": "d03a998f4df78896",
         "fingerabdruck": "d03a998f4df78896",
-        "pruefsumme": "299e805172ea1ebd",
+        "pruefsumme": "5342761b0cbdf49d",
         "status": 200,
         "seit": "2026-08-10",
         "url": "https://lausiklauskn-png.github.io/Mein-Rezeptbuch/neu/"
@@ -787,8 +787,7 @@
         "bedienbarkeit": 95,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
-        "stand": "gemessen",
-        "gemessen": "2026-12-26",
+        "gemessen": "2026-12-31",
         "quelle": "google",
         "werkzeug": "13.9.0",
         "hinweise": [
@@ -814,6 +813,7 @@
             "t": "Fehlende Quellzuordnungen für große eigene JavaScript-Dateien"
           }
         ],
+        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Muttis-Rezeptbuch/"
       }
     },
@@ -821,7 +821,7 @@
       "lage": "ohne_spore",
       "wache": {
         "ampel": "gruen",
-        "grund": "nur_inhalt",
+        "grund": "unveraendert",
         "fehlschlaege": 0,
         "safebrowsing": "nicht_geprueft",
         "ankuendigung": "ohne_spore",
@@ -838,6 +838,7 @@
         "bedienbarkeit": 100,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
+        "stand": "gemessen",
         "gemessen": "2026-12-30",
         "quelle": "google",
         "werkzeug": "13.9.0",
@@ -858,7 +859,6 @@
             "ms": 150
           }
         ],
-        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Mein-Mixarium/neu/"
       }
     },
@@ -1051,6 +1051,7 @@
         "bedienbarkeit": 88,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
+        "stand": "gemessen",
         "gemessen": "2026-12-30",
         "quelle": "google",
         "werkzeug": "13.9.0",
@@ -1076,7 +1077,6 @@
             "t": "Die Formularelemente sind nicht mit Labels verknüpft"
           }
         ],
-        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/mycel-karte/"
       }
     },
@@ -1147,6 +1147,7 @@
         "bedienbarkeit": 100,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
+        "stand": "gemessen",
         "gemessen": "2026-12-30",
         "quelle": "google",
         "werkzeug": "13.9.0",
@@ -1165,7 +1166,6 @@
             "t": "LCP-Anfrageerkennung"
           }
         ],
-        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Sende-Pruefer/"
       }
     },
@@ -1177,10 +1177,10 @@
         "fehlschlaege": 0,
         "safebrowsing": "nicht_geprueft",
         "ankuendigung": "ohne_spore",
-        "grundlage": "548298bac6c56d4b",
+        "grundlage": "6ec4b6813797d2e9",
         "fgrundlage": "d03a998f4df78896",
         "fingerabdruck": "d03a998f4df78896",
-        "pruefsumme": "548298bac6c56d4b",
+        "pruefsumme": "6ec4b6813797d2e9",
         "status": 200,
         "seit": "2026-09-18",
         "url": "https://family-projekt.de/werkzeuge/ki-schulung.html"
@@ -1231,76 +1231,42 @@
         "url": "https://lausiklauskn-png.github.io/Workfloh-PDF-Page/"
       },
       "messung": {
-        "leistung": 80,
+        "leistung": 74,
         "bedienbarkeit": 100,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
-        "stand": "gemessen",
-        "gemessen": "2026-12-24",
+        "gemessen": "2026-12-31",
         "quelle": "google",
         "werkzeug": "13.9.0",
         "hinweise": [
           {
             "k": "leistung",
             "t": "Reduziere nicht verwendetes JavaScript",
-            "ms": 1500
+            "ms": 2370
           },
           {
             "k": "leistung",
             "t": "JavaScript komprimieren",
-            "ms": 450
+            "ms": 1320
           },
           {
             "k": "leistung",
-            "t": "Effiziente Verweildauer im Cache verwenden"
+            "t": "Reduziere nicht verwendete CSS",
+            "ms": 150
           },
           {
             "k": "gute_praxis",
             "t": "Fehlende Quellzuordnungen für große eigene JavaScript-Dateien"
           }
         ],
-        "frisch": {
-          "leistung": 74,
-          "bedienbarkeit": 100,
-          "gute_praxis": 100,
-          "auffindbarkeit": 100,
-          "gemessen": "2026-12-30",
-          "quelle": "google",
-          "werkzeug": "13.9.0",
-          "hinweise": [
-            {
-              "k": "leistung",
-              "t": "Reduziere nicht verwendetes JavaScript",
-              "ms": 2250
-            },
-            {
-              "k": "leistung",
-              "t": "JavaScript komprimieren",
-              "ms": 1260
-            },
-            {
-              "k": "leistung",
-              "t": "Reduziere nicht verwendete CSS",
-              "ms": 150
-            },
-            {
-              "k": "gute_praxis",
-              "t": "Fehlende Quellzuordnungen für große eigene JavaScript-Dateien"
-            }
-          ]
-        },
-        "zurueckgehalten": {
-          "zahl": 2,
-          "noetig": 3,
-          "seit": "2026-12-29"
-        },
+        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Workflow-PDF/",
         "schaufenster": {
           "leistung": 100,
           "bedienbarkeit": 96,
           "gute_praxis": 100,
           "auffindbarkeit": 100,
-          "gemessen": "2026-12-30",
+          "gemessen": "2026-12-31",
           "quelle": "google",
           "werkzeug": "13.9.0",
           "hinweise": [
@@ -1401,6 +1367,7 @@
         "bedienbarkeit": 100,
         "gute_praxis": 96,
         "auffindbarkeit": 90,
+        "stand": "gemessen",
         "gemessen": "2026-12-30",
         "quelle": "google",
         "werkzeug": "13.9.0",
@@ -1433,7 +1400,6 @@
             "t": "Dokument enthält keine Meta-Beschreibung"
           }
         ],
-        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/SB-KIMTool-Point/"
       }
     },
@@ -1762,6 +1728,7 @@
         "bedienbarkeit": 93,
         "gute_praxis": 100,
         "auffindbarkeit": 54,
+        "stand": "gemessen",
         "gemessen": "2026-12-30",
         "quelle": "google",
         "werkzeug": "13.9.0",
@@ -1792,7 +1759,6 @@
             "t": "Dokument enthält keine Meta-Beschreibung"
           }
         ],
-        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Alis-Moderaum/warehouse.html"
       }
     },
@@ -1926,11 +1892,11 @@
           }
         ],
         "frisch": {
-          "leistung": 93,
+          "leistung": 94,
           "bedienbarkeit": 100,
           "gute_praxis": 100,
           "auffindbarkeit": 100,
-          "gemessen": "2026-12-30",
+          "gemessen": "2026-12-31",
           "quelle": "google",
           "werkzeug": "13.9.0",
           "hinweise": [
@@ -1942,7 +1908,7 @@
             {
               "k": "leistung",
               "t": "JavaScript komprimieren",
-              "ms": 370
+              "ms": 410
             },
             {
               "k": "leistung",
@@ -1951,7 +1917,7 @@
           ]
         },
         "zurueckgehalten": {
-          "zahl": 1,
+          "zahl": 2,
           "noetig": 3,
           "seit": "2026-12-30"
         },
@@ -2023,6 +1989,7 @@
         "bedienbarkeit": 100,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
+        "stand": "gemessen",
         "gemessen": "2026-12-30",
         "quelle": "google",
         "werkzeug": "13.9.0",
@@ -2040,7 +2007,6 @@
             "t": "Anfragen zum Blockieren des Renderings"
           }
         ],
-        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/BookLedger-Basic/"
       }
     },
@@ -2052,10 +2018,10 @@
         "fehlschlaege": 0,
         "safebrowsing": "nicht_geprueft",
         "ankuendigung": "ohne_spore",
-        "grundlage": "e6e1645460f7adcd",
+        "grundlage": "2781c6415f4c7d3b",
         "fgrundlage": "d03a998f4df78896",
         "fingerabdruck": "d03a998f4df78896",
-        "pruefsumme": "e6e1645460f7adcd",
+        "pruefsumme": "2781c6415f4c7d3b",
         "status": 200,
         "seit": "2026-11-27",
         "url": "https://lausiklauskn-png.github.io/Private-Akte/"
@@ -2112,10 +2078,10 @@
         "fehlschlaege": 0,
         "safebrowsing": "nicht_geprueft",
         "ankuendigung": "ohne_spore",
-        "grundlage": "e3489257631e1337",
+        "grundlage": "643769b2aead0e0a",
         "fgrundlage": "d03a998f4df78896",
         "fingerabdruck": "d03a998f4df78896",
-        "pruefsumme": "e3489257631e1337",
+        "pruefsumme": "643769b2aead0e0a",
         "status": 200,
         "seit": "2026-11-27",
         "url": "https://lausiklauskn-png.github.io/Meine-Familienakte/"
@@ -2149,6 +2115,40 @@
             "t": "Fehlende Quellzuordnungen für große eigene JavaScript-Dateien"
           }
         ],
+        "frisch": {
+          "leistung": 55,
+          "bedienbarkeit": 100,
+          "gute_praxis": 100,
+          "auffindbarkeit": 100,
+          "gemessen": "2026-12-31",
+          "quelle": "google",
+          "werkzeug": "13.9.0",
+          "hinweise": [
+            {
+              "k": "leistung",
+              "t": "Reduziere nicht verwendetes JavaScript",
+              "ms": 3930
+            },
+            {
+              "k": "leistung",
+              "t": "Reduziere nicht verwendete CSS",
+              "ms": 330
+            },
+            {
+              "k": "leistung",
+              "t": "Effiziente Verweildauer im Cache verwenden"
+            },
+            {
+              "k": "gute_praxis",
+              "t": "Fehlende Quellzuordnungen für große eigene JavaScript-Dateien"
+            }
+          ]
+        },
+        "zurueckgehalten": {
+          "zahl": 1,
+          "noetig": 3,
+          "seit": "2026-12-31"
+        },
         "url": "https://lausiklauskn-png.github.io/Meine-Familienakte/"
       }
     },
@@ -2223,8 +2223,7 @@
         "bedienbarkeit": 100,
         "gute_praxis": 100,
         "auffindbarkeit": 63,
-        "stand": "gemessen",
-        "gemessen": "2026-12-27",
+        "gemessen": "2026-12-31",
         "quelle": "google",
         "werkzeug": "13.9.0",
         "hinweise": [
@@ -2245,6 +2244,7 @@
             "t": "Seite ist von Indexierung ausgeschlossen"
           }
         ],
+        "stand": "gemessen",
         "url": "https://lausiklauskn-png.github.io/Familienbuero-Pro/"
       }
     }
