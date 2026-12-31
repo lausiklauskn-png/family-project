@@ -1622,22 +1622,22 @@
         "url": "https://lausiklauskn-png.github.io/Kuechenzettel/"
       },
       "messung": {
-        "leistung": 100,
-        "bedienbarkeit": 95,
+        "leistung": 94,
+        "bedienbarkeit": 100,
         "gute_praxis": 100,
         "auffindbarkeit": 100,
         "stand": "gemessen",
-        "gemessen": "2026-12-29",
-        "quelle": "google",
-        "werkzeug": "13.9.0",
+        "gemessen": "2026-12-31",
+        "quelle": "eigen",
+        "werkzeug": "12.8.2",
         "hinweise": [
           {
             "k": "leistung",
-            "t": "Netzwerkabhängigkeitsbaum"
+            "t": "JavaScript komprimieren"
           },
           {
             "k": "leistung",
-            "t": "Anfragen zum Blockieren des Renderings"
+            "t": "Ressourcen entfernen, die das Rendering blockieren"
           },
           {
             "k": "leistung",
@@ -1645,14 +1645,10 @@
           },
           {
             "k": "bedienbarkeit",
-            "t": "Überschriftenelemente sind nicht in einer fortlaufenden absteigenden Reihenfolge angeordnet"
-          },
-          {
-            "k": "bedienbarkeit",
-            "t": "Dokument hat keine Hauptmarkierung."
+            "t": "Elemente mit sichtbarem Textlabel haben keine passenden barrierefreien Namen."
           }
         ],
-        "url": "https://lausiklauskn-png.github.io/Kuechenzettel/"
+        "url": "https://lausiklauskn-png.github.io/Notizblock/"
       }
     },
     "eigen-alis-moderaum": {
