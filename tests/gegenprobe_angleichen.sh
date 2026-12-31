@@ -56,19 +56,19 @@ echo "═══ A · Angleichen und doppelte Messung ═══"
 probe "ein Forschungs-Ziel misst weiter, obwohl der Marktplatz es misst" \
       "zweimal gemessen" forschung/messziele.json \
       '"id": "eigen-kuechenzettel",
-      "name": "Küchenzettel",
-      "url": "https://lausiklauskn-png.github.io/Kuechenzettel/",
-      "repo": "Kuechenzettel",
+      "name": "Notizblock",
+      "url": "https://lausiklauskn-png.github.io/Notizblock/",
+      "repo": "Notizblock",
       "aktiv": false,' \
       '"id": "eigen-kuechenzettel",
-      "name": "Küchenzettel",
-      "url": "https://lausiklauskn-png.github.io/Kuechenzettel/",
-      "repo": "Kuechenzettel",
+      "name": "Notizblock",
+      "url": "https://lausiklauskn-png.github.io/Notizblock/",
+      "repo": "Notizblock",
       "aktiv": true,'
 probe "eine App von PWA Toolpoint fehlt hier" \
       "jede App aus PWA Toolpoint" assets/config/listings.js \
-      '"url": "https://lausiklauskn-png.github.io/Kuechenzettel/",' \
-      '"url": "https://lausiklauskn-png.github.io/Kuechenzettel-weg/",'
+      '"url": "https://lausiklauskn-png.github.io/Notizblock/",' \
+      '"url": "https://lausiklauskn-png.github.io/Notizblock-weg/",'
 
 echo "═══ B · Wartung ═══"
 probe "Alis Moderaum steht nicht mehr auf Wartung" \

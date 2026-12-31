@@ -675,8 +675,8 @@ window.FP_LISTINGS = [
     ],
     "besonders": "Ein gesprochener Satz landet von selbst dort, wo er hingehört: im Kalender, auf dem Einkaufszettel, im Portemonnaie oder bei den Notizen.",
     "by": "@klaus",
-    "url": "https://lausiklauskn-png.github.io/Kuechenzettel/",
-    "img": "https://lausiklauskn-png.github.io/Kuechenzettel/icons/icon-512.png?v=2",
+    "url": "https://lausiklauskn-png.github.io/Notizblock/",
+    "img": "https://lausiklauskn-png.github.io/Notizblock/icons/icon-512.png?v=2",
     "category": "Büro",
     "own": true
   },

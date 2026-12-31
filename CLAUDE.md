@@ -1813,4 +1813,4 @@ Adresse und Messreihe bleiben; die Adresse ändert sich erst mit der Umbenennung
 
 **Notizblock 1.0.0 (Auftrag von Klaus, 2026-12-31):** Die Karte `eigen-kuechenzettel` steht für die Web-App (Basic), Zeichen weiß ohne Farbrand, Bild mit `?v=2`, Text um Markieren, Malen und Notizzettel
 ergänzt. Android und Windows gibt es im Marktplatz Spezial: `notizblock-pro` („Notizblock Pro“, `bald: true`), Zeichen mit Farbring, Windows aus dem eigenen Release `windows-v…`.
-Kein Preis, keine Download-Adresse auf der Seite. Cache **v197 → v198**, `ASSET_V` und alle `?v=`.
+Adresse und Bild unter der neuen Adresse `…/Notizblock/` (Repo umbenannt), Kennung und Messreihe bleiben. Kein Preis, keine Download-Adresse auf der Seite. Cache **v197 → v198**, `ASSET_V` und alle `?v=`.

@@ -74,7 +74,7 @@ soll("waehle: ohne passende Datei → null", waehle([{ tag_name: "v1", assets: [
   const apk = (v) => [`Notizblock-${v}.apk`, `Notizblock-${v}.apk.sha256`, "SHA256SUMS"].map((name) => ({ name, size: 1 })), exe = (v) => [`Notizblock-Windows-${v}-x64-setup.exe`, `Notizblock-Windows-${v}-x64-setup.exe.sha256`].map((name) => ({ name, size: 1 }));
   const nimm = (l) => ["android", "windows"].map((art) => { const w = waehle(l, art, echt, app); return w ? w.tag + " " + w.version + " " + w.datei : "nichts"; }).join(" | ");
   const A = (v, zeit) => ({ tag_name: "v" + v, published_at: zeit, assets: apk(v) }), W = (v, zeit) => ({ tag_name: "windows-v" + v, published_at: zeit, assets: exe(v) }), ziel = "v1.0.0 1.0.0 Notizblock-1.0.0.apk | windows-v1.0.0 1.0.0 Notizblock-Windows-1.0.0-x64-setup.exe";
-  soll("Notizblock Pro steht in quellen.json", app && app.repo === "Kuechenzettel" && !app.vorab);
+  soll("Notizblock Pro steht in quellen.json", app && app.repo === "Notizblock" && !app.vorab);
   soll("Notizblock Pro: Windows nach Android ausgegeben, beide gefunden", nimm([W("1.0.0", "2"), A("1.0.0", "1")]) === ziel, nimm([W("1.0.0", "2"), A("1.0.0", "1")]));
   soll("Notizblock Pro: Android nach Windows ausgegeben, beide gefunden", nimm([A("1.0.0", "2"), W("1.0.0", "1")]) === ziel);
   const eins = [{ tag_name: "v1.0.0", published_at: "1", assets: [...apk("1.0.0"), ...exe("1.0.0")] }];
