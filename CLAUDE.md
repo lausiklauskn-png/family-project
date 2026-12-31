@@ -1806,3 +1806,7 @@ ein Hash in `.bestaetigt.json`. Proben: `tests/gegenprobe_einreichung_haertung.s
 (`vektoren-taeglich.yml`). `statische-listen`, `detailseiten`, `sitemap-bauen`. Cache **v194 → v195**, `ASSET_V` und alle `?v=`.
 Mit 0.59.0 (Klaus 2026-12-30: „Brauchst du einfach nur aktualisieren"): Karte und Eintrag `rezeptbuch-pro` im Marktplatz Spezial noch einmal aufgefrischt, sonst nichts Neues; die Android-Datei
 holt `spiegeln.mjs` stündlich selbst aus der neuesten Ausgabe. Cache **v195 → v196**.
+
+**Küchenzettel heißt jetzt Notizblock (Auftrag von Klaus, 2026-12-31):** Karte `eigen-kuechenzettel` mit neuem Namen, Text, `vorstellung` und `besonders`, Kategorie „Büro“. Kennung,
+Adresse und Messreihe bleiben; die Adresse ändert sich erst mit der Umbenennung des Repos (dann auch `forschung/messziele.json` und `tests/gegenprobe_angleichen.sh`).
+`statische-listen`, `detailseiten`, `sitemap-bauen`. Cache **v196 → v197**, `ASSET_V` und alle `?v=`.
