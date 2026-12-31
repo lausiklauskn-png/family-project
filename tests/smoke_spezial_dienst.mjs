@@ -68,6 +68,19 @@ soll("waehle: eine Vorabfassung zählt nur, wo die App sie für diese Art erlaub
 soll("quellen.json: Familienakte nimmt Android-Vorabfassungen (so gibt ihr Release-Lauf aus)", (cfg.apps.find((a) => a.id === "familienakte")?.vorab || []).join() === "android");
 soll("waehle: Windows nimmt .msi", waehle(rel, "windows", cfg)?.datei === "c.msi");
 soll("waehle: ohne passende Datei → null", waehle([{ tag_name: "v1", assets: [{ name: "x.zip" }] }], "android", cfg) === null);
+/* Notizblock Pro mit genau den Tag- und Dateinamen, die sein Repo ausgibt (android-signiert.yml, windows.yml), und den echten Regeln aus quellen.json: Windows zuletzt, Android zuletzt, beide in einem Release. */
+{
+  const echt = JSON.parse(await readFile(new URL("../server/spezial/quellen.json", import.meta.url), "utf8")), app = echt.apps.find((a) => a.id === "notizblock-pro");
+  const apk = (v) => [`Notizblock-${v}.apk`, `Notizblock-${v}.apk.sha256`, "SHA256SUMS"].map((name) => ({ name, size: 1 })), exe = (v) => [`Notizblock-Windows-${v}-x64-setup.exe`, `Notizblock-Windows-${v}-x64-setup.exe.sha256`].map((name) => ({ name, size: 1 }));
+  const nimm = (l) => ["android", "windows"].map((art) => { const w = waehle(l, art, echt, app); return w ? w.tag + " " + w.version + " " + w.datei : "nichts"; }).join(" | ");
+  const A = (v, zeit) => ({ tag_name: "v" + v, published_at: zeit, assets: apk(v) }), W = (v, zeit) => ({ tag_name: "windows-v" + v, published_at: zeit, assets: exe(v) }), ziel = "v1.0.0 1.0.0 Notizblock-1.0.0.apk | windows-v1.0.0 1.0.0 Notizblock-Windows-1.0.0-x64-setup.exe";
+  soll("Notizblock Pro steht in quellen.json", app && app.repo === "Kuechenzettel" && !app.vorab);
+  soll("Notizblock Pro: Windows nach Android ausgegeben, beide gefunden", nimm([W("1.0.0", "2"), A("1.0.0", "1")]) === ziel, nimm([W("1.0.0", "2"), A("1.0.0", "1")]));
+  soll("Notizblock Pro: Android nach Windows ausgegeben, beide gefunden", nimm([A("1.0.0", "2"), W("1.0.0", "1")]) === ziel);
+  const eins = [{ tag_name: "v1.0.0", published_at: "1", assets: [...apk("1.0.0"), ...exe("1.0.0")] }];
+  soll("Notizblock Pro: beide in einem Release, jede Art bekommt ihre Datei", nimm(eins) === "v1.0.0 1.0.0 Notizblock-1.0.0.apk | v1.0.0 1.0.0 Notizblock-Windows-1.0.0-x64-setup.exe", nimm(eins));
+  soll("Notizblock Pro: gibt es nur Android neu, bleibt Windows bei seiner neuesten", nimm([A("1.0.1", "3"), W("1.0.0", "2"), A("1.0.0", "1")]) === ziel.replaceAll("v1.0.0 1.0.0 Notizblock-1.0.0.apk", "v1.0.1 1.0.1 Notizblock-1.0.1.apk"));
+}
 soll("waehle: ein Dateiname mit Pfad wird nicht genommen", waehle([{ tag_name: "v1", assets: [{ name: "../böse.apk" }] }], "android", cfg) === null);
 soll("quellen.json: jede Kennung passt zum Passkey-Muster", cfg.apps.every((a) => K.APP_RE.test(a.id)) && new Set(cfg.apps.map((a) => a.id)).size === cfg.apps.length);
 
