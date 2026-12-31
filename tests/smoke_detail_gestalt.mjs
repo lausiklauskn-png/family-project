@@ -23,6 +23,7 @@ import { execFileSync } from "node:child_process";
 import { join, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { messStufe } from "../tools/statische-listen.mjs";
+import { UMGEZOGEN } from "../tools/lib/umgezogen.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 let gruen = 0, rot = 0, stumm = 0;
@@ -204,7 +205,13 @@ ok(/\.mk-ms-w\.is-gut\{color:var\(--ms-gut\)/.test(css),
 {
   const { PRUEFER } = await import("../tools/detailseiten.mjs");
   const alle = readdirSync(join(WURZEL, "apps"), { withFileTypes: true })
-    .filter((x) => x.isDirectory()).map((x) => x.name);
+    .filter((x) => x.isDirectory() && !UMGEZOGEN[x.name]).map((x) => x.name);
+  /* Umgezogene Seiten: nur eine Weiterleitung, sonst nichts (tools/lib/umgezogen.mjs). */
+  for (const [alt, neu] of Object.entries(UMGEZOGEN)) {
+    const h = existsSync(join(WURZEL, "apps", alt, "index.html")) ? lies(`apps/${alt}/index.html`) : "";
+    ok(h.includes(`content="0; url=../${neu}/"`) && h.includes(`href="https://family-projekt.de/apps/${neu}/"`) && alle.includes(neu), `apps/${alt}/ leitet auf eine Seite weiter, die es gibt`);
+    ok(/name="robots" content="noindex/.test(h) && !lies("sitemap.xml").includes(`/apps/${alt}/`), `apps/${alt}/ ist nicht indexierbar und steht nicht in der Sitemap`);
+  }
 
   const mitKnopf = [], ohneKnopf = [];
   for (const n of alle) {

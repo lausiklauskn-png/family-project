@@ -83,6 +83,11 @@
       "id": "pseudodoc-pro",
       "repo": "PseudoDoc",
       "name": "PseudoDoc Pro"
+    },
+    {
+      "id": "notizblock-pro",
+      "repo": "Notizblock",
+      "name": "Notizblock Pro"
     }
   ]
 }

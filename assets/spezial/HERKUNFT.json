@@ -74,6 +74,14 @@
       "datei": "pseudodoc-pro.png",
       "sha256": "7d3fa974e355988cfdc30281717f2d96780652c11cf347ac57adbaa8e2ba18b7",
       "_": "das Android-Symbol der Pro-App, auf 128 px verkleinert"
+    },
+    "notizblock-pro": {
+      "repo": "lausiklauskn-png/Notizblock",
+      "stand": "c9f3ece",
+      "pfad": "docs/vorschau/logo/logo-pro-rund.png",
+      "datei": "notizblock-pro.png",
+      "sha256": "a25d165315b0826eb27c025bdae5364de5f40822fecd41c99dcb358efe46d205",
+      "_": "Pro-Zeichen mit Farbring, dasselbe wie in der Android- und Windows-App"
     }
   },
   "qrcode-generator": {
