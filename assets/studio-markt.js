@@ -531,7 +531,6 @@
     if (e.besonders) o.besonders = String(e.besonders);
     if (e.appUrl) o.appUrl = String(e.appUrl).trim();
     if (e.video && typeof e.video === "object") o.video = e.video;
-    if (e.laden && typeof e.laden === "object") o.laden = e.laden;
     if (/^\d{4}-\d{2}-\d{2}$/.test(String(e.neu || ""))) o.neu = String(e.neu);
     return o;
   }
