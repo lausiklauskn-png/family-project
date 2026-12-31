@@ -661,7 +661,7 @@ window.FP_LISTINGS = [
   },
   {
     "label": "Notizblock",
-    "anchorId": "eigen-kuechenzettel",
+    "anchorId": "eigen-notizblock",
     "text": "Notizen, Erinnerungen, Termine und Einkaufszettel in einer App: geschrieben, gesprochen oder fotografiert, offline auf dem Gerät und ohne Konto. „Erinnere mich morgen um neun“ steht von selbst im Kalender. Zettel sortieren nach Datum oder A bis Z. Einkaufszettel nach Läden und Abteilungen, Zutaten aus Rezepten, Portemonnaie mit Bon-Foto, Taschenrechner und Notizblätter mit gerade gezogenen Fotos und Texterkennung, zum Markieren, Malen und mit Notizzetteln am Rand, Ausgabe als PDF oder Word. Wer möchte, gleicht Handy, Tablet und PC verschlüsselt ab. Merkzettel, Tagebuch, Kalender, Einkaufsliste, Haushaltsbuch.",
     "text_en": "Notes, reminders, appointments and shopping lists in one app: written, spoken or photographed, offline on the device and with no account. “Remind me tomorrow at nine” goes into the calendar by itself. Sort notes by date or A to Z. Shopping lists by shop and section, ingredients from recipes, a wallet with receipt photos, a calculator, and note sheets with straightened photos and text recognition, for highlighting, drawing and sticky notes in the margin, output as PDF or Word. If you like, phone, tablet and PC sync encrypted. Memo, diary, calendar, grocery list, household budget. The app itself speaks German.",
     "vorstellung": [

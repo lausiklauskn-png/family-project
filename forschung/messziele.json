@@ -95,7 +95,7 @@
       "grund": "steht seit 2026-09-28 selbst im Marktplatz (angeglichen an PWA Toolpoint, Klaus' Auftrag) und wird dort gemessen. Zweimal geführt hieße zwei Punkte für denselben Tag aus zwei Wegen — dasselbe Muster wie eigen-sage. ⚠ Die KENNUNG bleibt absichtlich dieselbe: sie IST die Identität der Messreihe (siehe _felder.id). Fällt der Marktplatz-Eintrag weg, hier wieder auf true."
     },
     {
-      "id": "eigen-kuechenzettel",
+      "id": "eigen-notizblock",
       "name": "Notizblock",
       "url": "https://lausiklauskn-png.github.io/Notizblock/",
       "repo": "Notizblock",

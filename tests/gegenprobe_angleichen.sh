@@ -55,12 +55,12 @@ else echo "  ✗ SCHON ROT — kein Fall misst etwas."; exit 2; fi
 echo "═══ A · Angleichen und doppelte Messung ═══"
 probe "ein Forschungs-Ziel misst weiter, obwohl der Marktplatz es misst" \
       "zweimal gemessen" forschung/messziele.json \
-      '"id": "eigen-kuechenzettel",
+      '"id": "eigen-notizblock",
       "name": "Notizblock",
       "url": "https://lausiklauskn-png.github.io/Notizblock/",
       "repo": "Notizblock",
       "aktiv": false,' \
-      '"id": "eigen-kuechenzettel",
+      '"id": "eigen-notizblock",
       "name": "Notizblock",
       "url": "https://lausiklauskn-png.github.io/Notizblock/",
       "repo": "Notizblock",

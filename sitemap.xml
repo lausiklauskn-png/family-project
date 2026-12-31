@@ -132,12 +132,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://family-projekt.de/apps/eigen-kuechenzettel/</loc>
+    <loc>https://family-projekt.de/apps/eigen-muttis-rezeptbuch/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://family-projekt.de/apps/eigen-muttis-rezeptbuch/</loc>
+    <loc>https://family-projekt.de/apps/eigen-notizblock/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

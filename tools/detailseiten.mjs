@@ -70,6 +70,8 @@ import { dirname, resolve, join } from "node:path";
 import {
   leseConfig, leseWache, markteintraege, esc, relFuer, messStufe, MESS_SYMBOL
 } from "./statische-listen.mjs";
+import { UMGEZOGEN, weiterleitung } from "./lib/umgezogen.mjs";
+
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BASIS = "https://family-projekt.de";
@@ -569,10 +571,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
 
+  for (const [alt, neu] of Object.entries(UMGEZOGEN)) {
+    const e = alle.find((x) => x.anchorId === neu); if (!e) continue;
+    const html = weiterleitung(neu, esc(e.label), BASIS), datei = join(WURZEL, "apps", alt, "index.html");
+    if ((existsSync(datei) ? readFileSync(datei, "utf8") : null) === html) continue;
+    abweichend++;
+    if (!pruefen) { mkdirSync(dirname(datei), { recursive: true }); writeFileSync(datei, html, "utf8"); geschrieben++; }
+  }
+
   /* ⚠ VERWAISTE SEITEN werden GEMELDET, nicht gelöscht. Eine Seite, die einmal
    * im Netz stand, wird zum Grabstein — sie zu löschen gäbe eine 404 für eine
    * Adresse, die Google kennt. Was damit geschieht, entscheidet Klaus. */
-  const soll = new Set(alle.map((e) => e.anchorId));
+  const soll = new Set([...alle.map((e) => e.anchorId), ...Object.keys(UMGEZOGEN)]);
   const verz = join(WURZEL, "apps");
   const verwaist = existsSync(verz)
     ? readdirSync(verz, { withFileTypes: true })

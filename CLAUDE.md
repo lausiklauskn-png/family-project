@@ -1811,6 +1811,7 @@ holt `spiegeln.mjs` stündlich selbst aus der neuesten Ausgabe. Cache **v195 →
 Adresse und Messreihe bleiben; die Adresse ändert sich erst mit der Umbenennung des Repos (dann auch `forschung/messziele.json` und `tests/gegenprobe_angleichen.sh`).
 `statische-listen`, `detailseiten`, `sitemap-bauen`. Cache **v196 → v197**, `ASSET_V` und alle `?v=`.
 
-**Notizblock 1.0.0 (Auftrag von Klaus, 2026-12-31):** Die Karte `eigen-kuechenzettel` steht für die Web-App (Basic), Zeichen weiß ohne Farbrand, Bild mit `?v=2`, Text um Markieren, Malen und Notizzettel
+**Notizblock 1.0.0 (Auftrag von Klaus, 2026-12-31):** Die Karte `eigen-notizblock` (vorher `eigen-kuechenzettel`) steht für die Web-App (Basic), Zeichen weiß ohne Farbrand, Bild mit `?v=2`, Text um Markieren, Malen und Notizzettel
 ergänzt. Android und Windows gibt es im Marktplatz Spezial: `notizblock-pro` („Notizblock Pro“, `bald: true`), Zeichen mit Farbring, Windows aus dem eigenen Release `windows-v…`.
-Adresse und Bild unter der neuen Adresse `…/Notizblock/` (Repo umbenannt), Kennung und Messreihe bleiben. Kein Preis, keine Download-Adresse auf der Seite. Cache **v197 → v198**, `ASSET_V` und alle `?v=`.
+Adresse und Bild unter der neuen Adresse `…/Notizblock/` (Repo umbenannt). Die Messreihe ist unter die neue Kennung mitgezogen,
+die alte Adresse der Detailseite leitet weiter (`tools/lib/umgezogen.mjs`). Kein Preis, keine Download-Adresse auf der Seite. Cache **v197 → v198**, `ASSET_V` und alle `?v=`.
