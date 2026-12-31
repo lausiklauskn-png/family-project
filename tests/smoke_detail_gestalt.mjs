@@ -124,6 +124,7 @@ ok(/\.mk-ms-w\.is-gut\{color:var\(--ms-gut\)/.test(css),
        * für die `?v=`-Angaben. Ohne sie stirbt es mit ENOENT, und die rote
        * Zeile trüge den Namen eines Lesefehlers statt den einer Zusicherung. */
       cpSync(join(WURZEL, "sw.js"), join(weg, "sw.js"));
+      cpSync(join(WURZEL, "index.html"), join(weg, "index.html"));   /* das Zeichen des Marktplatzes */
       mkdirSync(join(weg, "apps"), { recursive: true });
       /* EIN Eintrag verliert die neuen Felder. Genommen wird der erste, der
        * sie trägt — nicht ein fest hingeschriebener Name, der morgen falsch

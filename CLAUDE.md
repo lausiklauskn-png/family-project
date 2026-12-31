@@ -1815,3 +1815,5 @@ Adresse und Messreihe bleiben; die Adresse ändert sich erst mit der Umbenennung
 ergänzt. Android und Windows gibt es im Marktplatz Spezial: `notizblock-pro` („Notizblock Pro“, `bald: true`), Zeichen mit Farbring, Windows aus dem eigenen Release `windows-v…`.
 Adresse und Bild unter der neuen Adresse `…/Notizblock/` (Repo umbenannt). Die Messreihe ist unter die neue Kennung mitgezogen,
 die alte Adresse der Detailseite leitet weiter (`tools/lib/umgezogen.mjs`). Kein Preis, keine Download-Adresse auf der Seite. Cache **v197 → v198**, `ASSET_V` und alle `?v=`.
+
+**Zeichen im Reiter (Klaus 2026-12-31):** jede Detailseite trägt das Zeichen ihrer App statt das des Marktplatzes (`tools/lib/zeichen.mjs`, in beiden Märkten gleich). Es kommt aus `img` der Karte; ist das Bild kein Quadrat, steht das richtige in `EIGENES`. Ohne eigenes Bild bleibt das Marktplatz-Zeichen. Nach einer neuen Karte: `node tests/smoke_app_zeichen.mjs` holt jedes Bild.

@@ -71,6 +71,7 @@ import {
   leseConfig, leseWache, markteintraege, esc, relFuer, messStufe, MESS_SYMBOL
 } from "./statische-listen.mjs";
 import { UMGEZOGEN, weiterleitung } from "./lib/umgezogen.mjs";
+import { zeichenZeilen } from "./lib/zeichen.mjs";
 
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -479,14 +480,18 @@ export function uebersichtInhalt(alle) {
 }
 
 /* ---- Seitenbau ------------------------------------------------------------ */
+/* Das Zeichen des Marktplatzes, dieselbe Zeile wie auf der Startseite: für die
+ * Übersicht und für Karten ohne eigenes Bild. */
+const MARKT_ZEICHEN = (lies("index.html").match(/<link rel="icon" href="data:image[^>]*>/) || [""])[0];
 const VORLAGE = readFileSync(new URL("vorlagen/detail.html", import.meta.url), "utf8");
 
-export function seite({ titel, beschreibung, url, robots, v, inhalt: rumpf, jsonld, tiefe = 2 }) {
+export function seite({ titel, beschreibung, url, robots, v, inhalt: rumpf, jsonld, tiefe = 2, eintrag = null }) {
   return VORLAGE
     .replace(/\{\{TITEL\}\}/g, esc(titel))
     .replace(/\{\{BESCHREIBUNG\}\}/g, esc(beschreibung))
     .replace(/\{\{URL\}\}/g, esc(url))
     .replace(/\{\{ROBOTS\}\}/g, esc(robots))
+    .replace(/\{\{ZEICHEN\}\}/g, () => zeichenZeilen(eintrag, MARKT_ZEICHEN).replace(/\n/g, "\n  "))
     .replace(/\{\{V\}\}/g, esc(v))
     .replace(/\{\{INHALT\}\}/g, rumpf)
     .replace(/\{\{JSONLD\}\}/g, jsonld || "")
@@ -534,7 +539,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     : (typeof e.vorstellung === "string" && e.vorstellung.trim() ? e.vorstellung : e.text));
     if (besch.length < 120) kurz.push(`${e.anchorId} (${besch.length} Zeichen)`);
     const html = seite({
-      titel: `${e.label} — Family Projekt`,
+      eintrag: e, titel: `${e.label} — Family Projekt`,
       beschreibung: besch, url, robots, v: V,
       inhalt: inhalt(e, punkte, alle),
       jsonld: jsonLd(e, url, besch)
