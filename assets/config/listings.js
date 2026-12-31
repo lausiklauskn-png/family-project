@@ -660,21 +660,23 @@ window.FP_LISTINGS = [
     "own": true
   },
   {
-    "label": "Küchenzettel",
+    "label": "Notizblock",
     "anchorId": "eigen-kuechenzettel",
-    "text": "Rezepte als schnelle Notizen: aufschreiben, wiederfinden, kochen. Für alle, denen ein volles Rezeptbuch zu viel ist und der Zettel am Kühlschrank zu wenig. Läuft offline auf dem Handy, ohne Konto. Notizen, Küche, Kochen, Einkauf, Zettel.",
-    "text_en": "Recipes as quick notes: write them down, find them again, cook. For everyone who finds a full recipe book too much and the slip on the fridge too little. Runs offline on the phone, with no account. Notes, kitchen, cooking, shopping, slips.",
+    "text": "Notizen, Erinnerungen, Termine und Einkaufszettel in einer App: geschrieben, gesprochen oder fotografiert, offline auf dem Gerät und ohne Konto. „Erinnere mich morgen um neun“ steht von selbst im Kalender. Einkaufszettel nach Läden und Abteilungen, Zutaten aus Rezepten, Portemonnaie mit Bon-Foto, Taschenrechner und Notizblätter mit gerade gezogenen Fotos, Texterkennung und Ausgabe als PDF oder Word. Wer möchte, gleicht Handy, Tablet und PC verschlüsselt ab. Merkzettel, Tagebuch, Kalender, Einkaufsliste, Haushaltsbuch.",
+    "text_en": "Notes, reminders, appointments and shopping lists in one app: written, spoken or photographed, offline on the device and with no account. “Remind me tomorrow at nine” goes into the calendar by itself. Shopping lists by shop and section, ingredients from recipes, a wallet with receipt photos, a calculator, and note sheets with straightened photos, text recognition and output as PDF or Word. If you like, phone, tablet and PC sync encrypted. Memo, diary, calendar, grocery list, household budget. The app itself speaks German.",
     "vorstellung": [
-      "Für alle, denen ein volles Rezeptbuch zu viel ist",
-      "Rezepte als schnelle Notizen",
-      "Aufschreiben, wiederfinden, kochen",
-      "Läuft offline auf dem Handy, ohne Konto"
+      "Für alles, was schnell festgehalten werden soll",
+      "Schreiben, sprechen oder fotografieren",
+      "Erinnerungen und Termine stehen von selbst im Kalender",
+      "Einkaufszettel nach Läden, Zutaten aus Rezepten",
+      "Portemonnaie mit Bon-Foto und Taschenrechner",
+      "Offline auf dem Gerät, ohne Konto, Abgleich nur auf Wunsch"
     ],
-    "besonders": "Der Zettel vom Kühlschrank, nur dass er nicht verloren geht.",
+    "besonders": "Ein gesprochener Satz landet von selbst dort, wo er hingehört: im Kalender, auf dem Einkaufszettel, im Portemonnaie oder bei den Notizen.",
     "by": "@klaus",
     "url": "https://lausiklauskn-png.github.io/Kuechenzettel/",
     "img": "https://lausiklauskn-png.github.io/Kuechenzettel/icons/icon-512.png",
-    "category": "Küche",
+    "category": "Büro",
     "own": true
   },
   {
