@@ -95,7 +95,7 @@ else {
   await sp.route((u) => !u.href.startsWith(basis), (r) => r.fulfill({ status: 404, body: "" }));
   await p.goto(basis + "markt-spezial.html"); await p.locator('[data-sp-app="workflow-pdf-pro"]').waitFor();
   ok(await p.locator('[data-sp-app="workflow-pdf-pro"] .sp-video a').count() === 2, "Marktplatz Spezial: Workflow PDF Pro trägt Erklärvideo und Kurzfassung");
-  ok(await p.locator(".sp-video").count() === await p.evaluate(() => window.SPEZIAL.apps.filter((a) => a.video).length), "… und sonst nur, wer ein Video hat");
+  ok(await p.locator(".sp-video").count() === await p.evaluate(() => window.SPEZIAL.apps.filter((a) => a.video && document.querySelector('[data-sp-app="' + a.id + '"]')).length), "… und sonst nur, wer ein Video hat (Karten mit „bald“ stehen hier nicht: kein Server)");
   await sp.close(); await b.close(); srv.close();
 }
 console.log(`\n${gruen} grün · ${rot} ROT`);

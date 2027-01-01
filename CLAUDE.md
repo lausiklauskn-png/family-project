@@ -1830,13 +1830,12 @@ die alte Adresse der Detailseite leitet weiter (`tools/lib/umgezogen.mjs`). Kein
 Vorschaubild mit ▶; erst ein Tipp holt den Abspieler der Video-Seite in den Rahmen (`assets/video-rahmen.js`), ohne Skript ist es ein Link. Abschnitt und Prüfung baut `tools/lib/erklaervideo.mjs` (beide Dateien und `tests/smoke_erklaervideo.mjs` byte-gleich
 in beiden Märkten); die alte Form `{ quer, hoch, poster, dauer }` geht weiter. Kennungen mit „entwurf“ werden verworfen. `zeigt` steht da, wenn das Video nicht die App der Karte zeigt (Workflow PDF: zu sehen ist die Pro-Fassung). Im Marktplatz Spezial dasselbe Feld in
 `assets/config/spezial.js`, dort nur als Link. Cache **v199 → v200**.
+Seit 2027-01-01 freigegeben und eingetragen: `private-akte-erklaervideo` (7:22, `zeigt` Private Akte Pro) und `notizblock-erklaervideo` (6:49). Cache **v200 → v201**.
 **Vorbereitet, erst nach Klaus' Freigabe einzutragen** (endgültige Kennung aus `videos.json` nehmen, nie eine mit „-entwurf“):
 
 | App | `assets/config/listings.js`, im Eintrag | `assets/config/spezial.js`, im Eintrag |
 |---|---|---|
 | Meine Familienakte | `eigen-familienakte` | `familienakte` |
-| Private Akte | `eigen-private-akte` | `private-akte` |
 | Private Brain Pro | `markt-privat-brain`, mit `zeigt: "Private Brain Pro"` | `privat-brain-pro` |
-| Notizblock | `eigen-notizblock` | `notizblock-pro` |
 
 Die Zeile: `"video": { "id": "<kennung>", "dauer": "5:07" },` (zeigt das Video die Pro-Fassung, zusätzlich `"zeigt": "<Name> Pro"`). Danach `statische-listen`, `detailseiten`, `sitemap-bauen`, Cache-Bump, `node tests/smoke_erklaervideo.mjs --netz` (prüft die Kennungen an der echten `videos.json`).
