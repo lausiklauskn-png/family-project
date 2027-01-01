@@ -78,7 +78,7 @@ else {
     await p.locator(".vt-tafel").click();
     await p.locator("#video iframe").waitFor();
     await p.waitForTimeout(200);
-    ok(geholt.some((u) => u === `abspielen.html?id=${e.video.id}`), `${breite} px: ein Tipp holt den Abspieler in den Rahmen`);
+    ok(geholt.some((u) => u === `abspielen.html?id=${e.video.id}&rahmen=1&start=1`), `${breite} px: ein Tipp holt den Abspieler in den Rahmen`);
     ok(c.pages().length === 1, `${breite} px: dabei geht kein neues Fenster auf`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${breite} px: nichts ragt seitlich hinaus`);
     if (e.video.kurz) {

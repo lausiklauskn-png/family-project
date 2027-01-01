@@ -1831,10 +1831,7 @@ Vorschaubild mit ▶; erst ein Tipp holt den Abspieler der Video-Seite in den Ra
 in beiden Märkten); die alte Form `{ quer, hoch, poster, dauer }` geht weiter. Kennungen mit „entwurf“ werden verworfen. `zeigt` steht da, wenn das Video nicht die App der Karte zeigt (Workflow PDF: zu sehen ist die Pro-Fassung). Im Marktplatz Spezial dasselbe Feld in
 `assets/config/spezial.js`, dort nur als Link. Cache **v199 → v200**.
 Seit 2027-01-01 freigegeben und eingetragen: `private-akte-erklaervideo` (7:22, `zeigt` Private Akte Pro), `notizblock-erklaervideo` (6:49) und `private-brain-pro-erklaervideo` (4:05, `zeigt` Private Brain Pro). Cache **v200 → v201**.
-**Vorbereitet, erst nach Klaus' Freigabe einzutragen** (endgültige Kennung aus `videos.json` nehmen, nie eine mit „-entwurf“):
+Seit 2027-01-01 auch `familienakte-erklaervideo` (7:01). Der Rahmen nutzt `&rahmen=1&start=1` der Video-Seite: nur der Abspieler, und ein Tipp genügt. Cache **v201 → v202**.
 
-| App | `assets/config/listings.js`, im Eintrag | `assets/config/spezial.js`, im Eintrag |
-|---|---|---|
-| Meine Familienakte | `eigen-familienakte` | `familienakte` |
-
+**Eine weitere App eintragen** (endgültige Kennung aus `videos.json`, nie eine mit „-entwurf“) in `assets/config/listings.js` und `assets/config/spezial.js`.
 Die Zeile: `"video": { "id": "<kennung>", "dauer": "5:07" },` (zeigt das Video die Pro-Fassung, zusätzlich `"zeigt": "<Name> Pro"`). Danach `statische-listen`, `detailseiten`, `sitemap-bauen`, Cache-Bump, `node tests/smoke_erklaervideo.mjs --netz` (prüft die Kennungen an der echten `videos.json`).

@@ -13,8 +13,9 @@
     f.title = "Erklärvideo";
     f.allow = "autoplay; fullscreen; picture-in-picture";
     f.allowFullscreen = true;
-    /* Der Anker überspringt im Rahmen Kopf und Beschreibung der Video-Seite. */
-    f.src = a.href + "#ab-meldung";
+    /* rahmen=1: nur der Abspieler, ohne Kopf und Fuß. start=1: der Tipp ist schon geschehen, es soll gleich laufen
+       (verweigert der Browser das, steht dort der Knopf „Abspielen“). Beides zugesagt in Family-Projekt.de-Video. */
+    f.src = a.href + "&rahmen=1&start=1";
     buehne.replaceChildren(f);
     f.focus({ preventScroll: true });
     if (buehne.getBoundingClientRect().top < 0 || a.parentNode !== buehne) buehne.scrollIntoView({ block: "start" });

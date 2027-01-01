@@ -856,6 +856,7 @@ window.FP_LISTINGS = [
     ],
     "besonders": "Jede Person der Familie hat ihren eigenen Kalender, ihre Fristen und ihren Steckbrief.",
     "by": "@klaus",
+    "video": { "id": "familienakte-erklaervideo", "dauer": "7:01" },
     "url": "https://lausiklauskn-png.github.io/Meine-Familienakte/",
     "img": "https://lausiklauskn-png.github.io/Meine-Familienakte/icons/icon-512.png",
     "category": "Büro",

@@ -50,7 +50,7 @@ export function videoKopf(e, v, hoch = "../../") {
 .vt-start svg{width:32px;height:32px;margin-left:5px;fill:#fff}
 .vt-tafel:hover .vt-start,.vt-tafel:focus-visible .vt-start{background:#0c1016}
 .vt-dauer{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:7px;background:rgba(12,16,22,.85);color:#fff;font-size:.85rem}
-.vt-buehne iframe{display:block;width:100%;height:min(820px,82vh);min-height:460px;border:1px solid var(--line);border-radius:14px;background:#eef3f4}
+.vt-buehne iframe{display:block;width:100%;max-width:860px;margin:0 auto;height:min(calc(min(100vw,860px)*.5625 + 330px),86vh);min-height:400px;border:1px solid var(--line);border-radius:14px;background:#eef3f4}
 .vt-wege{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 </style>
 <script src="${hoch}assets/video-rahmen.js?v=${v}" defer></script>`;
