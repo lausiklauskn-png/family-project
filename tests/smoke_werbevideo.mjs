@@ -30,7 +30,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASIS = "https://lausiklauskn-png.github.io/Family-Projekt.de-Video/";
 const PIN = {
-  "assets/abspielen-kern.js": "29f72bdc6fa03294bf0ee1e96881e57dc71c385c4f082aca2fd5dae01f723bc8",
+  "assets/abspielen-kern.js": "d59d9e04c7367b688465aea6ad9d88f88bf9550315d1eabbd1faeeea8ce3930a",
   "assets/abspielen-rahmen.js": "7b7d8c6fe6b306eb3028c13569540dcd0b21b39c3ea90ed2d848cb41f680e2f1"
 };
 let gruen = 0, rot = 0, stumm = 0;

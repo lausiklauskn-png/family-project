@@ -1192,7 +1192,7 @@ Zeilen um. Eingereiht als Frage an Klaus, nicht gebaut.
 
 Klaus: *„Das Werbevideo. Das kann eigentlich schon so rein … es kann gleich ersetzt werden."* Im Rahmen läuft seitdem
 `werbevideo-2027-fassung2` (3:07; zuerst 720p mit 59 MB, dazu 480p mit 24 MB und 1080p mit 130 MB). Geändert sind nur die
-Marken in `index.html`; Spieler und Kern sind unverändert. Die Stelle wird unter dem neuen Schlüssel
+Marken in `index.html`; der Rahmen-Spieler ist unverändert. Dazu ist `abspielen-kern.js` byte-gleich nachgezogen: steht die Leitung 20 s still, beginnt er den Teil neu (Pin in `smoke_werbevideo` mitgezogen). Die Stelle wird unter dem neuen Schlüssel
 `fp_werbevideo_2027_stelle` gemerkt, sonst stiege das neue Video an der Stelle des alten ein. Das alte Video (67 s) bleibt auf
 der Video-Seite. Cache v198 → v199, `ASSET_V` mitgezogen. ⚠ Am Tablet nicht gemessen.
 
