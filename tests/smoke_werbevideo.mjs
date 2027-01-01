@@ -81,7 +81,7 @@ ok(/data-video-rahmen/.test(pad), "der Spieler sitzt IM Bildrahmen der Startseit
 ok(new RegExp(`<script defer src="assets/abspielen-rahmen\\.js\\?v=${assetV}"></script>`).test(idx), "index.html lädt den Spieler mit defer und ?v=ASSET_V");
 ok(/<img class="tagesimg"[^>]*fetchpriority="high"/.test(idx), "das Bild bleibt das Vorschaubild (LCP: im HTML, fetchpriority high)");
 ok(!/<video/.test(idx), "kein <video> im HTML — vor dem Tipp gibt es nichts zu laden");
-ok(/data-video-merken="fp_werbevideo_stelle"/.test(pad), "die Stelle wird unter dem eigenen Schlüssel fp_werbevideo_stelle gemerkt");
+ok(/data-video-merken="fp_werbevideo_2027_stelle"/.test(pad), "die Stelle wird unter dem eigenen Schlüssel fp_werbevideo_2027_stelle gemerkt");
 const fassungen = ((/data-video-fassungen="([^"]*)"/.exec(pad) || [])[1] || "").split(/\s+/).filter(Boolean);
 ok(fassungen.length >= 3, "drei Qualitäten zum Streamen und Herunterladen", fassungen.join(" "));
 
@@ -170,7 +170,7 @@ const zustand = (p) => p.evaluate(() => {
   return {
     zustand: s.zustand(), aktiv: s.aktiv(), src: v.getAttribute("src"), t: v.currentTime, paused: v.paused,
     knopf: r.querySelector(".vr-spielen").getAttribute("data-symbol"), schicht: !r.querySelector(".vr-schicht").hidden,
-    titel: r.querySelector(".vr-titel").textContent, merk: localStorage.getItem("fp_werbevideo_stelle"),
+    titel: r.querySelector(".vr-titel").textContent, merk: localStorage.getItem("fp_werbevideo_2027_stelle"),
     meldung: r.querySelector(".vr-meldung").hidden ? "" : r.querySelector(".vr-meldung").textContent,
     modal: !!document.querySelector(".fp-bild-modal.open"), voll: document.fullscreenElement === r
   };
@@ -229,7 +229,7 @@ try {
     "nach dem Tipp läuft das Video im Rahmen", JSON.stringify(await zustand(p)));
   z = await zustand(p);
   ok(z.knopf === "pause", "der Knopf zeigt ⏸, solange es läuft", z.knopf);
-  ok(/^werbevideo\/werbevideo-67s-720p\.mp4$/.test(z.src || ""), "gestreamt wird über den Worker, zuerst 720p", z.src);
+  ok(/^werbevideo\/werbevideo-2027-fassung2-720p\.mp4$/.test(z.src || ""), "gestreamt wird über den Worker, zuerst 720p", z.src);
   ok(abrufe.some((a) => /teil-\d\d\.bin$/.test(a.rel)), "die Teile kommen von der Video-Seite");
   ok(fehler.length === 0, "keine Skriptfehler auf der Seite", fehler.join(" | "));
   ok(await p.evaluate(() => window.__punkteGesehen > 0), "beim Laden kreisen Punkte (acht, sichtbar) — man sieht, dass es noch lädt");
@@ -280,7 +280,7 @@ try {
     l: [...document.querySelectorAll("#tagesbildPad .vr-laden")].map((a) => a.getAttribute("href"))
   }));
   ok(menue.q.length === 3 && menue.q.includes("720p*"), "drei Qualitäten zur Wahl, 720p ist gewählt", menue.q.join(" "));
-  ok(menue.l.length === 3 && menue.l.every((h) => h.startsWith(BASIS + "index.html?laden=werbevideo-67s")),
+  ok(menue.l.length === 3 && menue.l.every((h) => h.startsWith(BASIS + "index.html?laden=werbevideo-2027-fassung2")),
     "drei Downloads, jeder auf die Video-Seite (dort geprüft und gespeichert)", menue.l.join(" "));
   /* Gemessen wird die ERSTE Zeitmeldung nach dem Wechsel. Ein Warten auf
      „currentTime ≥ alte Stelle" wäre auch dann grün, wenn das Video vorn
@@ -294,7 +294,7 @@ try {
   });
   const vorWechsel = (await zustand(p)).t;
   await p.evaluate(() => window.__rahmenSpieler[0].zeigen());
-  await p.click('#tagesbildPad .vr-fassung[data-fassung="werbevideo-67s-480p"]');
+  await p.click('#tagesbildPad .vr-fassung[data-fassung="werbevideo-2027-fassung2-480p"]');
   const wechselDa = await bis(p, () => window.__ersteNachWechsel !== null && !window.__rahmenSpieler[0].vid.paused, null, 20000);
   const erste = await p.evaluate(() => window.__ersteNachWechsel);
   ok(wechselDa && vorWechsel > 1 && erste >= vorWechsel - 1,
@@ -307,7 +307,7 @@ try {
     const v = window.__rahmenSpieler[0].vid, vorher = !v.paused;
     const halt = (e) => e.preventDefault();
     document.addEventListener("click", halt, true);
-    document.querySelector('#tagesbildPad .vr-laden[data-fassung="werbevideo-67s"]').click();
+    document.querySelector('#tagesbildPad .vr-laden[data-fassung="werbevideo-2027-fassung2"]').click();
     document.removeEventListener("click", halt, true);
     return { vorher, nachher: v.paused };
   });

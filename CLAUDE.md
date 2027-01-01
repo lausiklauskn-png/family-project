@@ -1188,6 +1188,14 @@ an der gemerkten Stelle weiter, aber erst auf Tipp. Den Sichttest ersetzt keine 
 Rahmen auf der Startseite, und die Kopfleiste bricht am Handy schon jetzt in drei
 Zeilen um. Eingereiht als Frage an Klaus, nicht gebaut.
 
+### Werbevideo 2027 im Rahmen (Klaus 2027-01-01)
+
+Klaus: *„Das Werbevideo. Das kann eigentlich schon so rein … es kann gleich ersetzt werden."* Im Rahmen läuft seitdem
+`werbevideo-2027-fassung2` (3:07; zuerst 720p mit 59 MB, dazu 480p mit 24 MB und 1080p mit 130 MB). Geändert sind nur die
+Marken in `index.html`; Spieler und Kern sind unverändert. Die Stelle wird unter dem neuen Schlüssel
+`fp_werbevideo_2027_stelle` gemerkt, sonst stiege das neue Video an der Stelle des alten ein. Das alte Video (67 s) bleibt auf
+der Video-Seite. Cache v198 → v199, `ASSET_V` mitgezogen. ⚠ Am Tablet nicht gemessen.
+
 ### Nach Klaus' erstem Test (2026-10-06)
 
 Klaus: *„Rechts und links sind ein großer breiter Balken"* · *„sobald das Video
