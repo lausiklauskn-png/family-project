@@ -14,7 +14,7 @@ const sag = async (s, ans = "") => { const a = await p.evaluate(([s, ans]) => __
 const bild = async (name, opt = {}) => { await p.waitForTimeout(450); await p.screenshot({ path: `${ZIEL}/${name}.png`, ...opt }); };
 const geh = (z) => p.evaluate((z) => { __nb.buehne.geh(z); }, z);
 // Beispiel-Daten über die Wege der App selbst
-for (const s of ["Idee: Gartenbank neu streichen", "Geschenk für Oma besorgen", "Paketnummer nachsehen", "Erinnere mich morgen um 9 Uhr, Jens anzurufen", "Termin am Dienstag um 18 Uhr Elternabend", "Termin am 12. Januar um 15 Uhr Friseur", "Tagebuch: heute am See gewesen",
+for (const s of ["Idee: Gartenbank neu streichen", "Geschenk für Oma besorgen", "Paketnummer nachsehen", "Erinnere mich morgen um 9 Uhr, Erika anzurufen", "Termin am Dienstag um 18 Uhr Elternabend", "Termin am 12. Januar um 15 Uhr Friseur", "Tagebuch: heute am See gewesen",
   "1800 Euro Gehalt bekommen", "49,20 Euro im Supermarkt ausgegeben", "45 Euro getankt", "18 Euro beim Italiener ausgegeben"]) await sag(s);
 await sag("Neue Einkaufsliste für Mustermarkt"); await p.evaluate(() => { __nb.S.laden = "Mustermarkt"; });
 for (const s of ["Butter, zehn Eier und ein Brot", "Tomaten, Äpfel und drei Küchenrollen", "Hake Butter ab"]) await sag(s, "einkauf");
@@ -48,6 +48,8 @@ await p.evaluate(() => scrollTo(0, 0));
 // Sprechfenster in der App (durchsichtig)
 await geh("start"); await p.evaluate(() => { __nb.sprechFenster({ gleich: false }); }); await p.waitForTimeout(300);
 await p.fill("#stext", "Termin am Freitag um 14 Uhr Zahnarzt"); await bild("nb-sprechen");
+// derselbe Satz Stück für Stück, wie er beim Sprechen erscheint (für den freien Blick im Film)
+for (const [i, t] of ["", "Termin am", "Termin am Freitag", "Termin am Freitag um 14 Uhr", "Termin am Freitag um 14 Uhr Zahnarzt"].entries()) { await p.fill("#stext", t); await bild(`nb-sprechen-${i}`); }
 console.log("DOM Sprechfenster:", await p.evaluate(() => document.querySelector(".fenster")?.className + " | " + document.querySelector(".fenster h2")?.textContent));
 console.log("Ansichten:", await p.evaluate(() => JSON.stringify(Object.keys(__nb.Z)).slice(0, 400)));
 await p.keyboard.press("Escape"); await geh("start"); await bild("nb-start"); await bild("nb-start-lang", { fullPage: true });

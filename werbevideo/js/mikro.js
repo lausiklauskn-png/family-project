@@ -76,7 +76,7 @@ window.baueMikro = function ({ tl, Z }) {
   $('#cMik').innerHTML = `
     <div id="mkBuehne">
     <div id="mkCam">
-      ${tel('mkPhone', 1010, 52, 1.12, `${bild('mkGrund', 'nb-notizen')}${bild('mkKal1', 'nb-kalender-tag', 'opacity:0')}${bild('mkKal2', 'nb-kalender-gerollt', 'opacity:0')}<div class="marke" id="mkMarke" style="top:0;height:0;left:19px;right:31px"></div>${app2}${ladenApp}
+      ${tel('mkPhone', 1010, 52, 1.12, `${bild('mkGrund', 'nb-kalender-liste')}${bild('mkKal1', 'nb-kalender-tag', 'opacity:0')}${bild('mkKal2', 'nb-kalender-gerollt', 'opacity:0')}<div class="marke" id="mkMarke" style="top:0;height:0;left:19px;right:31px"></div>${app2}${ladenApp}
         <div class="ebene" id="mkUeber" style="opacity:0">${leiste('mks', 'Termin am Freitag um 14 Uhr Zahnarzt', 'Termin: Zahnarzt · Fr., 8. Jan., 14:00 Uhr')}</div>
         <div class="ebene" id="mkUeber2" style="opacity:0">${leiste('mkp', 'zwei Netze Mandarinen und Kaffee', '+ 2 Netze Mandarinen · Mustermarkt, + Kaffee · Mustermarkt')}<div class="tipp" id="pWisch"></div></div>`)}
     </div>
@@ -148,7 +148,7 @@ window.baueMikro = function ({ tl, Z }) {
   /* ================= 1 · Das schwebende Mikrofon (Z.MIK … Z.PRO) ================= */
   tl.set('#mkBuehne', { x: -282 }, 0);   // das Telefon steht in der Bildmitte (links 728), genau dort, wo eben noch der Notizblock stand (js/apps.js)
   tl.set('#mkPhoneB', { opacity: 0 }, 0);
-  tl.fromTo('#mkPhone', { opacity: 0 }, { opacity: 1, duration: .01, immediateRender: false }, M - .3);   // Übernahme: dasselbe Bild (Notizen), dasselbe Telefon
+  tl.fromTo('#mkPhone', { opacity: 0 }, { opacity: 1, duration: .01, immediateRender: false }, M - .3);   // Übernahme: dasselbe Bild (der Kalender mit dem Termin), dasselbe Telefon
   tl.fromTo('#mkApp2', { yPercent: 100 }, { yPercent: 0, duration: .5, ease: 'power3.out' }, M - .22);     // eine andere App kommt nach vorn
   tl.set('#mkGrund', { opacity: 0 }, M + .6);
   tl.fromTo('#mkUeber', { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, M + .2);      // über ihr schwebt das Mikrofon
