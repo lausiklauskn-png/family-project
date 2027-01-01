@@ -1,4 +1,6 @@
 // Musik für das Family-Projekt-Werbevideo 2027, Fassung 2 — 187,5 s, 128 BPM, 100 Takte, a-Moll (Am–F–C–G).
+// AUFGEHOBEN FÜR DEN RÜCKTAUSCH: im Film klingt seit dem 01.01.2027 ein fertiges Stück (werkzeug/ton.mjs). Diese eigene Musik ist die aus
+// Fassung 2, auf den neuen Schnitt verlängert; sie trägt ihre Geräusche in sich. Zurück zu ihr: in werkzeug/ton.mjs  const MUSIK = EIGENE.
 // Rein synthetisch, deterministisch (fester Zufalls-Startwert), keine fremden Klänge.
 // Aufruf: node musik.mjs  → assets/music.wav (48 kHz, Stereo, 16 Bit)
 import fs from "node:fs";
@@ -370,9 +372,7 @@ for (let i = 0; i < 2; i++) {
 // Die vier Haupt-Apps, je 6 Takte (js/apps.js): Name auf Schlag 0, Stichworte auf Schlag 4, 7, 10, 13, freier Blick ab Schlag 16
 [Z.N1, Z.N2, Z.N3, Z.N4].forEach((t, i) => {
   whoosh(t, 1.0, 0.2, i % 2 ? 1 : -1);                                                    // App-Wechsel
-  for (let k = 0; k < 4; k++) bell(t + (4 + 3 * k) * BEAT, [88, 91, 93, 96][k], 0.05, k % 2 ? 0.35 : -0.35, 1.1, 0.5);   // ein Stichwort leuchtet auf
-  const t3 = t + 16 * BEAT;
-  whoosh(t3, 0.9, 0.12, i % 2 ? -1 : 1); bell(t3 + 0.04, 84, 0.055, -0.3, 2.0, 0.7); bell(t3 + 0.16, 91, 0.045, 0.3, 2.0, 0.7);   // die App wird hell und steht allein
+  whoosh(t + 16 * BEAT, 0.9, 0.12, i % 2 ? -1 : 1);                                       // die App kommt nah heran. Zu den Stichworten klingt nichts (die Glockentöne dort waren im Sichttest „Geklimper“).
 });
 // Das schwebende Mikrofon
 whoosh(Z.MIK, 1.2, 0.18, -1); impact(Z.MIK, 0.28, 2.0);
