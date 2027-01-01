@@ -533,15 +533,18 @@ window.FP_LISTINGS = [
       "Suche nach Wort und nach Bedeutung in allen Dokumenten",
       "Läuft offline im Browser, nichts wird hochgeladen"
     ],
-    "besonders": "Ein Behördenformular auf Russisch oder Englisch lässt sich übersetzen, auf Deutsch ausfüllen und die Einträge zurück ins Original tragen. Ein Erklärvideo zeigt den ganzen Weg.",
+    "besonders": "Ein Behördenformular auf Russisch oder Englisch lässt sich übersetzen, auf Deutsch ausfüllen und die Einträge zurück ins Original tragen.",
     "by": "@klaus",
     "url": "https://lausiklauskn-png.github.io/Workfloh-PDF-Page/",
     "appUrl": "https://lausiklauskn-png.github.io/Workflow-PDF/",
     "video": {
-      "quer": "https://lausiklauskn-png.github.io/Workfloh-PDF-Page/assets/workfloh-pdf-quer.mp4",
-      "hoch": "https://lausiklauskn-png.github.io/Workfloh-PDF-Page/assets/workfloh-pdf-hochvoll.mp4",
-      "poster": "https://lausiklauskn-png.github.io/Workfloh-PDF-Page/assets/poster-de.jpg",
-      "dauer": "3:39"
+      "id": "workflow-pdf-pro-erklaervideo",
+      "dauer": "9:15",
+      "zeigt": "Workflow PDF Pro",
+      "kurz": {
+        "id": "workflow-pdf-pro-kurz",
+        "dauer": "1:26"
+      }
     },
     "img": "https://lausiklauskn-png.github.io/Workflow-PDF/icons/icon-512.png",
     "category": "Werkzeug",
