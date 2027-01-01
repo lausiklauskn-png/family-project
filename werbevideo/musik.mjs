@@ -1,9 +1,9 @@
-// Musik für das Family-Projekt-Werbevideo 2027, Fassung 2 — 165 s, 128 BPM, 88 Takte, a-Moll (Am–F–C–G).
+// Musik für das Family-Projekt-Werbevideo 2027, Fassung 2 — 187,5 s, 128 BPM, 100 Takte, a-Moll (Am–F–C–G).
 // Rein synthetisch, deterministisch (fester Zufalls-Startwert), keine fremden Klänge.
 // Aufruf: node musik.mjs  → assets/music.wav (48 kHz, Stereo, 16 Bit)
 import fs from "node:fs";
 
-const SR = 48000, DUR = 165, N = SR * DUR;
+const SR = 48000, DUR = 187.5, N = SR * DUR;
 const BPM = 128, BEAT = 60 / BPM, BAR = BEAT * 4, STEP = BEAT / 4;
 
 const bus = () => [new Float32Array(N), new Float32Array(N)];
@@ -158,6 +158,21 @@ function whoosh(tc, len = 1.2, g = 0.22, dir = 1) {
     put(FX, i0 + i, s * panL(p), s * panR(p)); put(VERB, i0 + i, s * 0.25, s * 0.25);
   }
 }
+function scan(t0, dur = 1.2, g = 0.2) {
+  // Scanner-Wisch: beginnt und endet mit dem Balken im Bild (js/film.js, wipe()). Ort und Tempo des Balkens folgen power2.inOut;
+  // der Ton wandert mit ihm von links nach rechts und ist so laut, wie der Balken schnell ist.
+  // Eigenes Rauschen: so bleibt der Rest der Musik Abtastwert für Abtastwert gleich, ob der Scanner klingt oder nicht.
+  const i0 = si(t0), n = si(dur), f = new SVF(); let ph = 0, z = 977 + i0;
+  const rausch = () => { z = (Math.imul(z, 1664525) + 1013904223) | 0; return (z >>> 8) / 8388608 - 1; };
+  for (let i = 0; i < n; i++) {
+    const x = i / n, p = x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x), v = x < 0.5 ? 4 * x : 4 * (1 - x);
+    if (i % 32 === 0) f.set(700 * Math.pow(6, p), 3.0); f.tick(rausch());
+    ph += (TAU * (520 + 1400 * p)) / SR;
+    const env = Math.pow(Math.min(1, v / 1.6), 0.7) * Math.min(1, i / (0.004 * SR)) * Math.min(1, (n - i) / (0.004 * SR));
+    const w = (f.bp * 1.5 * Math.pow(6, -0.5 * p) + Math.sin(ph) * 0.06) * env * g * 1.7, pan = 0.85 * (p * 2 - 1);   // 6^(-p/2): gleich laut über den ganzen Weg, am lautesten in der Mitte
+    put(FX, i0 + i, w * panL(pan), w * panR(pan)); put(VERB, i0 + i, w * 0.2, w * 0.2);
+  }
+}
 function rueckwaerts(t0, t1, g = 0.3) {
   const i0 = si(t0), n = si(t1 - t0), fl = new SVF(), fr = new SVF(); fl.set(4200, 0.7); fr.set(4200, 0.7);
   for (let i = 0; i < n; i++) { const x = i / n, env = Math.pow(x, 3); fl.tick(noise()); fr.tick(noise()); put(FX, i0 + i, fl.hp * env * g, fr.hp * env * g); put(VERB, i0 + i, fl.hp * env * g * 0.2, fr.hp * env * g * 0.2); }
@@ -201,16 +216,18 @@ function blub(t, f0 = 420, g = 0.12, pan = 0) {
 }
 
 // ── Ablauf: [erster Takt, letzter Takt + 1, Art] · Zeiten = Takt × 1,875 s ──
-//  0 Observatorium · 2 Kosmos, Logo · 6 Werktruhe · 8 Werkzeuge · 12 Private Akte · 17 Notizblock ·
-// 20 das schwebende Mikrofon · 26 Prospekt · 30 Mein Rezeptbuch · 34 Mein Mixarium · 38 Perfect Skin Beauty (unter Wasser) ·
-// 40 schwarzes Loch (Aufbau) · 42 Ring „40 PLUS“ (Drop 1) · 46 Pilze · 48 Zeichen aus Sporen · 56 Schlüssel und Tür ·
-// 58 alle Betriebssysteme · 66 Stadt-Filme · 74 nachprüfbar · 78 Drop 2 · 82 Schluss
-const TEILE = [[0, 2, "blick"], [2, 6, "intro"], [6, 8, "truhe"], [8, 12, "werk"], [12, 20, "apps"], [20, 26, "mikro"], [26, 38, "appsHoch"],
-  [38, 40, "wasser"], [40, 42, "aufbau"], [42, 46, "drop"], [46, 48, "pilze"], [48, 56, "zeichen"], [56, 58, "tuer"], [58, 66, "geraete"],
-  [66, 74, "stadt"], [74, 78, "zahlen"], [78, 82, "drop2"], [82, 88, "schluss"]];
+//  0 Observatorium · 2 Kosmos, Logo · 6 Werktruhe · 8 Sende-Prüfer · 11 Auslieferungsprüfer · 14 Private Akte · 20 Notizblock ·
+// 26 das schwebende Mikrofon · 32 Prospekt, dasselbe Mikrofon · 38 Mein Rezeptbuch · 44 Mein Mixarium · 50 Perfect Skin Beauty (unter Wasser) ·
+// 52 schwarzes Loch (Aufbau) · 54 Ring „40 PLUS“ (Drop 1) · 58 Pilze · 60 Zeichen aus Sporen · 68 Schlüssel und Tür ·
+// 70 alle Betriebssysteme · 78 Agenten · 86 nachprüfbar · 90 Drop 2 · 94 Schluss
+// Die Szenen mit 6 Takten (Prüfer, Haupt-Apps, Prospekt) beginnen jede auf a-Moll: Am F C G F G (Prüfer: zweimal Am F G).
+const TEILE = [[0, 2, "blick"], [2, 6, "intro"], [6, 8, "truhe"], [8, 14, "werk"], [14, 20, "app", 0], [20, 26, "app", 1], [26, 32, "mikro"], [32, 38, "prospekt"],
+  [38, 44, "app", 2], [44, 50, "app", 3], [50, 52, "wasser"], [52, 54, "aufbau"], [54, 58, "drop"], [58, 60, "pilze"], [60, 68, "zeichen"], [68, 70, "tuer"], [70, 78, "geraete"],
+  [78, 86, "stadt"], [86, 90, "zahlen"], [90, 94, "drop2"], [94, 100, "schluss"]];
 const T_ = (takt) => takt * BAR;
-for (const [von, bis, art] of TEILE) for (let bar = von; bar < bis; bar++) {
-  const t0 = bar * BAR, inner = bar - von, c = inner % 4, letzter = bar === bis - 1;
+for (const [von, bis, art, stufe] of TEILE) for (let bar = von; bar < bis; bar++) {
+  const t0 = bar * BAR, inner = bar - von, letzter = bar === bis - 1;
+  const c = art === "werk" ? [0, 1, 3, 0, 1, 3][inner] : art === "app" || art === "prospekt" ? [0, 1, 2, 3, 1, 3][inner] : inner % 4;
   switch (art) {
     case "blick": { // Observatorium: still, weit
       pad(t0, BAR, CH[c], 0.03, (tt) => 380 + (inner * BAR + tt) * 120, 1.2, 1.0, 0.6);
@@ -224,13 +241,21 @@ for (const [von, bis, art] of TEILE) for (let bar = von; bar < bis; bar++) {
       for (let s = 0; s < 16; s++) hat(t0 + s * STEP, false, s % 4 === 2 ? 0.06 : 0.03, s % 2 ? 0.4 : -0.4);
       bass(t0, BAR * 0.95, BASS[c], 0.22, 500 + inner * 200); pad(t0, BAR, CH[c], 0.04, 1500 + inner * 500, 0.3, 0.8, 0.5); arpBar(t0, c, 0.055 + 0.015 * inner, 0.45 + 0.15 * inner);
       break; }
-    case "werk": { // Sende-Prüfer, Auslieferungsprüfer
-      groove(t0); bassBar(t0, c, 800); pad(t0, BAR, CH[c], 0.025, 1300); arpBar(t0, c, 0.07, 0.5);
+    case "werk": { // Sende-Prüfer, Auslieferungsprüfer: je 3 Takte. Takt 1 Zeichen und Name (leichter), Takt 2 und 3 das Fenster mit dem Wisch
+      const k = inner % 3;
+      groove(t0, { clapOn: k > 0 }); bassBar(t0, c, 800); pad(t0, BAR, CH[c], 0.025, 1300); arpBar(t0, c, k ? 0.07 : 0.05, 0.5);
       break; }
-    case "apps": { // Private Akte (5 Takte), Notizblock (3 Takte): leicht
-      groove(t0, { sech: true, offen: inner % 2 === 1, clapOn: inner >= 2 }); bassBar(t0, c, 900);
-      pad(t0, BAR, CH[c], 0.025, 1400 + inner * 90); arpBar(t0, c, 0.07, 0.5 + inner * 0.02);
-      if (inner === 4 || inner === 7) for (let k = 0; k < 3; k++) bell(t0 + k * STEP, 84 + [0, 4, 7][k], 0.035, k - 1, 1.2, 0.5);
+    case "app": { // eine Haupt-App in 6 Takten: Takt 1 Zeichen und Name · Takt 2 bis 4 die Stichworte · Takt 5 und 6 freier Blick (mit Melodie)
+      const ende = stufe === 3 && letzter;   // nach dem Mixarium steigt das Wasser: der letzte Takt bricht ab
+      if (ende) { groove(t0, { sech: true, kickAus: 2, clapOn: false }); for (const s of [2, 6]) bass(t0 + s * STEP, STEP * 1.6, BASS[c], 0.3, 1200); }
+      else { groove(t0, { sech: inner > 0, offen: inner >= 4, clapOn: inner > 0 }); bassBar(t0, c, 900 + 50 * stufe + (inner >= 4 ? 150 : 0)); }
+      pad(t0, BAR, CH[c], 0.025, 1400 + 120 * stufe + inner * 60); arpBar(t0, c, inner === 0 ? 0.05 : 0.07, 0.5 + 0.05 * stufe + (inner >= 4 ? 0.12 : 0) + inner * 0.01);
+      if (inner >= 4 && !ende) hookBar(t0, c, 0.026 + 0.004 * stufe);
+      break; }
+    case "prospekt": { // Liste einsprechen, dasselbe Mikrofon: Schlag und etwas Melodie, aber Platz für die Töne der Handlung
+      groove(t0, { sech: true, offen: inner % 2 === 1, clapOn: inner > 0 }); bassBar(t0, c, 1000);
+      pad(t0, BAR, CH[c], 0.03, 1800 + inner * 60); arpBar(t0, c, 0.06, 0.58);
+      if (inner >= 1 && inner <= 3) hookBar(t0, c, 0.022);
       break; }
     case "mikro": { // das schwebende Mikrofon: Platz für die Geschichte, kein Klatschen, weiche Fläche
       kick(t0, 0.7); kick(t0 + BEAT * 2, 0.5); if (inner >= 3) kick(t0 + BEAT * 3.5, 0.35);
@@ -238,13 +263,6 @@ for (const [von, bis, art] of TEILE) for (let bar = von; bar < bis; bar++) {
       bass(t0, BAR * 0.95, BASS[c], 0.2, 460 + inner * 40);
       pad(t0, BAR, CH[c], 0.05, 1900 + inner * 110, 0.3, 1.0, 0.6); arpBar(t0, c, 0.032, 0.42);
       if (letzter) { for (const s of [8, 10, 12, 13, 14, 15]) snare(t0 + s * STEP, 0.05 + s * 0.012); }
-      break; }
-    case "appsHoch": { // Prospekt, Mein Rezeptbuch, Mein Mixarium: mit Melodie; der letzte Takt bricht ab (das Wasser steigt)
-      if (!letzter) { groove(t0, { sech: true, offen: inner % 2 === 1 }); bassBar(t0, c, 1050); }
-      else { groove(t0, { sech: true, kickAus: 2, clapOn: false }); for (const s of [2, 6]) bass(t0 + s * STEP, STEP * 1.6, BASS[c], 0.3, 1200); }
-      pad(t0, BAR, CH[c], 0.025, 1900 + inner * 60); arpBar(t0, c, 0.07, 0.62 + inner * 0.015);
-      if (!letzter) hookBar(t0, c, 0.026);
-      if (inner === 3 || inner === 7) for (let k = 0; k < 3; k++) bell(t0 + k * STEP, 84 + [0, 4, 7][k], 0.035, k - 1, 1.2, 0.5);
       break; }
     case "wasser": { // Perfect Skin Beauty: unter Wasser, gedämpft, ohne Schlagzeug
       pad(t0, BAR, CH[c], 0.075, (tt) => 520 + (inner * BAR + tt) * 330, 0.25, 1.2, 0.8);
@@ -323,10 +341,11 @@ for (const [von, bis, art] of TEILE) for (let bar = von; bar < bis; bar++) {
 }
 
 // ── Ereignisse auf der Zeitachse (passend zu den Bildern) ──
-const Z = { O: T_(0), A: T_(2), T: T_(6), B: T_(8), N1: T_(12), N2: T_(17), MIK: T_(20), PRO: T_(26), N3: T_(30), N4: T_(34), K: T_(38), L: T_(40), D: T_(42), M: T_(46), E: T_(48), Q: T_(56), P: T_(58), S: T_(66), F: T_(74), G: T_(78), H: T_(82) };
+const Z = { O: T_(0), A: T_(2), T: T_(6), B: T_(8), N1: T_(14), N2: T_(20), MIK: T_(26), PRO: T_(32), N3: T_(38), N4: T_(44), K: T_(50), L: T_(52), D: T_(54), M: T_(58), E: T_(60), Q: T_(68), P: T_(70), S: T_(78), F: T_(86), G: T_(90), H: T_(94) };
 // Observatorium
 drone(Z.O, Z.A + 7.3, [[33, 0], [40, -0.3], [45, 0.3]], 0.06, 3.2);
-bell(Z.O + 0.4, 81, 0.05, -0.3, 3.5, 0.8); bell(Z.O + 1.9, 88, 0.045, 0.3, 3.2, 0.8);
+impact(Z.O + 0.45, 0.32, 2.6); bell(Z.O + 0.45, 81, 0.07, -0.3, 3.5, 0.8); bell(Z.O + 0.6, 88, 0.05, 0.3, 3.2, 0.8);   // die Kuppel geht auf (im Bild bei 0,4 bis 0,6 s)
+bell(Z.O + 1.9, 88, 0.045, 0.3, 3.2, 0.8);
 whoosh(Z.A - 0.1, 1.4, 0.14, 1);                                                          // Blick durchs Fernrohr
 // Kosmos, Logo (wie im Entwurf, 3,75 s später)
 bell(Z.A + 0.25, 88, 0.07, -0.2, 3.5, 0.7); bell(Z.A + 0.25, 93, 0.05, 0.2, 3.5, 0.7);  // Lichtpunkt
@@ -339,7 +358,22 @@ impact(Z.T, 0.5);                                                               
 bell(Z.T + 1.5, 84, 0.06, 0.3, 2.2, 0.7); bell(Z.T + 1.62, 91, 0.05, -0.3, 2.2, 0.7);   // der Schlüssel dreht sich
 riser(Z.T + 1.875, Z.B, 0.24); wirbel(Z.T + 1.875, Z.B, 0.04, 0.3);
 impact(Z.B, 0.6);                                                                         // Truhe offen, Groove setzt ein
-for (const t of [Z.B + 3.75, Z.N1, Z.N2]) whoosh(t, 1.0, 0.2, t === Z.N1 ? -1 : 1);      // Werkzeug- und App-Wechsel
+// Die zwei Prüfer, je 3 Takte (js/film.js): Zeichen und Name auf Schlag 0, das Fenster auf Schlag 4, der Wisch beginnt auf Schlag 6 und dauert 1,2 s.
+// Rund um die Wische klingt kein anderes Rauschen, damit nichts wie ein dritter Wisch wirkt.
+// OHNE_SCAN=1 lässt die Wische weg: der Unterschied der zwei Tonspuren ist dann genau der Scanner-Ton (zum Nachmessen).
+for (let i = 0; i < 2; i++) {
+  const t = Z.B + i * 12 * BEAT;
+  if (i) whoosh(t, 0.6, 0.09, 1);                                                         // das zweite Werkzeug: kurz und leise
+  bell(t + 0.2, 84 + 3 * i, 0.05, i ? 0.3 : -0.3, 1.6, 0.6);                              // Zeichen und Name
+  if (!process.env.OHNE_SCAN) scan(t + 6 * BEAT, 1.2, 0.42);                              // der Wisch
+}
+// Die vier Haupt-Apps, je 6 Takte (js/apps.js): Name auf Schlag 0, Stichworte auf Schlag 4, 7, 10, 13, freier Blick ab Schlag 16
+[Z.N1, Z.N2, Z.N3, Z.N4].forEach((t, i) => {
+  whoosh(t, 1.0, 0.2, i % 2 ? 1 : -1);                                                    // App-Wechsel
+  for (let k = 0; k < 4; k++) bell(t + (4 + 3 * k) * BEAT, [88, 91, 93, 96][k], 0.05, k % 2 ? 0.35 : -0.35, 1.1, 0.5);   // ein Stichwort leuchtet auf
+  const t3 = t + 16 * BEAT;
+  whoosh(t3, 0.9, 0.12, i % 2 ? -1 : 1); bell(t3 + 0.04, 84, 0.055, -0.3, 2.0, 0.7); bell(t3 + 0.16, 91, 0.045, 0.3, 2.0, 0.7);   // die App wird hell und steht allein
+});
 // Das schwebende Mikrofon
 whoosh(Z.MIK, 1.2, 0.18, -1); impact(Z.MIK, 0.28, 2.0);
 blub(Z.MIK + 2.45, 620, 0.09, 0.3);                                                       // Tipp auf das Mikrofon
@@ -349,9 +383,12 @@ blub(Z.MIK + 6.9, 520, 0.07, 0.3);                                              
 whoosh(Z.MIK + 7.7, 1.0, 0.14, 1);
 bell(Z.MIK + 8.3, 88, 0.06, 0, 2.2, 0.7); bell(Z.MIK + 8.42, 96, 0.045, 0.4, 2.2, 0.7);  // der Termin steht im Kalender
 riser(Z.PRO - 1.4, Z.PRO, 0.16);
-whoosh(Z.PRO, 1.0, 0.2, 1); impact(Z.PRO, 0.3, 1.8);                                      // Prospekt
-blub(Z.PRO + 2.2, 620, 0.08, 0.3); bell(Z.PRO + 3.9, 84, 0.06, -0.3, 1.6, 0.7); bell(Z.PRO + 4.02, 91, 0.06, 0.3, 1.6, 0.7);
-for (const t of [Z.N3, Z.N4]) whoosh(t, 1.0, 0.2, t === Z.N3 ? -1 : 1);
+whoosh(Z.PRO, 1.0, 0.2, 1); impact(Z.PRO, 0.3, 1.8);                                      // Liste einsprechen: erst das Stichwort (drei Schläge), dann die Handlung
+{ const H = Z.PRO + 3 * BEAT, Q = Z.PRO + 15 * BEAT, F = Q + 3 * BEAT + 0.1;
+  blub(H + 2.2, 620, 0.08, 0.3); bell(H + 3.9, 84, 0.06, -0.3, 1.6, 0.7); bell(H + 4.02, 91, 0.06, 0.3, 1.6, 0.7);   // Tipp, gespeichert
+  whoosh(Q, 0.9, 0.14, -1); bell(Q + 0.05, 88, 0.05, 0, 1.8, 0.7);                        // dasselbe Mikrofon: Stichwort
+  for (let k = 0; k < 4; k++) pluck(F + 0.05 + k * 0.2, 88 + [0, 3, 7, 12][k], 0.035, -0.4 + k * 0.27, 0.5);   // der Faden: das Mikrofon wandert hinüber
+  blub(F + 0.8, 620, 0.09, 0.4); bell(F + 0.85, 96, 0.04, 0.4, 1.6, 0.7); }               // es sitzt im Rezeptbuch
 // Wasser: es steigt, es blubbert, es klärt sich
 riser(Z.K - 1.6, Z.K, 0.2); rueckwaerts(Z.K - 0.9, Z.K, 0.22);
 for (let k = 0; k < 16; k++) blub(Z.K - 1.0 + k * 0.17 + 0.05 * Math.sin(k * 2.3), 300 + 70 * ((k * 5) % 7), 0.05 + 0.04 * (k % 3 === 0), (k % 2 ? 1 : -1) * (0.2 + 0.1 * (k % 4)));
@@ -381,12 +418,16 @@ whoosh(Z.Q, 1.0, 0.16, 1);
 bell(Z.Q + 0.3, 88, 0.07, -0.2, 2.4, 0.8); bell(Z.Q + 0.42, 93, 0.06, 0.2, 2.4, 0.8); bell(Z.Q + 0.9, 100, 0.035, 0, 2.0, 0.8);
 riser(Z.Q + 1.3, Z.P, 0.26); rueckwaerts(Z.P - 0.94, Z.P, 0.28);
 whoosh(Z.P, 1.2, 0.2, -1); impact(Z.P, 0.5, 2.6);                                         // ins Licht: alle Betriebssysteme
-for (let k = 0; k < 3; k++) bell(Z.P + 0.85 + k * 0.47, [84, 88, 91][k], 0.06, k - 1, 1.6, 0.6);  // drei Geräte
-whoosh(Z.P + 7.5, 0.9, 0.18, 1); impact(Z.P + 7.5, 0.3, 1.8);                             // Marktplatz Spezial
-for (let k = 0; k < 11; k++) bell(Z.P + 7.75 + k * 0.075, 84 + [0, 3, 7, 12][k % 4], 0.03, k % 2 ? 0.5 : -0.5, 0.7, 0.4);
+for (let k = 0; k < 3; k++) bell(Z.P + 0.45 + k * 0.42, [84, 88, 91][k], 0.06, k - 1, 1.6, 0.6);  // drei Geräte: je Karte, wenn sie losfliegt (js/film.js: 67,95 + i · 0,42)
+whoosh(Z.P + 5.625, 0.9, 0.18, 1); impact(Z.P + 5.625, 0.3, 1.8);                             // Marktplatz Spezial
+for (let k = 0; k < 11; k++) bell(Z.P + 5.875 + k * 0.075, 84 + [0, 3, 7, 12][k % 4], 0.03, k % 2 ? 0.5 : -0.5, 0.7, 0.4);
 riser(Z.S - 1.9, Z.S, 0.2); rueckwaerts(Z.S - 0.94, Z.S, 0.26);
 impact(Z.S, 0.5, 3.2); whoosh(Z.S, 1.4, 0.16, -1);                                        // Stadt-Filme
-for (const k of [1, 2, 3]) whoosh(Z.S + k * 3.75, 1.1, 0.12, k === 2 ? -1 : 1);
+for (let k = 0; k < 5; k++) blub(Z.S + [0.12, 0.32, 0.47, 0.62, 0.77][k], 360 + 70 * k, 0.07, [0, -0.6, 0.6, -0.6, 0.6][k]);   // fünf Fenster springen auf
+whoosh(Z.S + 3.75, 1.0, 0.13, 1);                                                          // die Fenster wechseln zu den Agenten
+bell(Z.S + 4.1, 84, 0.06, -0.3, 2.0, 0.7); bell(Z.S + 4.22, 91, 0.05, 0.3, 2.0, 0.7);     // die Zeile
+whoosh(Z.S + 11.25, 1.0, 0.13, -1);                                                        // Schlusspunkt: das mittlere Fenster wächst
+bell(Z.S + 11.7, 88, 0.06, 0, 2.0, 0.7);
 rueckwaerts(Z.F - 1.4, Z.F, 0.22);
 whoosh(Z.F, 1.2, 0.2, -1); impact(Z.F, 0.4, 2.5);                                         // nachprüfbar
 for (let k = 0; k < 8; k++) bell(Z.F + 0.7 + k * BEAT * 0.5, 84 + [0, 3, 7, 12][k % 4], 0.035, k % 2 ? 0.5 : -0.5, 0.9, 0.4); // Zahlen ticken

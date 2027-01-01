@@ -1,4 +1,4 @@
-/* Zeitachse des Werbevideos 2027, Fassung 2 (165 s). GSAP; die Zeiten der Szenen stehen in window.ZEIT (index.html).
+/* Zeitachse des Werbevideos 2027, Fassung 2 (187,5 s). GSAP; die Zeiten der Szenen stehen in window.ZEIT (index.html).
  * Die Szenen des Entwurfs sind auf ihrer alten Zeit gebaut und werden als Abschnitte eingehängt (abschnitt(), master.add). */
 (function(){
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -32,6 +32,12 @@ const M=(id,n)=>['m/'+id,n];
 const APPS=[M('markt-rezeptbuch','Mein Rezeptbuch'),M('eigen-muttis-rezeptbuch','Muttis Rezeptbuch'),M('markt-mixarium','Mein Mixarium'),['bookledger','BookLedgerPro'],['mtresor','Mein Tresor'],['jtresor','Jasons Tresor'],M('markt-tomys-hub','Tomys Hub'),M('markt-perfect-skin-beauty','Perfect Skin Beauty'),M('markt-perfect-skin-fashion','Perfect Skin Fashion'),M('eigen-sage','Sage-Protokol'),M('markt-mycel-karte','Mycel-Karte'),M('markt-kim-bell','Kim-Bell'),M('markt-kimseek','Kimseek'),M('markt-kimboard','Kimboard'),M('eigen-kim-sync','Kim-sync'),M('markt-privat-brain','Private Brain V3'),M('markt-workfloh','WorkFloh'),['point','PWA Toolpoint'],M('markt-auslieferungspruefer','Auslieferungsprüfer'),M('eigen-sende-pruefer','Sende-Prüfer'),M('markt-ki-schulung','KI-Schulung'),M('markt-kim-hub-company','Kim Hub Company'),M('eigen-workflow-pdf','Workflow PDF'),M('eigen-sbkim-demo','SBKIM-Demo'),M('eigen-kimtool-point','SB·KIMTool·Point'),M('eigen-sage-suchtool','Such-Werkzeug'),M('eigen-sage-pinnwand','Pinnwand'),M('eigen-workfloh-page','Muster Werbetechnik'),M('eigen-company-brain','Company Brain'),M('eigen-notizblock','Notizblock'),M('eigen-fp-videos','Videos'),M('eigen-in-and-out','Mein In-and-Out-Book'),M('eigen-workflow-calculate','Workflow Calculate'),M('eigen-workflow-needs','Workflow Bedarfsanalyse'),M('eigen-bookledger-basic','BookLedger Basic'),M('eigen-private-akte','Private Akte'),M('eigen-familienakte','Meine Familienakte'),M('eigen-pseudodoc','PseudoDoc'),M('eigen-familienbuero','Familienbüro'),['fplogo','Family Projekt'],['beutel','Beutel']];
 if(APPS.length<=40)throw new Error('Im Bild steht „40 PLUS“, die Liste hat aber nur '+APPS.length+' Apps');
 if(APPS.some(a=>/k(ü|ue)chenzettel/i.test(a.join(' '))))throw new Error('Der alte Name des Notizblocks steht in der Liste');
+// Reihenfolge am Ring (auch im Schlussbild): Kacheln, die einander ähnlich sehen, stehen weit auseinander. Vier Paare tragen fast dasselbe Zeichen
+// (Perfect Skin Beauty/Fashion, Kimseek/Such-Werkzeug, Kimboard/Pinnwand, PWA Toolpoint/SB·KIMTool·Point); gemessen und gemischt mit werkzeug/ring-mischen.mjs.
+// Perfect Skin Beauty steht auf Platz 33: sie hat direkt vor dem Ring ihren eigenen Auftritt und kommt im Ring nicht nach vorn.
+const REIHE=['m/eigen-muttis-rezeptbuch','m/markt-mixarium','m/markt-privat-brain','m/markt-auslieferungspruefer','mtresor','m/markt-kim-bell','m/markt-workfloh','m/markt-mycel-karte','bookledger','m/markt-tomys-hub','m/eigen-kim-sync','m/eigen-familienbuero','m/markt-perfect-skin-fashion','point','m/eigen-workfloh-page','m/eigen-pseudodoc','m/markt-kimboard','fplogo','m/eigen-notizblock','m/eigen-sage-suchtool','m/markt-rezeptbuch','m/eigen-workflow-needs','m/eigen-sbkim-demo','m/eigen-in-and-out','m/eigen-sende-pruefer','jtresor','m/eigen-private-akte','m/eigen-sage','m/markt-kim-hub-company','m/eigen-bookledger-basic','m/eigen-workflow-calculate','m/eigen-company-brain','m/markt-ki-schulung','m/markt-perfect-skin-beauty','m/eigen-kimtool-point','beutel','m/eigen-sage-pinnwand','m/eigen-fp-videos','m/eigen-workflow-pdf','m/eigen-familienakte','m/markt-kimseek'];
+if(APPS.some(a=>REIHE.indexOf(a[0])<0)||REIHE.length!==APPS.length)throw new Error('REIHE und APPS passen nicht zusammen');
+APPS.sort((a,b)=>REIHE.indexOf(a[0])-REIHE.indexOf(b[0]));
 window.FILM_APPS=APPS.map(a=>a[0]);
 /* Logo + Titel */
 $('#logoA').innerHTML=logo('lgA'); $('#logoH').innerHTML=[0,1,2,3].map(i=>`<div class="lsh" style="position:absolute;inset:0;clip-path:${['polygon(0 0,58% 0,46% 52%,0 44%)','polygon(58% 0,100% 0,100% 56%,46% 52%)','polygon(0 44%,46% 52%,40% 100%,0 100%)','polygon(46% 52%,100% 56%,100% 100%,40% 100%)'][i]}">${logo('lgH'+i)}</div>`).join('');
@@ -57,8 +63,6 @@ ROWS.forEach(([k,n,d],i)=>{const r=document.createElement('div');r.className='ro
 /* Szene H Kacheln */
 APPS.forEach(([k],i)=>{const a=i/APPS.length*Math.PI*2-Math.PI/2,x=960+620*Math.cos(a),y=520+400*Math.sin(a);const t=document.createElement('div');t.className='ht';t.style.cssText=`position:absolute;left:${x-38}px;top:${y-38}px;width:76px;height:76px`;t.dataset.dx=(960-x).toFixed(0);t.dataset.dy=(520-y).toFixed(0);t.innerHTML=`<div class="tile" style="border-radius:18px">${ic(k)}</div>`;$('#hTiles').appendChild(t)});
 const Z=window.ZEIT;
-/* Private Akte: Bilder und Ausschnitt. Die Leiste „Einrichten“ (Backup, Spracherkennung, KI-Schlüssel) soll nicht im Bild stehen. */
-const AKTE_BILDER=['akte-1','akte-2','akte-3','akte-4','akte-5','akte-6'], AKTE_FILM={src:'akte.mp4',ab:.25,d:6.2,von:0};
 
 /* ---------- Zeitachse ---------- */
 const master=gsap.timeline({paused:true});
@@ -72,10 +76,10 @@ const fadeIn=(sel,t,d=.6)=>tl.fromTo(sel,{opacity:0},{opacity:1,duration:d,ease:
 const fadeOut=(sel,t,d=.6)=>tl.to(sel,{opacity:0,duration:d,ease:'sine.inOut'},t);
 // Grain
 // Grain
-tl.fromTo('#grain',{backgroundPosition:'0px 0px'},{backgroundPosition:'576px 14256px',duration:165,ease:'steps(3960)'},0);
+tl.fromTo('#grain',{backgroundPosition:'0px 0px'},{backgroundPosition:'576px 14256px',duration:Z.ENDE,ease:'steps('+Math.round(Z.ENDE*24)+')'},0);
 
 /* O: Observatorium (Sage-Clip). Am Ende geht der Blick durch das Fernrohr in den Kosmos. */
-tl.fromTo('#oRahmen',{opacity:0},{opacity:1,duration:.9,ease:'sine.out'},.04);
+tl.fromTo('#oRahmen',{opacity:0},{opacity:1,duration:.35,ease:'sine.out'},.02);   // die Kuppel geht bei 0,4 bis 0,6 s auf (Clip ab 0,6 s)
 tl.fromTo('#oZoom',{scale:1},{scale:1.06,duration:3.05,ease:'none'},.04);
 tl.fromTo('#oText .o1',{y:60,opacity:0,filter:'blur(12px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.7,ease:'power3.out'},.7);
 tl.fromTo('#oText .o2',{y:24,opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},1.3);
@@ -112,114 +116,46 @@ master.add(tA,Z.A); tl=master;
 
 /* T: Werktruhe (Sage-Clip). Sie geht auf, die zwei Werkzeuge steigen heraus und fliegen an ihren Platz. */
 fadeIn('#bgB .in',Z.T-.3,.45);
-tl.fromTo('#wirbel',{scale:1.6,rotation:-8},{scale:1.1,rotation:0,duration:11.6,ease:'power2.out'},Z.T-.3);
+tl.fromTo('#wirbel',{scale:1.6,rotation:-8},{scale:1.1,rotation:0,duration:Z.N1+.8-(Z.T-.3),ease:'power2.out'},Z.T-.3);
 tl.fromTo('#tRahmen',{opacity:0,scale:.9,y:40},{opacity:1,scale:1,y:0,duration:.8,ease:'power3.out'},Z.T+.05);
 tl.fromTo('#tKick',{x:-60,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},Z.T+.25);
 tl.fromTo('#tHead',{y:50,opacity:0,filter:'blur(12px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.7,ease:'power3.out'},Z.T+.4);
 tl.fromTo('#tSub',{y:24,opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},Z.T+1.0);
 tl.to(['#tKick','#tHead','#tSub'],{opacity:0,x:-80,duration:.4,ease:'power2.in'},Z.B-.45);
 tl.to('#tRahmen',{opacity:0,scale:1.1,filter:'blur(8px)',duration:.55,ease:'power2.in'},Z.B-.2);
-// Sende-Prüfer: aus der Truhe an seinen Platz (links oben); er geht mit seinem Text wieder ab
-tl.fromTo('#g1',{x:1060,y:420,scale:.15,opacity:0,rotation:-30},{x:980,y:170,scale:.72,opacity:1,rotation:0,duration:.6,ease:'back.out(1.6)'},Z.T+2.85);
-tl.to('#g1',{x:120,y:240,scale:1,duration:.75,ease:'power3.inOut'},Z.B-.05);
-tl.to('#g1',{x:0,opacity:0,duration:.4,ease:'power2.in'},Z.B+3.45);
-// Auslieferungsprüfer: wartet klein unten links, dann rückt er nach
-tl.fromTo('#g2',{x:1130,y:430,scale:.15,opacity:0,rotation:30},{x:1170,y:170,scale:.72,opacity:1,rotation:0,duration:.6,ease:'back.out(1.6)'},Z.T+3.0);
-tl.to('#g2',{x:120,y:842,scale:.46,opacity:.6,duration:.8,ease:'power3.inOut'},Z.B+.05);
-tl.to('#g2',{x:120,y:240,scale:1,opacity:1,duration:.55,ease:'back.out(1.5)'},Z.B+3.7);
-tl.to('#g2',{y:210,opacity:0,duration:.5,ease:'power2.in'},Z.B+6.9);
+// die zwei Prüfer-Zeichen steigen aus der Truhe und schweben über ihr
+tl.fromTo('#g1',{x:688,y:402,scale:.15,opacity:0,rotation:-30},{x:597,y:114,scale:.72,opacity:1,rotation:0,duration:.6,ease:'back.out(1.6)'},Z.T+2.85);
+tl.fromTo('#g2',{x:768,y:413,scale:.15,opacity:0,rotation:30},{x:815,y:114,scale:.72,opacity:1,rotation:0,duration:.6,ease:'back.out(1.6)'},Z.T+3.0);
 
-/* B: Werkzeuge (gebaut auf 7,5–15 s, eingehängt bei Z.B) */
-const tB=abschnitt();
-tl.fromTo('#cB .kicker',{x:-60,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},7.6);
-tl.fromTo('#winB',{rotationY:-35,x:300,opacity:0,transformPerspective:1600},{rotationY:0,x:0,opacity:1,duration:.8,ease:'power3.out'},7.6);
-tl.fromTo('#capB',{opacity:0},{opacity:1,duration:.5},8.4);
-const appIn=(g,t)=>{tl.fromTo(g+' .appic',{scale:0,rotation:-20,opacity:0},{scale:1,rotation:0,opacity:1,duration:.55,ease:'back.out(2)'},t);tl.fromTo(g+' .name',{x:-80,opacity:0,filter:'blur(10px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},t+.22);tl.fromTo(g+' .desc',{y:24,opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},t+.6);tl.fromTo(g+' .badge',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2.5)'},t+1.0)};
-appIn('#gB1',7.97);
-const wipe=(img,t)=>{tl.fromTo(img,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.2,ease:'power2.inOut',immediateRender:false},t);tl.fromTo('#scan',{x:0,opacity:1},{x:1000,duration:1.2,ease:'power2.inOut',immediateRender:false},t);tl.to('#scan',{opacity:0,duration:.2},t+1.2)};
-wipe('#b1k',9.4); tl.set('#chipB',{textContent:'Was die KI sieht'},10.0);
-tl.to('#gB1',{x:-120,opacity:0,duration:.4,ease:'power2.in'},10.95);
-tl.set('#winTitle',{textContent:'Auslieferungsprüfer'},11.25); tl.set('#chipB',{textContent:'E-Mail'},11.25);
-tl.set('#capB',{textContent:'Bildschirmfoto · eingebautes Testmaterial'},11.25);
-tl.to(['#b1o','#b1k'],{opacity:0,duration:.35},11.1); tl.to('#b2o',{opacity:1,duration:.35},11.15); tl.set('#b2k',{opacity:1},11.3);
-tl.fromTo('#winB',{rotationY:0},{keyframes:[{rotationY:12,duration:.25,ease:'power2.in'},{rotationY:0,duration:.45,ease:'power2.out'}],transformPerspective:1600},11.0);
-tl.fromTo('#gB2',{opacity:0},{opacity:1,duration:.01,immediateRender:false},11.2); appIn('#gB2',11.25);
-wipe('#b2k',12.4); tl.set('#chipB',{textContent:'Bild'},13.0);
-leak(14.6,1.0);
-tl.to('#cB .grpB, #cB .kicker',{opacity:0,y:-30,duration:.5,ease:'power2.in'},14.4);
-tl.to(['#winB','#capB'],{opacity:0,scale:.92,duration:.5,ease:'power2.in'},14.45);
-master.add(tB,Z.B-7.5); tl=master;
-
-/* N: die neuen Apps. Je App ein Abschnitt mit drei Telefonen; dazwischen die Geschichte vom schwebenden Mikrofon (js/mikro.js). */
-const NEU=[
-  {t:Z.N1,d:Z.N2-Z.N1,ic:'m/eigen-private-akte',name:'Private Akte',desc:'Alles Wichtige an einem Ort: dein privater Aktenschrank.',feats:['Unterlagen in Akten, je Person','Fristen und Termine im Blick','Portemonnaie mit Bons und Posten','Suche: „Welche Unterlage brauchst du?“'],shots:AKTE_BILDER,video:AKTE_FILM,also:{ic:'m/eigen-familienakte',html:'Für alle zusammen: <b>Meine Familienakte</b>'}},
-  {t:Z.N2,d:Z.MIK-Z.N2,pd:Z.N3-Z.N2,farbeBis:Z.N3,ic:'m/eigen-notizblock',name:'Notizblock',desc:'Kein normaler Notizblock: Er sortiert selbst ein, was du schreibst oder sagst.',feats:['Notizen, Termine, Einkauf, Portemonnaie','Schreiben oder sprechen','Prospekt aufs Notizblatt legen und markieren'],shots:['nb-start','nb-prospekt','nb-prospekt-markiert'],listen:[['nb-start','nb-prospekt','nb-prospekt-markiert'],['nb-kalender-tag','nb-einkauf'],['nb-geld','nb-notizen']]},
-  {t:Z.N3,d:Z.N4-Z.N3,tisch:1,ic:'m/markt-rezeptbuch',name:'Mein Rezeptbuch',desc:'Im neuen Design: Rezepte sammeln, planen, einkaufen und kochen.',feats:['Wochenplan für sieben Tage','Einkaufsliste nach Laden und Abteilung','Mikrofon an jeder Abteilung','Kochmodus: Schritt für Schritt'],shots:['rezept-1','rezept-3','rezept-4','rezept-5'],video:{src:'rezeptbuch.mp4',ab:.25,d:6.7,von:.4}},
-  {t:Z.N4,d:Z.K-Z.N4,ende:'wasser',ic:'m/markt-mixarium',name:'Mein Mixarium',desc:'Dein Getränke-Labor: Cocktails, Mocktails, Smoothies und mehr.',feats:['Mengen in ml, cl und oz','Portionen mit einem Tipp anpassen','Mixen Schritt für Schritt','Alkoholfrei klar gekennzeichnet'],shots:['mix-1','mix-2','mix-3','mix-4'],video:{src:'mixarium.mp4',ab:.25,d:7.2,von:.4}}
-];
+/* B: die zwei Prüfer auf der Mittelachse (Sichttest 01.01.2027). Je Werkzeug 3 Takte: erst Zeichen und Name groß in der Mitte (1 Takt),
+   dann steht das Fenster allein da, nah an der einen Stelle, um die es geht, mit dem Wisch (2 Takte). Zeiten absolut (B = Z.B). */
 (function(){
-  const phones=$('#phones'), cN=$('#cN'), rot=(a,n)=>a.map((_,j)=>a[(j+n)%a.length]);
-  $('#nProg').innerHTML=NEU.map(()=>'<span><b></b></span>').join('');
-  NEU.forEach((A,i)=>{
-    const seg=document.createElement('div');seg.className='nseg';seg.id='ns'+i;
-    const y=A.also?170:215, dl=A.zeilen||2, fy=y+262+dl*41+30;
-    let h=`<div class="appic" style="top:${y}px;width:130px;height:130px;border-radius:30px">${ic(A.ic)}</div><div class="name" style="top:${y+156}px;max-width:760px;white-space:nowrap">${A.name}</div><div class="desc" style="top:${y+252}px;max-width:640px">${A.desc}</div>`;
-    A.feats.forEach((f,j)=>h+=`<div class="feat" style="top:${fy+j*60}px"><i></i>${f}</div>`);
-    if(A.also)h+=`<div class="also" style="top:${fy+A.feats.length*60+16}px"><img src="assets/icons/${A.also.ic}.png" alt=""><span>${A.also.html}</span></div>`;
-    seg.innerHTML=h;cN.appendChild(seg);
-    const st=document.createElement('div');st.className='pstage';st.id='pst'+i;
-    st.innerHTML=[1,2,0].map(p=>`<div class="ph" id="ph${i}_${p}" style="z-index:${p?1:3}"><div class="vw">${(A.listen?A.listen[p]:rot(A.shots,p)).map((n,j)=>`<img src="assets/shots/${n}.jpg" alt="" class="sl" data-j="${j}" data-n="${n}"${A.lage&&A.lage[n]?` style="object-position:50% ${A.lage[n]}"`:''}>`).join('')}${p===0&&A.video?`<video id="nv${i}" src="assets/clips/${A.video.src}" muted playsinline data-start="${(A.t+A.video.ab).toFixed(3)}" data-duration="${A.video.d}" data-media-start="${A.video.von||0}" data-track-index="${i%2?4:1}" class="sv"></video>`:''}<div class="sh"></div><div class="glare"></div></div></div>`).join('');
-    phones.appendChild(st);
+  const B=Z.B, BT=60/128, GX=885, GY=354, GS=170/150;   // das Zeichen über dem Namen: 170 px breit, Mitte bei 960 | 429
+  const wipe=(img,t,x0,x1)=>{tl.fromTo(img,{clipPath:`inset(0% ${100-x0/10}% 0% 0%)`},{clipPath:`inset(0% ${100-x1/10}% 0% 0%)`,duration:1.2,ease:'power2.inOut',immediateRender:false},t);tl.fromTo('#scan',{x:x0,opacity:1},{x:x1,duration:1.2,ease:'power2.inOut',immediateRender:false},t);tl.to('#scan',{opacity:0,duration:.2},t+1.2)};
+  // Ausschnitt (2,2-fach; das Fenster zeigt 609 × 378 vom Bild): der Sende-Prüfer zeigt die Mail mit den Angaben, die verdeckt werden (x 391–1000, y 190–568),
+  // der Auslieferungsprüfer die Funde oben links (x 0–609).
+  tl.set('#winB .scr',{x:-860.2,y:-418,scale:2.2},0);
+  [['#g1','#wkN1','#b1k',391,1000],['#g2','#wkN2','#b2k',0,609]].forEach(([g,nm,bild,x0,x1],i)=>{
+    const t=B+i*12*BT, t3=t+4*BT, te=t+12*BT;   // t: Zeichen und Name · t3: das Fenster · te: Ende
+    // 1 · Zeichen und Name groß in der Mitte
+    if(i===0){ tl.to(g,{x:GX,y:GY,scale:GS,duration:.7,ease:'power3.inOut'},t-.12); tl.to('#g2',{scale:.3,opacity:0,duration:.4,ease:'power2.in'},t-.05); }
+    else tl.fromTo(g,{x:GX,y:GY,scale:0,rotation:-20,opacity:0},{scale:GS,rotation:0,opacity:1,duration:.55,ease:'back.out(2)',immediateRender:false},t-.2);
+    tl.fromTo(nm,{y:50,opacity:0,filter:'blur(12px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},t+(i?-.04:.2));
+    // 3 · Zeichen und Name gehen, das Fenster steht allein; der Wisch beginnt auf Schlag 6
+    tl.to(nm,{opacity:0,y:-30,duration:.3,ease:'power2.in'},t3-.4);
+    tl.to(g,{scale:.3,y:GY+140,opacity:0,duration:.36,ease:'power2.in'},t3-.42);
+    if(i){ tl.set(['#b1o','#b1k'],{opacity:0},t); tl.set(['#b2o','#b2k'],{opacity:1},t); tl.set('#winB .scr',{x:0,y:0},t); tl.set('#winTitle',{textContent:'Auslieferungsprüfer'},t); }
+    tl.fromTo('#winB',{rotationY:-35,x:300,scale:1,opacity:0,transformPerspective:1600},{rotationY:0,x:0,scale:1,opacity:1,duration:.7,ease:'power3.out',immediateRender:false},t3-.3);
+    wipe(bild,t+6*BT,x0,x1);
+    tl.to('#winB',{opacity:0,scale:.92,duration:.45,ease:'power2.in'},te-.5);
   });
-  fadeIn('#bgN',Z.N1-.4,.8);
-  tl.fromTo('#nKick',{x:-60,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},Z.N1+.1);
-  tl.fromTo('#capN',{opacity:0},{opacity:1,duration:.5},Z.N1+1.4);
-  tl.to('#capN',{opacity:0,duration:.3},Z.N2-.2); tl.fromTo('#capN2',{opacity:0},{opacity:1,duration:.4},Z.N2+.4); tl.to('#capN2',{opacity:0,duration:.3},Z.MIK-.3); tl.to('#capN',{opacity:1,duration:.4},Z.N3+.8);   // während der Mikrofon-Geschichte steht ihre eigene Unterzeile da
-  NEU.forEach((A,i)=>{
-    const t=A.t, te=A.t-.2, e=A.t+A.d, S='#ns'+i, P=k=>`#ph${i}_${k}`, wasser=A.ende==='wasser', n=A.shots.length;   // te: der Auftritt beginnt kurz vor dem Takt, damit kein leeres Bild steht
-    // Hintergrundfarbe je App, Kuechentisch unter den beiden Kuechen-Apps
-    tl.to('#nb'+i,{opacity:1,duration:.8,ease:'sine.inOut'},t-.3); if(!wasser)tl.to('#nb'+i,{opacity:0,duration:.8,ease:'sine.inOut'},(A.farbeBis||e)-.4);
-    if(A.tisch===1)tl.to('#tisch',{opacity:.5,duration:.9,ease:'sine.inOut'},t-.3);
-    tl.fromTo('#nProg span:nth-child('+(i+1)+') b',{scaleX:0},{scaleX:1,duration:A.pd||A.d,ease:'none'},t);
-    // Text
-    tl.fromTo(S,{opacity:0,x:0},{opacity:1,duration:.01,immediateRender:false},te-.02);
-    tl.fromTo(S+' .appic',{scale:0,rotation:-20,opacity:0},{scale:1,rotation:0,opacity:1,duration:.55,ease:'back.out(2)'},te+.1);
-    tl.fromTo(S+' .name',{x:-80,opacity:0,filter:'blur(10px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},te+.3);
-    tl.fromTo(S+' .desc',{y:24,opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},te+.65);
-    const f0=te+1.25, fs=Math.min(.75,(A.d-3.4)/A.feats.length);
-    tl.fromTo(S+' .feat',{x:-50,opacity:0},{x:0,opacity:1,duration:.45,stagger:fs,ease:'power3.out'},f0);
-    tl.fromTo(S+' .feat i',{scale:0},{scale:1,duration:.4,stagger:fs,ease:'back.out(3)'},f0+.08);
-    if(A.also)tl.fromTo(S+' .also',{y:30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.55,ease:'back.out(1.8)'},f0+fs*A.feats.length+.15);
-    if(!wasser)tl.to(S,{x:-110,opacity:0,duration:.4,ease:'power2.in'},e-.5);
-    // Telefone
-    tl.fromTo('#pst'+i,{opacity:0},{opacity:1,duration:.01,immediateRender:false},te-.05);
-    tl.fromTo(P(0),{y:900,rotationX:18,rotation:8,opacity:0},{y:0,rotationX:0,rotation:0,opacity:1,duration:.85,ease:'power3.out'},te);
-    [[1,-316,26],[2,316,-26]].forEach(([k,x,ry],q)=>{
-      tl.fromTo(P(k),{x:0,y:120,scale:.6,rotationY:0,opacity:0},{x,y:26,scale:.8,rotationY:ry,opacity:1,duration:.9,ease:'power3.out'},te+.3+q*.12);
-      tl.fromTo(P(k)+' .sh',{opacity:.55},{opacity:.28,duration:1.2,ease:'sine.out',immediateRender:false},te+.3);
-      tl.to(P(k),{y:k===1?10:40,duration:(A.d-1.8)/2,ease:'sine.inOut',yoyo:true,repeat:1},t+1.2);
-    });
-    tl.to(P(0),{y:-12,duration:(A.d-1.8)/2,ease:'sine.inOut',yoyo:true,repeat:1},t+.9);
-    // Bilderfolge: jedes Telefon blaettert im Takt weiter
-    const step=(A.d-1.3)/n;
-    [0,1,2].forEach(k=>{ const sk=(A.d-1.3)/(A.listen?A.listen[k].length:n); $$(P(k)+' .sl').forEach(im=>{const j=+im.dataset.j; if(!j)return;
-      // ein Bild, dessen Name auf -markiert endet, ist dasselbe Bild mit Markierungen: es wird eingeblendet, nicht hereingeschoben
-      if(/-markiert$/.test(im.dataset.n))tl.fromTo(im,{opacity:0},{opacity:1,duration:.55,ease:'sine.inOut'},t+.55+j*sk+k*.1);
-      else tl.fromTo(im,{yPercent:100},{yPercent:0,duration:.6,ease:'power3.inOut'},t+.55+j*sk+k*.1)}); });
-    for(let j=0;j<n;j++)tl.fromTo(P(0)+' .glare',{xPercent:0,opacity:0},{keyframes:[{xPercent:160,opacity:1,duration:.45,ease:'power1.in'},{xPercent:340,opacity:0,duration:.45,ease:'power1.out'}],immediateRender:false},t+1.0+j*step);
-    if(A.video){tl.fromTo(P(0)+' .sv',{opacity:0},{opacity:1,duration:.3,immediateRender:false},t+A.video.ab+.05);if(!wasser)tl.to(P(0)+' .sv',{opacity:0,duration:.3},t+A.video.ab+A.video.d-.35)}
-    // Abgang
-    if(!wasser){
-      tl.to(P(0),{x:-520,rotation:-14,opacity:0,duration:.5,ease:'power3.in'},e-.5);
-      tl.to([P(1),P(2)],{x:'-=260',opacity:0,duration:.42,ease:'power2.in'},e-.55);
-      tl.set('#pst'+i,{opacity:0},e+.02);
-      fxStreak(e,540,.7);
-    }else{
-      // das Wasser steigt über die Szene (js/fx.mjs); ist es oben, wird darunter gewechselt
-      tl.set(['#pst'+i,S,'#nKick','#capN','#nProg','#bgN'],{opacity:0},e+.02);
-    }
-  });
+  fxStreak(B+12*BT,540,.7);
+  leak(Z.N1-.4,1.0);
 })();
+
+/* N: die vier Haupt-Apps auf der Mittelachse (js/apps.js); dazwischen die Geschichte vom schwebenden Mikrofon (js/mikro.js). */
+fadeIn('#bgN',Z.N1-.4,.8);
+window.baueApps({tl,Z,ic,fxStreak});
 window.baueMikro({tl,Z});
 
 
@@ -333,12 +269,12 @@ const tP=abschnitt();
     web:`<svg class="art" viewBox="0 0 200 170"><g ${st}><rect class="draw" pathLength="1" x="14" y="18" width="172" height="134" rx="16"/><path class="draw" pathLength="1" d="M14 52H186"/><circle class="draw" pathLength="1" cx="100" cy="102" r="34" stroke="#7c9cff"/><path class="draw" pathLength="1" d="M66 102H134M100 68C82 84 82 120 100 136M100 68C118 84 118 120 100 136" stroke="#7c9cff"/></g><g fill="#6ee7d3"><circle cx="34" cy="35" r="5"/><circle cx="52" cy="35" r="5"/><circle cx="70" cy="35" r="5"/></g></svg>`,
     android:`<svg class="art" viewBox="0 0 200 170"><g ${st}><rect class="draw" pathLength="1" x="58" y="8" width="84" height="154" rx="18"/><path class="draw" pathLength="1" d="M88 24H112"/><path class="draw" pathLength="1" d="M78 92l16 16 30-36" stroke="#7c9cff" stroke-width="8"/></g><circle cx="100" cy="144" r="5" fill="#6ee7d3"/></svg>`,
     windows:`<svg class="art" viewBox="0 0 200 170"><g ${st}><rect class="draw" pathLength="1" x="12" y="14" width="176" height="112" rx="12"/><path class="draw" pathLength="1" d="M100 126V150M64 152H136"/><rect class="draw" pathLength="1" x="42" y="38" width="116" height="66" rx="8" stroke="#7c9cff"/><path class="draw" pathLength="1" d="M42 56H158" stroke="#7c9cff"/></g></svg>`};
-  const DEV=[['web','Im Browser','Jede Web-App startet sofort.<br>Auch auf iPhone und iPad.',['m/eigen-private-akte','m/eigen-notizblock','m/markt-rezeptbuch','m/markt-mixarium','m/eigen-familienakte']],
-             ['android','Android',`<b class="cnt" data-n="${nA}" style="color:#6ee7d3;font-size:34px">0</b> Apps als eigene App<br>zum Installieren`,['pro/private-akte','pro/notizblock-pro','pro/rezeptbuch-pro','pro/mixarium-pro','pro/privat-brain-pro']],
-             ['windows','Windows',`<b class="cnt" data-n="${nW}" style="color:#a78bfa;font-size:34px">0</b> Apps als eigenes Programm<br>für den PC`,PRO.filter(p=>p[2]).map(p=>'pro/'+p[0])]];
+  const DEV=[['web','Browser','',['m/eigen-private-akte','m/eigen-notizblock','m/markt-rezeptbuch','m/markt-mixarium','m/eigen-familienakte']],
+             ['android','Android',`<b class="cnt" data-n="${nA}" style="color:#6ee7d3;font-size:76px">0</b> Apps`,['pro/private-akte','pro/notizblock-pro','pro/rezeptbuch-pro','pro/mixarium-pro','pro/privat-brain-pro']],
+             ['windows','Windows',`<b class="cnt" data-n="${nW}" style="color:#a78bfa;font-size:76px">0</b> Apps`,PRO.filter(p=>p[2]).map(p=>'pro/'+p[0])]];
   $('#pDevs').innerHTML=DEV.map(([k,n,sub,ics],i)=>`<div class="dev" id="dev${i}" style="left:${150+i*560}px">${ART[k]}<div class="dn">${n}</div><div class="ds">${sub}</div><div class="di">${ics.map(c=>`<img src="assets/icons/${c}.png" alt="">`).join('')}</div></div>`).join('');
   const W=404,G=24,X0=(1920-4*W-3*G)/2;
-  $('#pGrid').innerHTML=PRO.map(([k,n,w],i)=>{const r=Math.floor(i/4),c=i%4,off=r===2?(W+G)/2:0;return `<div class="pcard" style="left:${X0+off+c*(W+G)}px;top:${286+r*164}px"><img src="assets/icons/pro/${k}.png" alt=""><div class="pn" style="font-size:26px">${n}</div><div class="pb"><span class="os a">Android</span>${w?'<span class="os w">Windows</span>':''}</div></div>`}).join('')
+  $('#pGrid').innerHTML=PRO.map(([k,n,w],i)=>{const r=Math.floor(i/4),c=i%4,off=r===2?(W+G)/2:0;return `<div class="pcard" style="left:${X0+off+c*(W+G)}px;top:${286+r*164}px"><img src="assets/icons/pro/${k}.png" alt=""><div class="pn" style="font-size:23px">${n}</div><div class="pb"><span class="os a">Android</span>${w?'<span class="os w">Windows</span>':''}</div></div>`}).join('')
     +`<div id="pSum" style="position:absolute;left:0;right:0;top:812px;display:flex;justify-content:center;gap:26px;font-size:36px;font-weight:700"><span class="os a" style="font-size:32px;padding:14px 30px">${nA} × Android</span><span class="os w" style="font-size:32px;padding:14px 30px">${nW} × Windows</span><span class="os" style="font-size:32px;padding:14px 30px;border:1px solid rgba(124,156,255,.6);background:rgba(124,156,255,.12);color:#dbe4ff">Web-App: jeder Browser</span></div>`;
 
   fadeIn('#bgP .in',67.1,.5); tl.fromTo('#pErde',{scale:1.3,rotation:3},{scale:1.05,rotation:0,duration:15.6,ease:'power1.out'},67.1);
@@ -355,40 +291,56 @@ const tP=abschnitt();
     tl.to(D,{y:-10,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:1},t+1.4+i*.2);
   });
   tl.fromTo('#pCapA',{opacity:0},{opacity:1,duration:.5},70.4);
-  tl.to('#pA',{opacity:0,y:-50,scale:.96,duration:.5,ease:'power2.in'},74.45);
-  fxStreak(75,540,.9);
-  tl.fromTo('#pB',{opacity:0},{opacity:1,duration:.01,immediateRender:false},74.95);
-  tl.fromTo('#pHeadB',{x:-80,opacity:0,filter:'blur(10px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},75.0);
-  tl.fromTo('#pGrid .pcard',{y:60,scale:.85,opacity:0},{y:0,scale:1,opacity:1,duration:.5,stagger:.075,ease:'back.out(1.6)'},75.25);
-  tl.fromTo('#pGrid .pcard .os',{scale:0,opacity:0},{scale:1,opacity:1,duration:.32,stagger:.045,ease:'back.out(3)'},75.75);
-  tl.fromTo('#pSum .os',{y:30,opacity:0},{y:0,opacity:1,duration:.5,stagger:.25,ease:'back.out(2)'},77.4);
+  tl.to('#pA',{opacity:0,y:-50,scale:.96,duration:.5,ease:'power2.in'},72.575);
+  fxStreak(73.125,540,.9);
+  tl.fromTo('#pB',{opacity:0},{opacity:1,duration:.01,immediateRender:false},73.075);
+  tl.fromTo('#pHeadB',{x:-80,opacity:0,filter:'blur(10px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},73.125);
+  tl.fromTo('#pGrid .pcard',{y:60,scale:.85,opacity:0},{y:0,scale:1,opacity:1,duration:.5,stagger:.075,ease:'back.out(1.6)'},73.375);
+  tl.fromTo('#pGrid .pcard .os',{scale:0,opacity:0},{scale:1,opacity:1,duration:.32,stagger:.045,ease:'back.out(3)'},73.875);
+  tl.fromTo('#pSum .os',{y:30,opacity:0},{y:0,opacity:1,duration:.5,stagger:.25,ease:'back.out(2)'},75.525);
   tl.fromTo('#pCapB',{opacity:0},{opacity:1,duration:.5},78.2);
-  tl.fromTo('#pGrid .pcard',{filter:'brightness(1)'},{filter:'brightness(1.35)',duration:.22,stagger:.05,yoyo:true,repeat:1,ease:'sine.inOut',immediateRender:false},79.4);
+  tl.fromTo('#pGrid .pcard',{filter:'brightness(1)'},{filter:'brightness(1.35)',duration:.22,stagger:.05,yoyo:true,repeat:1,ease:'sine.inOut',immediateRender:false},78.4);
   tl.to(['#pB','#pKick'],{opacity:0,scale:1.04,duration:.5,ease:'power2.in'},81.85);
   leak(81.9,.9); fadeOut('#bgP .in',82.3,.5);
 })();
 master.add(tP,Z.P-67.5); tl=master;
 /* S: Stadt-Filme mit den Figuren (gebaut auf 82,5–97,5 s, eingehängt bei Z.S), ohne Sprache, je Ausschnitt ein Thema als Schrift */
-const tS=abschnitt();
+/* S: mit KI-Agenten trainierte Apps. Erst nur Bilder (der Baum und die vier erfundenen Städte in kleinen Fenstern), dann wechseln die Fenster
+   zu den Agenten bei der Arbeit und EINE Zeile bleibt stehen. Am Ende ein eigener Schlusspunkt. Zeiten absolut (S = Z.S). */
 (function(){
-  fadeIn('#bgS .in',82.2,.5); tl.fromTo('#sGold',{scale:1.25},{scale:1.05,duration:15.6,ease:'none'},82.2);
-  tl.fromTo('#sFrame',{scale:.84,y:60,rotationX:10,opacity:0,transformPerspective:1800},{scale:1,y:0,rotationX:0,opacity:1,duration:.8,ease:'power3.out'},82.45);
-  tl.fromTo('#sKick',{x:-40,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},83.0);
-  tl.fromTo('#sCapF',{opacity:0},{opacity:1,duration:.5},83.4);
-  for(let i=0;i<4;i++){const t=82.5+i*3.75, v='#sv'+i, c='#sc'+i;
-    tl.fromTo(v,{opacity:0},{opacity:1,duration:i?.4:.01,ease:'sine.inOut',immediateRender:false},t-(i?.2:.1));
-    tl.fromTo(v,{scale:1.0},{scale:1.07,duration:4.1,ease:'none',immediateRender:false},t-.2);
-    if(i<3)tl.to(v,{opacity:0,duration:.01},t+3.75+.25);
-    tl.fromTo(c,{opacity:0},{opacity:1,duration:.01,immediateRender:false},t+.3);
-    tl.fromTo(c+' .s1',{y:50,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.55,ease:'power3.out',immediateRender:false},t+.3);
-    tl.fromTo(c+' .s2',{y:24,opacity:0},{y:0,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},t+.6);
-    tl.to(c,{opacity:0,y:-20,duration:.3,ease:'power2.in'},t+3.4);
-    if(i)fxFlash(t,.22,.35);
-  }
-  tl.to(['#sFrame','#sCapF'],{opacity:0,scale:.93,duration:.5,ease:'power2.in'},97.0);
-  leak(96.9,.9); fadeOut('#bgS .in',97.3,.5);
+  const S=Z.S, F=['#sfC','#sf0','#sf1','#sf2','#sf3'], A=[.12,.32,.47,.62,.77];
+  fadeIn('#bgS .in',S-.3,.5); tl.fromTo('#sGold',{scale:1.25},{scale:1.05,duration:15.6,ease:'none'},S-.3);
+  tl.fromTo('#sKick',{x:-40,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},S+.5);
+  tl.fromTo('#sCapF',{opacity:0},{opacity:1,duration:.5},S+.9);
+  // 1 · die Fenster springen auf: in der Mitte der Baum, außen die vier Städte. Noch kein Wort.
+  F.forEach((f,j)=>{
+    tl.set(f+' video:nth-child(1)',{opacity:1},S);
+    tl.fromTo(f,{scale:.6,y:44,opacity:0},{scale:1,y:0,opacity:1,duration:.6,ease:'back.out(1.6)'},S+A[j]);
+    tl.fromTo(f+' video',{scale:1},{scale:1.07,duration:11.2,ease:'none',immediateRender:false},S+A[j]);
+    tl.to(f,{y:j%2?7:-7,duration:1.7,ease:'sine.inOut',yoyo:true,repeat:5},S+A[j]+.7);
+  });
+  // 2 · Wechsel: jetzt arbeiten die Agenten. Die Zeile kommt und bleibt.
+  F.forEach((f,j)=>{ const t=S+3.75+j*.12;
+    tl.fromTo(f+' video:nth-child(2)',{opacity:0},{opacity:1,duration:.45,ease:'sine.inOut'},t);
+    tl.to(f,{keyframes:[{scale:1.06,duration:.18,ease:'power2.out'},{scale:1,duration:.32,ease:'power2.inOut'}]},t);
+  });
+  fxFlash(S+3.75,.16,.3);
+  tl.fromTo('#sGruppe',{y:85},{y:0,duration:.7,ease:'power3.inOut'},S+3.6);   // solange kein Wort da ist, stehen die Fenster in der Bildmitte; mit der Zeile rücken sie nach oben
+  tl.fromTo('#sText',{opacity:0,y:0},{opacity:1,duration:.01,immediateRender:false},S+4.1);
+  tl.fromTo('#sText .s1',{y:50,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},S+4.1);
+  tl.fromTo('#sText .s2',{y:24,opacity:0},{y:0,opacity:1,duration:.5,ease:'power2.out'},S+4.65);
+  // 3 · Schlusspunkt: die Außenfenster gehen, das mittlere wächst
+  tl.to('#sText',{opacity:0,y:-20,duration:.3,ease:'power2.in'},S+10.9);
+  ['#sf0','#sf1','#sf2','#sf3'].forEach((f,j)=>tl.to(f,{x:j%2?140:-140,scale:.7,opacity:0,duration:.45,ease:'power2.in'},S+11.02+j*.04));
+  tl.fromTo('#sfC video:nth-child(3)',{opacity:0},{opacity:1,duration:.35,ease:'sine.inOut'},S+11.15);
+  tl.to('#sfC',{scale:1.591,y:-25,duration:.7,ease:'power3.inOut'},S+11.2);
+  fxFlash(S+11.25,.16,.3);
+  tl.fromTo('#sText2',{opacity:0},{opacity:1,duration:.01,immediateRender:false},S+11.7);
+  tl.fromTo('#sText2 .s1',{y:50,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.55,ease:'power3.out'},S+11.7);
+  tl.fromTo('#sText2 .s2',{y:24,opacity:0},{y:0,opacity:1,duration:.5,ease:'power2.out'},S+12.05);
+  tl.to(['#sfC','#sText2','#sCapF','#sKick'],{opacity:0,duration:.5,ease:'power2.in'},S+14.5);
+  leak(S+14.4,.9); fadeOut('#bgS .in',S+14.8,.5);
 })();
-master.add(tS,Z.S-82.5); tl=master;
 /* F, G, H: nachprüfbar, Drop 2, Schluss (gebaut auf 37,5–60 s, eingehängt bei Z.F) */
 const tF=abschnitt();
 /* F: Nachpruefbar */
@@ -435,7 +387,7 @@ tl.fromTo('#titleH .lt',{y:70,opacity:0,filter:'blur(8px)'},{y:0,opacity:1,filte
 tl.fromTo('#tagH',{y:20,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'},56.9);
 tl.fromTo('#urlH',{scale:.7,opacity:0,scaleX:1.4},{scale:1,opacity:1,scaleX:1,duration:.7,ease:'power3.out'},57.2);
 tl.fromTo('#pillsH .pill',{y:30,opacity:0},{y:0,opacity:1,duration:.45,stagger:.2,ease:'back.out(2)'},57.4);
-tl.fromTo('#capH',{opacity:0},{opacity:1,duration:.5},57.9);
+tl.fromTo('#capH',{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:'power2.out'},56.9);
 fxStreak(58.5,700,1);
 // der Schluss bleibt stehen: leichtes Atmen, zwei Lichtstreifen, dann ins Schwarz
 tl.to(['#logoH','#titleH','#tagH','#urlH','#pillsH','#capH'],{y:-8,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:1,stagger:.04},58.6);
@@ -443,6 +395,19 @@ tl.fromTo('#urlH',{filter:'drop-shadow(0px 0px 0px rgba(110,231,211,0))'},{filte
 fxStreak(60.3,700,.9); fxStreak(61.9,340,.7);
 tl.fromTo('#black',{opacity:0},{opacity:1,duration:.95,ease:'power1.in',immediateRender:false},62.72);
 master.add(tF,Z.F-37.5); tl=master;
+/* F neu (Sichttest 01.01.2027): statt sieben Zeilen mit Datum EINE Aussage, „20 Apps mit Leistung 100“, und die zwanzig Zeichen. Welche zwanzig es sind,
+   steht in assets/config/spore-stand.json (Stand 01.01.2027, Lighthouse, Handy); das Kleingedruckte dazu steht in der README, nicht im Bild. */
+(function(){
+  const F20=['bookledger','m/markt-tomys-hub','m/markt-kim-bell','m/markt-kimseek','m/markt-privat-brain','point','m/markt-perfect-skin-beauty','m/eigen-sage','m/markt-mycel-karte','m/eigen-kim-sync','m/eigen-sende-pruefer','m/markt-ki-schulung','m/eigen-sbkim-demo','m/eigen-sage-suchtool','m/eigen-workfloh-page','m/eigen-fp-videos','m/eigen-in-and-out','m/eigen-bookledger-basic','m/eigen-pseudodoc','m/eigen-familienbuero'];
+  if(F20.length!==20||F20.some(k=>!APPS.some(a=>a[0]===k)))throw new Error('Die Liste der zwanzig Apps mit Leistung 100 passt nicht zu APPS');
+  $('#fGrid').innerHTML=F20.map((k,i)=>`<div class="ft" style="left:${960+(i%5)*168}px;top:${232+Math.floor(i/5)*168}px"><svg class="ri" viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" pathLength="1"/></svg><div class="fz">${ic(k)}</div></div>`).join('');
+  const h=$('#fHundert'), o={v:0};
+  tl.to(o,{v:100,duration:1.5,ease:'power2.out',onUpdate:()=>{h.textContent=Math.round(o.v)}},Z.F+.45);
+  tl.fromTo('#fGrid .ft',{scale:0,opacity:0},{scale:1,opacity:1,duration:.5,stagger:.055,ease:'back.out(2)'},Z.F+.6);
+  tl.fromTo('#fGrid .ft circle',{strokeDashoffset:1},{strokeDashoffset:0,duration:.9,stagger:.055,ease:'power2.out'},Z.F+.85);
+  tl.to('#fGrid .ft',{keyframes:[{scale:1.08,duration:.2,ease:'sine.out'},{scale:1,duration:.3,ease:'sine.inOut'}],stagger:.04},Z.F+3.75);
+  tl.to('#fGrid .ft',{scale:1.15,opacity:0,filter:'blur(8px)',duration:.5,stagger:.02,ease:'power2.in'},Z.F+6.7);
+})();
 // Szenen mit Videos sind nicht getaktet (das Werkzeug liest die Zeiten der Videos absolut): hier werden sie sichtbar geschaltet
 [['#cO',0,4.4],['#cT',Z.T-.1,Z.B+.65],['#cL',Z.L-.1,Z.D+.15],['#cM',Z.M-.1,Z.E+.15],['#cQ',Z.Q-.3,Z.P+.75]].forEach(([s,a,b])=>{master.set(s,{opacity:1},a);master.set(s,{opacity:0},b)});
 master.set({},{},Z.ENDE);

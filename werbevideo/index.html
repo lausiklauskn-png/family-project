@@ -52,7 +52,7 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 .win .scr{position:absolute;left:0;top:44px;width:1000px;height:625px;background:#0b0d14}
 .win .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .win .scan{position:absolute;top:44px;width:6px;height:625px;margin-left:-3px;background:linear-gradient(#6ee7d3,#7c9cff,#a78bfa);box-shadow:0 0 30px 8px rgba(110,231,211,.7);opacity:0}
-.chip{position:absolute;right:22px;top:62px;padding:8px 16px;border-radius:999px;background:rgba(11,13,20,.82);border:1px solid rgba(255,255,255,.18);font-size:20px;font-family:GeistMono,monospace}
+.chip{position:absolute;right:22px;top:62px;padding:8px 16px;border-radius:999px;background:rgba(11,13,20,.82);border:1px solid rgba(255,255,255,.18);font-size:30px;font-weight:700;padding:10px 22px}
 /* Szene C */
 .phone{position:absolute;border-radius:52px;padding:14px;background:linear-gradient(145deg,#2a3142,#0d1018);box-shadow:0 50px 120px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.08),0 0 90px rgba(110,231,211,.2);opacity:0}
 .phone .vw{position:relative;border-radius:40px;overflow:hidden;background:#000}
@@ -74,7 +74,7 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 .emb .ico{position:absolute;inset:0;border-radius:22%;overflow:hidden;opacity:0}
 .emb .ico img,.emb .ico svg{width:100%;height:100%;display:block}
 .emb .glow{position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(124,156,255,.45),rgba(110,231,211,0) 65%);mix-blend-mode:screen}
-.emb .lbl{position:absolute;left:-80px;right:-80px;text-align:center;font-size:30px;font-weight:600;color:#eef2f8;background:radial-gradient(closest-side,rgba(11,13,20,.9),rgba(11,13,20,0))}
+.emb .lbl{position:absolute;left:-80px;right:-80px;text-align:center;font-size:42px;line-height:1.1;font-weight:700;color:#eef2f8;background:radial-gradient(closest-side,rgba(11,13,20,.9),rgba(11,13,20,0))}
 /* Szene F */
 #gridbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1a2140 0,#0b0d14 70%);}
 #gridbg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(124,156,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,156,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 45%,#000,transparent 75%)}
@@ -125,12 +125,67 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 .os.a{border:1px solid rgba(110,231,211,.6);background:rgba(110,231,211,.12);color:#bff7ec}
 .os.w{border:1px solid rgba(167,139,250,.7);background:rgba(167,139,250,.14);color:#e3d8ff}
 /* Szene S: Stadt-Filme */
-#sFrame{position:absolute;left:160px;top:70px;width:1600px;height:900px;border-radius:30px;overflow:hidden;background:#05060a;box-shadow:0 50px 140px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1),0 0 120px rgba(230,180,80,.16);opacity:0}
-#sFrame video{position:absolute;left:0;top:0;width:1600px;height:900px;object-fit:cover;opacity:0}
 #sScrim{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(rgba(5,6,10,0),rgba(5,6,10,.86))}
-.scap{position:absolute;left:70px;right:70px;bottom:54px;opacity:0}
-.scap .s1{font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.scap .s2{font-size:36px;color:#dfe6f2;margin-top:12px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.sf{position:absolute;border-radius:22px;overflow:hidden;background:#05060a;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.14),0 0 60px rgba(230,180,80,.14);opacity:0}
+.sf video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#sText,#sText2{position:absolute;left:0;right:0;text-align:center;opacity:0}
+#sText .s1,#sText2 .s1{font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#sText .s1 b{color:#6ee7d3;font-weight:800}
+#sText .s2,#sText2 .s2{font-size:38px;color:#dfe6f2;margin-top:14px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+/* Ohne Kleingedrucktes (Sichttest 01.01.2027): Fußzeilen, Quellen- und Herkunftszeilen stehen nicht mehr im Bild, sondern in der README und in der Beschreibung des Videos. */
+#sCapF,#oCap,#tKick,#kZeile,#mKick,#capB,#capN,#capN2,#dSub,#pCapA,#pCapB,#fFoot,#fPill,#capMik,#capPro,.grpB .badge,#rows,.probe{display:none!important}
+/* auch die kleinen Kapitel-Marken oben links (01 · Werkzeuge …) stehen nicht mehr im Bild */
+.kicker,#sKick{display:none!important}
+.grpB .desc{font-size:38px;line-height:1.25;max-width:560px}
+.feat{font-size:36px}
+.also{font-size:30px}
+.mtxt p.kurz{font-size:40px;font-weight:600;color:#e6ecf5}
+.telname{font-size:30px}
+.dev .ds{top:292px;font-size:40px;line-height:1.05;font-weight:700;color:#e6ecf5}
+.ft{position:absolute;width:140px;height:140px;opacity:0}
+.ft .fz{position:absolute;left:18px;top:18px;width:104px;height:104px;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ft .fz img,.ft .fz svg{width:100%;height:100%;display:block}
+.ft svg.ri{position:absolute;left:0;top:0;width:140px;height:140px;transform:rotate(-90deg)}
+.ft svg.ri circle{fill:none;stroke:#6ee7d3;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(110,231,211,.8))}
+/* Regel vom 01.01.2027: A) Bildszenen ohne Text (Observatorium, Truhe, Wasser, schwarzes Loch, Pilze, Schlüssel, Tür) ·
+   B) App-Szenen nur mit Zeichen und Name, ein großes Stichwort nur beim schwebenden Mikrofon · C) die großen Textszenen bleiben. */
+#oText,#subA,#tHead,#tSub,.grpB .desc,#chipB,.nseg .feat,.nseg .desc,.also,.mtxt p,.mtxt .schritt,#lText,#mText,.qt,#tagH,#sText2 .s2{display:none!important}
+#oRahmen{left:128px!important;top:72px!important;width:1664px!important;height:936px!important}
+#oRahmen video{width:1664px!important;height:936px!important}
+#oZoom{transform-origin:970px 409px!important}
+#tRahmen{left:320px!important;top:60px!important;width:1279px!important;height:959px!important}
+#tRahmen video{width:1279px!important;height:959px!important}
+/* Werkzeug-Fenster: größer und nah an der einen Stelle, um die es geht (js/film.js stellt den Ausschnitt ein) */
+.win{left:290px!important;top:94px!important;width:1340px!important;height:892px!important}
+.win .bar{position:relative;z-index:2;height:60px!important;font-size:27px!important;gap:12px!important;padding:0 22px!important}
+.win .bar i{width:16px!important;height:16px!important}
+#winB .scr{top:60px!important;transform-origin:0 0}
+#winB .scr .scan{top:0}
+/* ===== Mittelachse (Sichttest 01.01.2027): Zeichen, Name und Satz mittig; die App dahinter; Stichworte an einer Stelle; dann die App allein ===== */
+.mseg{position:absolute;inset:0;opacity:0}
+.micon{position:absolute;left:875px;top:306px;width:170px;height:170px;border-radius:38px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 50px rgba(110,231,211,.3)}
+.micon img,.micon svg{width:100%;height:100%;display:block}
+.mtitel{position:absolute;left:0;right:0;top:54px;text-align:center;transform-origin:50% 0}
+.mname{font-size:88px;font-weight:800;letter-spacing:-.025em;line-height:1.05;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.75)}
+.msatz{font-size:44px;font-weight:500;line-height:1.2;color:#dfe6f2;margin-top:12px;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.mscrim{position:absolute;left:60px;top:376px;width:1800px;height:430px;background:radial-gradient(closest-side,rgba(6,8,13,.84),rgba(6,8,13,.6) 52%,rgba(6,8,13,0));opacity:0}
+.mwort{position:absolute;left:0;right:0;top:590px;height:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#fff;opacity:0}
+.mbuehne{position:absolute;inset:0;perspective:1800px;perspective-origin:960px 540px;opacity:0}
+.mglut{position:absolute;left:260px;top:-160px;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--f),.42),rgba(var(--f),.16) 48%,rgba(var(--f),0));opacity:0}
+.mtel{left:728px;top:52px}
+.mtel .glas{width:439px;height:952px}
+.mtel .glas img,.mtel .glas video{position:absolute;left:0;top:0;width:439px;height:952px;object-fit:cover;object-position:50% 0}
+.mtel .glare{position:absolute;left:-60%;top:0;width:50%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));opacity:0}
+#mkBuehne{position:absolute;inset:0}
+.mkw{position:absolute;inset:0;opacity:0}
+.mkwz{position:absolute;left:0;right:0;top:396px;display:flex;align-items:center;justify-content:center;gap:18px}
+.mkwz img{width:76px;height:76px;border-radius:18px;display:block}
+.mkwz b{font-size:46px;font-weight:700;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.mkwz .droid{font-size:26px;padding:9px 20px}
+.mkwt{position:absolute;left:0;right:0;top:590px;height:0;display:flex;align-items:center;justify-content:center;font-size:116px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.9)}
+.mkwt em{font-style:normal;color:#6ee7d3}
+.wkname{position:absolute;left:0;right:0;top:548px;text-align:center;font-size:120px;font-weight:800;letter-spacing:-.025em;line-height:1.05;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.75);opacity:0}
+#sText .s2{font-size:64px;font-weight:700;color:#eef2f8;margin-top:10px}
 #sKick{position:absolute;left:70px;top:48px;padding:10px 22px;border-radius:999px;background:rgba(5,6,10,.6);border:1px solid rgba(255,255,255,.2);font-family:GeistMono,monospace;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#ffd27a;opacity:0}
 /* FX */
 #fx{position:absolute;inset:0;pointer-events:none;z-index:50}
@@ -269,8 +324,8 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="165">
-<audio id="music" src="assets/music.wav" data-start="0" data-duration="165" data-track-index="2" data-volume="1"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="187.5">
+<audio id="music" src="assets/music.wav" data-start="0" data-duration="187.5" data-track-index="2" data-volume="1"></audio>
 <div id="cam">
   <!-- Hintergruende -->
   <div id="bgO" class="clip" data-start="0" data-duration="4.4" data-track-index="0" style="z-index:1"><div class="full" style="background:#05060a"></div></div>
@@ -283,88 +338,89 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
       </div>
     </div>
   </div>
-  <div id="bgB" class="clip" data-start="10.9" data-duration="12.4" data-track-index="0" style="z-index:2"><div class="full in"><img class="bgimg" id="wirbel" src="assets/bg/wirbel.jpg" alt=""><div class="dim" style="opacity:.8"></div></div></div>
-  <div id="bgC" class="clip" data-start="22.1" data-duration="49.6" data-track-index="0" style="z-index:3"><div class="full in" id="bgN">
-    <div id="gridN" style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#18203c 0,#0b0d14 72%)"></div>
+  <div id="bgB" class="clip" data-start="10.9" data-duration="16.15" data-track-index="0" style="z-index:2"><div class="full in"><img class="bgimg" id="wirbel" src="assets/bg/wirbel.jpg" alt=""><div class="dim" style="opacity:.8"></div></div></div>
+  <div id="bgC" class="clip" data-start="25.85" data-duration="68.35" data-track-index="0" style="z-index:3"><div class="full in" id="bgN">
+    <div id="gridN" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#18203c 0,#0b0d14 72%)"></div>
     <img class="bgimg" id="tisch" src="assets/bg/tisch-weich.jpg" alt="" style="opacity:0">
-    <div class="blob" id="nb0" style="background:radial-gradient(circle at 72% 46%,rgba(110,231,211,.30),rgba(110,231,211,0) 46%),radial-gradient(circle at 16% 86%,rgba(124,156,255,.22),rgba(124,156,255,0) 42%)"></div>
-    <div class="blob" id="nb1" style="background:radial-gradient(circle at 72% 46%,rgba(124,156,255,.32),rgba(124,156,255,0) 46%),radial-gradient(circle at 14% 84%,rgba(110,231,211,.20),rgba(110,231,211,0) 42%)"></div>
-    <div class="blob" id="nb2" style="background:radial-gradient(circle at 72% 46%,rgba(255,150,80,.28),rgba(255,150,80,0) 46%),radial-gradient(circle at 14% 84%,rgba(230,180,80,.2),rgba(230,180,80,0) 42%)"></div>
-    <div class="blob" id="nb3" style="background:radial-gradient(circle at 72% 46%,rgba(90,170,255,.32),rgba(90,170,255,0) 46%),radial-gradient(circle at 14% 84%,rgba(167,139,250,.24),rgba(167,139,250,0) 42%)"></div>
+    <div class="blob" id="nb0" style="background:radial-gradient(circle at 50% 52%,rgba(110,231,211,.30),rgba(110,231,211,0) 46%),radial-gradient(circle at 16% 86%,rgba(124,156,255,.22),rgba(124,156,255,0) 42%)"></div>
+    <div class="blob" id="nb1" style="background:radial-gradient(circle at 50% 52%,rgba(124,156,255,.32),rgba(124,156,255,0) 46%),radial-gradient(circle at 14% 84%,rgba(110,231,211,.20),rgba(110,231,211,0) 42%)"></div>
+    <div class="blob" id="nb2" style="background:radial-gradient(circle at 50% 52%,rgba(255,150,80,.28),rgba(255,150,80,0) 46%),radial-gradient(circle at 14% 84%,rgba(230,180,80,.2),rgba(230,180,80,0) 42%)"></div>
+    <div class="blob" id="nb3" style="background:radial-gradient(circle at 50% 52%,rgba(90,170,255,.32),rgba(90,170,255,0) 46%),radial-gradient(circle at 14% 84%,rgba(167,139,250,.24),rgba(167,139,250,0) 42%)"></div>
     <div class="dim" style="background:radial-gradient(ellipse at 50% 50%,rgba(11,13,20,.1),rgba(11,13,20,.7))"></div></div></div>
-  <div id="bgK" class="clip" data-start="70.9" data-duration="4.6" data-track-index="0" style="z-index:4"><div class="full"><img class="bgimg" id="kGold" src="assets/bg/mycel-gold.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
-  <div id="bgL" class="clip" data-start="74.6" data-duration="4.4" data-track-index="0" style="z-index:4"><div class="full in"><img class="bgimg" id="lErde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
-  <div id="bgM" class="clip" data-start="85.9" data-duration="4.5" data-track-index="0" style="z-index:5"><div class="full in"><img class="bgimg" id="mWald" src="assets/bg/wald.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.72)"></div></div></div>
-  <div id="bgQ" class="clip" data-start="104.7" data-duration="4.6" data-track-index="0" style="z-index:6"><div class="full in" style="background:#030305"></div></div>
-  <div id="bgD" class="clip" data-start="78.55" data-duration="8.2" data-track-index="0" style="z-index:4"><div class="full in"><img class="bgimg" id="erde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
-  <div id="bgE" class="clip" data-start="89.8" data-duration="15.6" data-track-index="0" style="z-index:5"><div class="full in">
+  <div id="bgK" class="clip" data-start="93.4" data-duration="4.6" data-track-index="0" style="z-index:4"><div class="full"><img class="bgimg" id="kGold" src="assets/bg/mycel-gold.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
+  <div id="bgL" class="clip" data-start="97.1" data-duration="4.4" data-track-index="0" style="z-index:4"><div class="full in"><img class="bgimg" id="lErde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
+  <div id="bgM" class="clip" data-start="108.4" data-duration="4.5" data-track-index="0" style="z-index:5"><div class="full in"><img class="bgimg" id="mWald" src="assets/bg/wald.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.72)"></div></div></div>
+  <div id="bgQ" class="clip" data-start="127.2" data-duration="4.6" data-track-index="0" style="z-index:6"><div class="full in" style="background:#030305"></div></div>
+  <div id="bgD" class="clip" data-start="101.05" data-duration="8.2" data-track-index="0" style="z-index:4"><div class="full in"><img class="bgimg" id="erde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
+  <div id="bgE" class="clip" data-start="112.3" data-duration="15.6" data-track-index="0" style="z-index:5"><div class="full in">
     <img class="bgimg e0" src="assets/bg/netz.jpg" alt=""><img class="bgimg e1" src="assets/bg/pilze.jpg" alt="" style="opacity:0"><img class="bgimg e2" src="assets/bg/buch.jpg" alt="" style="opacity:0"><img class="bgimg e3" src="assets/bg/tisch.jpg" alt="" style="opacity:0;filter:blur(6px);transform:scale(1.05)"><div class="dim" style="background:rgba(11,13,20,.6)"></div></div></div>
-  <div id="bgP" class="clip" data-start="108.35" data-duration="15.8" data-track-index="0" style="z-index:6"><div class="full in"><img class="bgimg" id="pErde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.72)"></div></div></div>
-  <div id="bgS" class="clip" data-start="123.45" data-duration="15.8" data-track-index="0" style="z-index:6"><div class="full in"><img class="bgimg" id="sGold" src="assets/bg/mycel-gold.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.78)"></div></div></div>
-  <div id="bgF" class="clip" data-start="138.45" data-duration="8.1" data-track-index="0" style="z-index:6"><div class="full in"><div id="gridbg"></div></div></div>
-  <div id="bgG" class="clip" data-start="146.25" data-duration="8" data-track-index="0" style="z-index:7"><div class="full in">
+  <div id="bgP" class="clip" data-start="130.85" data-duration="15.8" data-track-index="0" style="z-index:6"><div class="full in"><img class="bgimg" id="pErde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.72)"></div></div></div>
+  <div id="bgS" class="clip" data-start="145.95" data-duration="15.8" data-track-index="0" style="z-index:6"><div class="full in"><img class="bgimg" id="sGold" src="assets/bg/mycel-gold.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.78)"></div></div></div>
+  <div id="bgF" class="clip" data-start="160.95" data-duration="8.1" data-track-index="0" style="z-index:6"><div class="full in"><div id="gridbg"></div></div></div>
+  <div id="bgG" class="clip" data-start="168.75" data-duration="8" data-track-index="0" style="z-index:7"><div class="full in">
     <img class="bgimg g0" src="assets/bg/wald.jpg" alt=""><img class="bgimg g1" src="assets/bg/mycel-gold.jpg" alt="" style="opacity:0"><img class="bgimg g2" src="assets/bg/netz.jpg" alt="" style="opacity:0"><div class="dim" style="background:rgba(11,13,20,.45)"></div></div></div>
-  <div id="bgH" class="clip" data-start="153.55" data-duration="11.45" data-track-index="0" style="z-index:8"><div class="full in"><img id="kos2" src="assets/bg/kosmos2.jpg" alt="" style="position:absolute;left:0;top:0;width:2701px;height:1080px"><div class="dim" style="background:rgba(11,13,20,.5)"></div></div></div>
+  <div id="bgH" class="clip" data-start="176.05" data-duration="11.45" data-track-index="0" style="z-index:8"><div class="full in"><img id="kos2" src="assets/bg/kosmos2.jpg" alt="" style="position:absolute;left:0;top:0;width:2701px;height:1080px"><div class="dim" style="background:rgba(11,13,20,.5)"></div></div></div>
 
   <div id="gl2wrap"><canvas id="gl2" width="1920" height="1080"></canvas></div>
   <div id="fluidWrap"><canvas id="fluid" width="1920" height="1080"></canvas></div>
 
   <!-- Telefone und Stadt-Filme (nicht getaktet, Videos tragen ihr eigenes data-start) -->
   <div id="phones" class="full" style="z-index:25"></div>
-  <div id="stadt" class="full" style="z-index:26"><div id="sFrame">
-    <video id="sv0" src="assets/clips/stadt-1-baum.mp4" muted playsinline data-start="123.55" data-duration="4.2" data-track-index="1"></video>
-    <video id="sv1" src="assets/clips/stadt-2-leben.mp4" muted playsinline data-start="127.35" data-duration="4.2" data-track-index="4"></video>
-    <video id="sv2" src="assets/clips/stadt-3-agenten.mp4" muted playsinline data-start="131.1" data-duration="4.2" data-track-index="1"></video>
-    <video id="sv3" src="assets/clips/stadt-4-kern.mp4" muted playsinline data-start="134.85" data-duration="4.2" data-track-index="4"></video>
-    <div id="sScrim"></div><div id="sKick">04 · Hinter den Kulissen</div>
-    <div class="scap" id="sc0"><div class="s1">Vier erfundene Städte.</div><div class="s2">Der Übungsplatz für unsere Apps</div></div>
-    <div class="scap" id="sc1"><div class="s1">Ämter, Firmen, Familien.</div><div class="s2">Sie schreiben sich Briefe · alles erfunden</div></div>
-    <div class="scap" id="sc2"><div class="s1">Agenten üben an dieser Post.</div><div class="s2">Lesen, einordnen, prüfen</div></div>
-    <div class="scap" id="sc3"><div class="s1">Selbstverbessernde App.</div><div class="s2">Mit und ohne KI</div></div>
-  </div><div class="cap" id="sCapF" style="left:0;right:0;top:992px;text-align:center;opacity:0">Aus der Entdecker-Tour von Datei-Organizer und Familienakte</div></div>
+  <div id="stadt" class="full" style="z-index:26">
+    <div id="sKick">04 · Hinter den Kulissen</div>
+    <div id="sGruppe" class="full">
+    <div class="sf" id="sfC" style="left:608px;top:262px;width:704px;height:396px"><video id="agC1" src="assets/clips/ag-baum.mp4" muted playsinline data-start="146.30" data-duration="4.25" data-track-index="11"></video><video id="agC2" src="assets/clips/ag-kern.mp4" muted playsinline data-start="149.85" data-duration="7.95" data-track-index="16"></video><video id="agC3" src="assets/clips/ag-finale.mp4" muted playsinline data-start="157.25" data-duration="4.5" data-track-index="21"></video></div>
+    <div class="sf" id="sf0" style="left:136px;top:206px;width:432px;height:243px"><video id="ag01" src="assets/clips/ag-stadt-0.mp4" muted playsinline data-start="146.50" data-duration="4.3" data-track-index="12"></video><video id="ag02" src="assets/clips/ag-flug.mp4" muted playsinline data-start="149.97" data-duration="7.9" data-track-index="17"></video></div>
+    <div class="sf" id="sf1" style="left:1352px;top:206px;width:432px;height:243px"><video id="ag11" src="assets/clips/ag-stadt-1.mp4" muted playsinline data-start="146.65" data-duration="4.3" data-track-index="13"></video><video id="ag12" src="assets/clips/ag-landung.mp4" muted playsinline data-start="150.09" data-duration="7.8" data-track-index="18"></video></div>
+    <div class="sf" id="sf2" style="left:136px;top:471px;width:432px;height:243px"><video id="ag21" src="assets/clips/ag-stadt-2.mp4" muted playsinline data-start="146.80" data-duration="4.3" data-track-index="14"></video><video id="ag22" src="assets/clips/ag-netz.mp4" muted playsinline data-start="150.21" data-duration="7.7" data-track-index="19"></video></div>
+    <div class="sf" id="sf3" style="left:1352px;top:471px;width:432px;height:243px"><video id="ag31" src="assets/clips/ag-stadt-3.mp4" muted playsinline data-start="146.95" data-duration="4.3" data-track-index="15"></video><video id="ag32" src="assets/clips/ag-leben.mp4" muted playsinline data-start="150.33" data-duration="7.6" data-track-index="20"></video></div>
+    </div>
+    <div id="sText" style="top:748px"><div class="s1">Mit <b>KI-Agenten</b> trainierte Apps.</div><div class="s2">In erfundenen Städten.</div></div>
+    <div id="sText2" style="top:800px"><div class="s1">Selbstverbessernde App.</div><div class="s2">Raten, korrigieren, lernen.</div></div>
+    <div class="cap" id="sCapF" style="left:0;right:0;top:1006px;text-align:center;opacity:0"></div></div>
 
 
   <!-- ===== Fassung 2: neue Szenen ===== -->
   <div id="cO" class="full szene" style="z-index:30">
-    <div id="oZoom"><div id="oRahmen" class="weich"><video id="vObs" src="assets/clips/sage-observatorium.mp4" muted playsinline data-start="0" data-duration="4.35" data-media-start="1.6" data-track-index="1"></video></div></div>
+    <div id="oZoom"><div id="oRahmen" class="weich"><video id="vObs" src="assets/clips/sage-observatorium.mp4" muted playsinline data-start="0" data-duration="4.35" data-media-start="0.6" data-track-index="1"></video></div></div>
     <div id="oText"><div class="o1">Hinsehen.</div><div class="o2">Was gibt es Neues bei Family Projekt?</div></div>
-    <div class="cap" id="oCap" style="right:120px;top:1006px;opacity:0">Observatorium · aus dem Sage-Protokol</div>
+    <div class="cap" id="oCap" style="right:120px;top:1006px;opacity:0"></div>
   </div>
 
   <div id="cT" class="full szene" style="z-index:30">
     <div id="tRahmen" class="weich2"><video id="vTruhe" src="assets/clips/sage-truhe.mp4" muted playsinline data-start="11.2" data-duration="4.4" data-track-index="1"></video></div>
-    <div class="kicker" id="tKick">Aus dem Sage-Protokol</div>
+    <div class="kicker" id="tKick"></div>
     <div id="tHead">Eine Truhe<br>voll Werkzeug.</div>
     <div id="tSub">Prüfen, bevor etwas hinausgeht.</div>
   </div>
   <div id="geister" class="clip" data-start="13.9" data-duration="8.9" data-track-index="3" style="z-index:31"><div class="geist" id="g1" data-ic="sende"></div><div class="geist" id="g2" data-ic="pruefer"></div></div>
 
-  <div id="cMik" class="clip" data-start="37.2" data-duration="19.15" data-track-index="3" style="z-index:30"></div>
+  <div id="cMik" class="clip" data-start="48.45" data-duration="22.9" data-track-index="3" style="z-index:30"></div>
 
-  <div id="cK" class="clip" data-start="71.2" data-duration="3.95" data-track-index="3" style="z-index:46">
+  <div id="cK" class="clip" data-start="93.7" data-duration="3.95" data-track-index="3" style="z-index:46">
     <div id="kRing"></div><div id="kKachel"><img src="assets/icons/psbeauty-512.png" alt=""></div>
     <div id="kName">Perfect Skin Beauty</div>
-    <div id="kZeile">Als App installierbar · läuft ohne Internet</div>
+    <div id="kZeile"></div>
   </div>
 
   <div id="cL" class="full szene" style="z-index:30">
-    <div id="lLoch"><video id="vLoch" src="assets/clips/sage-loch.mp4" muted playsinline data-start="74.95" data-duration="3.9" data-media-start="0.4" data-track-index="1"></video></div>
+    <div id="lLoch"><video id="vLoch" src="assets/clips/sage-loch.mp4" muted playsinline data-start="97.45" data-duration="3.9" data-media-start="0.4" data-track-index="1"></video></div>
     <div id="lKacheln" class="full"></div>
     <div id="lText">Und es werden immer mehr.</div>
   </div>
 
   <div id="cM" class="full szene" style="z-index:30">
-    <div class="kicker" id="mKick" style="top:44px">Sage-Protokol · das freie Netz dahinter</div>
-    <div class="pilz" id="pz0" style="left:90px"><video id="vPz0" src="assets/clips/sage-pilz-asphalt.mp4" muted playsinline data-start="86.2" data-duration="3.95" data-track-index="1"></video></div>
-    <div class="pilz" id="pz1" style="left:680px"><video id="vPz1" src="assets/clips/sage-pilz-hut.mp4" muted playsinline data-start="86.2" data-duration="3.95" data-track-index="4"></video></div>
-    <div class="pilz" id="pz2" style="left:1270px"><video id="vPz2" src="assets/clips/sage-pilz-gruppe.mp4" muted playsinline data-start="86.2" data-duration="3.95" data-track-index="5"></video></div>
+    <div class="kicker" id="mKick" style="top:44px"></div>
+    <div class="pilz" id="pz0" style="left:90px"><video id="vPz0" src="assets/clips/sage-pilz-asphalt.mp4" muted playsinline data-start="108.7" data-duration="3.95" data-track-index="1"></video></div>
+    <div class="pilz" id="pz1" style="left:680px"><video id="vPz1" src="assets/clips/sage-pilz-hut.mp4" muted playsinline data-start="108.7" data-duration="3.95" data-track-index="4"></video></div>
+    <div class="pilz" id="pz2" style="left:1270px"><video id="vPz2" src="assets/clips/sage-pilz-gruppe.mp4" muted playsinline data-start="108.7" data-duration="3.95" data-track-index="5"></video></div>
     <div id="mText">Ein Netz, das wächst wie ein Mycel.</div>
   </div>
 
   <div id="cQ" class="full szene" style="z-index:30">
     <div id="qGrund" class="full" style="background:#030305"><img class="bgimg" src="assets/bg/mycel-gold.jpg" alt="" style="opacity:.5;filter:blur(2px)"><div class="dim" style="background:radial-gradient(ellipse at 50% 50%,rgba(3,3,5,.45),rgba(3,3,5,.92) 78%)"></div></div>
-    <video id="vTuer" src="assets/clips/sage-tuer.mp4" muted playsinline data-start="106.15" data-duration="2.85" data-media-start="0.75" data-track-index="1"></video>
-    <div id="qKey"><video id="vSchl" src="assets/clips/sage-schluessel.mp4" muted playsinline data-start="104.74" data-duration="1.8" data-track-index="4"></video></div>
+    <video id="vTuer" src="assets/clips/sage-tuer.mp4" muted playsinline data-start="128.65" data-duration="2.85" data-media-start="0.75" data-track-index="1"></video>
+    <div id="qKey"><video id="vSchl" src="assets/clips/sage-schluessel.mp4" muted playsinline data-start="127.24" data-duration="1.8" data-track-index="4"></video></div>
     <div id="qT1" class="qt">Ein Schlüssel.</div><div id="qT2" class="qt">Die Tür steht offen.</div>
   </div>
 
@@ -380,54 +436,48 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
     <div id="subA" class="sub" style="top:735px">Werkzeuge, Apps &amp; ein freies Netzwerk</div>
   </div>
 
-  <div id="cB" class="clip" data-start="15" data-duration="7.7" data-track-index="3" style="z-index:30">
-    <div class="kicker">01 · Werkzeuge</div>
-    <div class="win" id="winB"><div class="bar"><i></i><i></i><i></i><b id="winTitle">Sende-Prüfer</b></div>
-      <div class="scr"><img id="b1o" src="assets/shots/sende-original.jpg" alt=""><img id="b1k" src="assets/shots/sende-ki.jpg" alt="" style="clip-path:inset(0 100% 0 0)"><img id="b2o" src="assets/shots/pruefer-mail.jpg" alt="" style="opacity:0"><img id="b2k" src="assets/shots/pruefer-bild.jpg" alt="" style="opacity:0;clip-path:inset(0 100% 0 0)"></div>
-      <div class="scan" id="scan"></div><div class="chip" id="chipB">Original</div></div>
-    <div class="cap" id="capB" style="left:800px;top:880px">Bildschirmfoto · Beispiel-Mail, Angaben erfunden</div>
-    <div class="grpB" id="gB1"><div class="appic" style="top:240px" data-ic="sende"></div><div class="name" style="top:420px">Sende-Prüfer</div><div class="desc" style="top:520px">Prüft einen Text, bevor er an eine KI geht.</div><div class="badge" style="top:660px">Leistung 100 · Handy · gemessen 30.12.2026</div></div>
-    <div class="grpB" id="gB2" style="opacity:0"><div class="appic" style="top:240px" data-ic="pruefer"></div><div class="name" style="top:420px">Auslieferungs&shy;prüfer</div><div class="desc" style="top:600px">Sieh nach, was eine Seite oder Datei wirklich nach außen gibt.</div><div class="badge" style="top:740px">Läuft im Browser · ohne Anmeldung</div></div>
+  <div id="cB" class="clip" data-start="15" data-duration="11.45" data-track-index="3" style="z-index:30">
+    <div class="win" id="winB" style="opacity:0"><div class="bar"><i></i><i></i><i></i><b id="winTitle">Sende-Prüfer</b></div>
+      <div class="scr"><img id="b1o" src="assets/shots/sende-original.jpg" alt=""><img id="b1k" src="assets/shots/sende-ki.jpg" alt="" style="clip-path:inset(0 100% 0 0)"><img id="b2o" src="assets/shots/pruefer-mail.jpg" alt="" style="opacity:0"><img id="b2k" src="assets/shots/pruefer-bild.jpg" alt="" style="opacity:0;clip-path:inset(0 100% 0 0)"><div class="scan" id="scan"></div></div></div>
+    <div class="wkname" id="wkN1">Sende-Prüfer</div>
+    <div class="wkname" id="wkN2">Auslieferungsprüfer</div>
   </div>
 
-  <div id="cN" class="clip" data-start="22.4" data-duration="49.2" data-track-index="3" style="z-index:30">
-    <div class="kicker" id="nKick">02 · Neu im Regal</div><div class="prog" id="nProg"></div>
-    <div class="cap" id="capN" style="left:120px;top:960px">Bildschirmfotos der Web-Apps · Beispiel-Daten</div>
-    <div class="cap" id="capN2" style="left:120px;top:960px;opacity:0">Bildschirmfotos der Web-App · Beispiel-Daten · Laden und Prospekt erfunden</div>
-  </div>
+  <div id="cN" class="clip" data-start="26.15" data-duration="67.95" data-track-index="3" style="z-index:30"></div>
 
-  <div id="cD" class="clip" data-start="78.65" data-duration="7.9" data-track-index="3" style="z-index:30">
+  <div id="cD" class="clip" data-start="101.15" data-duration="7.9" data-track-index="3" style="z-index:30">
     <div id="shock"></div><div id="bubs" class="full"></div>
     <div id="ringPersp"><div id="ringTilt"><div id="ring"></div>
-      <div id="ringText"><div id="d25"><span class="z40">40</span> <span class="zpl">PLUS</span></div><div id="dApps">Apps</div><div id="dSub">in zwei Marktplätzen · Stand 01.01.2027</div></div>
+      <div id="ringText"><div id="d25"><span class="z40">40</span> <span class="zpl">PLUS</span></div><div id="dApps">Apps</div><div id="dSub"></div></div>
     </div></div>
   </div>
 
-  <div id="cE" class="clip" data-start="89.9" data-duration="15.1" data-track-index="3" style="z-index:30"></div>
+  <div id="cE" class="clip" data-start="112.4" data-duration="15.1" data-track-index="3" style="z-index:30"></div>
 
-  <div id="cP" class="clip" data-start="108.65" data-duration="15.3" data-track-index="3" style="z-index:30">
+  <div id="cP" class="clip" data-start="131.15" data-duration="15.3" data-track-index="3" style="z-index:30">
     <div class="kicker" id="pKick" style="top:96px">03 · Für alle Betriebssysteme</div>
     <div id="pA" class="full">
       <div id="pHead" style="position:absolute;left:120px;top:150px;font-size:104px;font-weight:800;letter-spacing:-.03em;white-space:nowrap">Eine App. <span style="color:#6ee7d3">Jedes Gerät.</span></div>
       <div id="pDevs" class="full"></div>
-      <div class="cap" id="pCapA" style="left:0;right:0;top:850px;text-align:center;font-size:22px">Gezählt am 01.01.2027 · Update-Server family-projekt.de</div>
+      <div class="cap" id="pCapA" style="left:0;right:0;top:850px;text-align:center;font-size:22px"></div>
     </div>
     <div id="pB" class="full" style="opacity:0">
       <div id="pHeadB" style="position:absolute;left:120px;top:142px;font-size:72px;font-weight:800;letter-spacing:-.02em;white-space:nowrap">Marktplatz Spezial: die Pro-Fassungen.</div>
       <div id="pGrid" class="full"></div>
-      <div class="cap" id="pCapB" style="left:0;right:0;top:960px;text-align:center;font-size:22px">Zugang per Passkey · Stand 01.01.2027 · Die Web-Apps laufen in jedem Browser, auch auf dem iPhone</div>
+      <div class="cap" id="pCapB" style="left:0;right:0;top:960px;text-align:center;font-size:22px"></div>
     </div>
   </div>
 
-  <div id="cF" class="clip" data-start="138.65" data-duration="7.8" data-track-index="3" style="z-index:30">
+  <div id="cF" class="clip" data-start="161.15" data-duration="7.8" data-track-index="3" style="z-index:30">
     <div class="kicker" style="top:96px">05 · Nachprüfbar</div>
-    <div id="fHead" style="position:absolute;left:140px;top:142px;font-size:72px;font-weight:800;letter-spacing:-.02em">Jede Zahl mit Datum.</div>
+    <div id="fHead" style="position:absolute;left:140px;top:236px;font-weight:800;letter-spacing:-.02em"><div style="font-size:118px;line-height:1.05">20 Apps</div><div style="font-size:62px;font-weight:700;color:#c4cede;margin-top:6px">mit Leistung</div><div id="fHundert" style="font-size:270px;font-weight:900;line-height:.98;color:#6ee7d3;letter-spacing:-.04em">100</div></div>
+    <div id="fGrid" class="full"></div>
     <div id="rows"></div>
-    <div id="fPill" class="badge" style="left:50%;top:880px;transform:translateX(-50%);font-size:28px;padding:16px 30px">20 Apps mit Leistung 100 · gemessen 23.12.2026 bis 01.01.2027</div>
-    <div id="fFoot" class="cap" style="left:0;right:0;top:960px;text-align:center">Lighthouse 13.9.0 · Handy · Leistung · Quelle: family-projekt.de</div>
+    <div id="fPill" class="badge" style="left:50%;top:880px;transform:translateX(-50%);font-size:28px;padding:16px 30px"></div>
+    <div id="fFoot" class="cap" style="left:0;right:0;top:960px;text-align:center"></div>
   </div>
 
-  <div id="cG" class="clip" data-start="146.25" data-duration="7.7" data-track-index="3" style="z-index:30">
+  <div id="cG" class="clip" data-start="168.75" data-duration="7.7" data-track-index="3" style="z-index:30">
     <div class="slam" id="w1" style="top:250px">Finden.</div>
     <div class="slam" id="w2" style="top:450px;color:#6ee7d3">Entdecken.</div>
     <div class="slam" id="w3" style="top:650px;color:#a78bfa">Anbieten.</div>
@@ -437,17 +487,17 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
   </div>
 
   <div id="gKarte" class="full" style="z-index:30">
-    <div id="card" style="position:absolute;left:1180px;top:150px;width:560px;height:700px;border-radius:30px;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 80px rgba(230,180,80,.25);opacity:0"><video id="cardImg" src="assets/clips/sage-pilz-asphalt.mp4" muted playsinline data-start="150.2" data-duration="3.8" data-track-index="1" style="position:absolute;left:0;top:-26px;width:560px;height:752px;object-fit:cover"></video></div>
+    <div id="card" style="position:absolute;left:1180px;top:150px;width:560px;height:700px;border-radius:30px;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 80px rgba(230,180,80,.25);opacity:0"><video id="cardImg" src="assets/clips/sage-pilz-asphalt.mp4" muted playsinline data-start="172.7" data-duration="3.8" data-track-index="1" style="position:absolute;left:0;top:-26px;width:560px;height:752px;object-fit:cover"></video></div>
   </div>
 
-  <div id="cH" class="clip" data-start="153.65" data-duration="11.35" data-track-index="3" style="z-index:30">
+  <div id="cH" class="clip" data-start="176.15" data-duration="11.35" data-track-index="3" style="z-index:30">
     <div id="hTiles" class="full"></div>
-    <div id="logoH" style="position:absolute;left:870px;top:250px;width:180px;height:180px"></div>
-    <div id="titleH" class="bigtitle" style="top:458px;font-size:96px"></div>
+    <div id="logoH" style="position:absolute;left:870px;top:262px;width:180px;height:180px"></div>
+    <div id="titleH" class="bigtitle" style="top:470px;font-size:96px"></div>
     <div id="tagH" class="sub" style="top:592px;font-size:36px">Brauchbare Werkzeuge und Apps an einem Ort</div>
-    <div id="urlH" class="sub" style="top:668px;font-size:56px;font-weight:700;color:#6ee7d3;font-family:GeistMono,monospace">family-projekt.de</div>
-    <div id="pillsH" style="position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center;gap:22px"></div>
-    <div class="cap" id="capH" style="left:0;right:0;top:872px;text-align:center;line-height:1.45;color:#c4cede"><b style="display:block;font-family:Geist,system-ui,sans-serif;font-size:40px;letter-spacing:-.01em;color:#fff;font-weight:700">Über 40 Apps</b><span style="font-size:23px">Kostenlos · ohne Konto · offline nutzbar</span></div>
+    <div id="urlH" class="sub" style="top:682px;font-size:84px;font-weight:700;color:#6ee7d3;font-family:GeistMono,monospace">family-projekt.de</div>
+    <div id="pillsH" style="display:none"></div>
+    <div class="cap" id="capH" style="left:0;right:0;top:596px;text-align:center;color:#fff"><b style="font-family:Geist,system-ui,sans-serif;font-size:54px;letter-spacing:-.01em;font-weight:700">Über 40 Apps</b></div>
   </div>
 </div>
 <div id="fx"><div id="leak"></div><div id="streak"><div class="b"></div><div class="a"></div></div><div id="flash"></div></div>
@@ -455,9 +505,10 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 </div>
 
 <!-- Zeiten aller Szenen in Sekunden (1 Takt = 1,875 s bei 128 BPM). Diese eine Liste lesen Zeitachse und Effekte. -->
-<script>window.ZEIT={O:0,A:3.75,T:11.25,B:15,N1:22.5,N2:31.875,MIK:37.5,PRO:48.75,N3:56.25,N4:63.75,K:71.25,L:75,D:78.75,M:86.25,E:90,Q:105,P:108.75,S:123.75,F:138.75,G:146.25,H:153.75,ENDE:165};</script>
+<script>window.ZEIT={O:0,A:3.75,T:11.25,B:15,N1:26.25,N2:37.5,MIK:48.75,PRO:60,N3:71.25,N4:82.5,K:93.75,L:97.5,D:101.25,M:108.75,E:112.5,Q:127.5,P:131.25,S:146.25,F:161.25,G:168.75,H:176.25,ENDE:187.5};</script>
 <script type="module" src="./js/fx.mjs"></script>
 <script src="./js/mikro.js"></script>
+<script src="./js/apps.js"></script>
 <script src="./js/film.js"></script>
 <script>window.__timelines = window.__timelines || {}; window.__timelines["main"] = window.FILM_ZEITACHSE;</script>
 </body>
