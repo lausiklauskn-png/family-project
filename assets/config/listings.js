@@ -388,6 +388,7 @@ window.FP_LISTINGS = [
     ],
     "besonders": "Liest nur, schlägt vor, bewegt nichts. Keine Datei wird verschoben, umbenannt oder gelöscht.",
     "by": "@klaus",
+    "video": { "id": "private-brain-pro-erklaervideo", "dauer": "4:05", "zeigt": "Private Brain Pro" },
     "url": "https://lausiklauskn-png.github.io/Privat-Brain-Pro-V3/",
     "img": "https://lausiklauskn-png.github.io/Privat-Brain-Pro-V3/icon-v3-512.png",
     "category": "Büro",
