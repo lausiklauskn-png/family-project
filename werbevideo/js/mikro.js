@@ -73,14 +73,14 @@ window.baueMikro = function ({ tl, Z }) {
   const NB = 'assets/icons/m/eigen-notizblock.png', RB = 'assets/icons/m/markt-rezeptbuch.png';
 
   $('#cMik').innerHTML = `
-    <div class="mtxt" id="mt1" style="top:186px"><div class="chipzeile"><img src="${NB}" alt=""><b>Notizblock</b><span class="droid">Android-App</span></div>
+    <div class="mtxt" id="mt1" style="top:162px"><div class="chipzeile"><img src="${NB}" alt=""><b>Notizblock</b><span class="droid">Android-App</span></div>
       <h2>Das Mikrofon schwebt <em>über anderen Apps.</em></h2>
       <p>Wie eine Sekretärin: Sie schreibt im Hintergrund mit, während du in einer anderen App arbeitest.</p>
       <div style="margin-top:34px">${schritt(1, 'Mikrofon antippen')}${schritt(2, 'Sprechen')}${schritt(3, 'Der Notizblock sortiert ein')}${schritt(4, 'Der Termin steht im Kalender')}</div></div>
-    <div class="mtxt" id="mt2" style="top:186px"><div class="chipzeile"><img src="${NB}" alt=""><b>Notizblock</b><span class="droid">Android-App</span></div>
+    <div class="mtxt" id="mt2" style="top:162px"><div class="chipzeile"><img src="${NB}" alt=""><b>Notizblock</b><span class="droid">Android-App</span></div>
       <h2>Im Prospekt blättern. <em>Die Liste einsprechen.</em></h2>
       <p>Vom Einkaufszettel aus öffnet sich die App des Ladens. Das Mikrofon bleibt darüber und schreibt auf den Zettel dieses Ladens.</p></div>
-    <div class="mtxt" id="mt3" style="top:186px"><div class="chipzeile"><img src="${RB}" alt=""><b>Mein Rezeptbuch</b><span class="droid">Android-App</span></div>
+    <div class="mtxt" id="mt3" style="top:162px"><div class="chipzeile"><img src="${RB}" alt=""><b>Mein Rezeptbuch</b><span class="droid">Android-App</span></div>
       <h2>Dasselbe Mikrofon <em>in Mein Rezeptbuch.</em></h2>
       <p>Über dem Prospekt und über der App des Ladens. Dazu ein Mikrofon an jeder Abteilung der Einkaufsliste.</p></div>
     <div id="mkCam">
