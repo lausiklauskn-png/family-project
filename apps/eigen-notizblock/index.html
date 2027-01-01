@@ -19,7 +19,20 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="https://lausiklauskn-png.github.io/Notizblock/icons/icon-512.png?v=2" referrerpolicy="no-referrer">
   <link rel="apple-touch-icon" href="https://lausiklauskn-png.github.io/Notizblock/icons/icon-512.png?v=2" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="../../assets/style.css?v=200" />
+  <style>
+  #video,.vt-buehne{scroll-margin-top:134px}
+  .vt-buehne{margin:14px 0 12px}
+  .vt-tafel{position:relative;display:block;max-width:860px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#10151c;border:1px solid var(--line)}
+  .vt-tafel img{display:block;width:100%;height:100%;object-fit:cover}
+  .vt-start{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(12,16,22,.82);border:2px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.45);display:grid;place-items:center}
+  .vt-start svg{width:32px;height:32px;margin-left:5px;fill:#fff}
+  .vt-tafel:hover .vt-start,.vt-tafel:focus-visible .vt-start{background:#0c1016}
+  .vt-dauer{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:7px;background:rgba(12,16,22,.85);color:#fff;font-size:.85rem}
+  .vt-buehne iframe{display:block;width:100%;height:min(820px,82vh);min-height:460px;border:1px solid var(--line);border-radius:14px;background:#eef3f4}
+  .vt-wege{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+  </style>
+  <script src="../../assets/video-rahmen.js?v=201" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=201" />
   <style>
   /* ── Die Mess-Tabelle ────────────────────────────────────────────────────
    * `grep -c table assets/style.css` → 0: dieses Stylesheet hat KEINE
@@ -116,6 +129,14 @@
         <li>Offline auf dem Gerät, ohne Konto, Abgleich nur auf Wunsch</li>
       </ul>
       <p class="det-besonders"><b>Besonders:</b> Ein gesprochener Satz landet von selbst dort, wo er hingehört: im Kalender, auf dem Einkaufszettel, im Portemonnaie oder bei den Notizen.</p>
+    </section>
+    <section class="glass det-video" id="video">
+      <h2><span>Erklärvideo</span> <span class="det-klein">6:49 min</span></h2>
+      <div class="vt-buehne" data-video-buehne>
+        <a href="https://lausiklauskn-png.github.io/Family-Projekt.de-Video/abspielen.html?id=notizblock-erklaervideo" target="_blank" rel="noopener" class="vt-tafel" data-video-rahmen="notizblock-erklaervideo" aria-label="Erklärvideo abspielen: Notizblock"><img src="https://lausiklauskn-png.github.io/Family-Projekt.de-Video/videos/notizblock-erklaervideo/vorschau.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="vt-start" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span><span class="vt-dauer">6:49</span></a>
+      </div>
+      <p class="vt-wege"><a href="https://lausiklauskn-png.github.io/Family-Projekt.de-Video/abspielen.html?id=notizblock-erklaervideo" target="_blank" rel="noopener" class="btn slim ghost">Auf der Video-Seite öffnen ↗</a></p>
+      <p class="det-klein">Vom Video lädt erst etwas, wenn du auf ▶ tippst. Es kommt von unserer Video-Seite; dort wählst du Kapitel und Qualität und kannst es herunterladen.</p>
     </section>
     <section class="glass">
       <h2>Zuletzt gemessen</h2>
