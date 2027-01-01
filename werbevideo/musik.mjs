@@ -1,9 +1,9 @@
-// Musik für das Family-Projekt-Werbevideo — 67,5 s, 128 BPM, 36 Takte, a-Moll (Am–F–C–G).
+// Musik für das Family-Projekt-Werbevideo 2027 — 151,875 s, 128 BPM, 81 Takte, a-Moll (Am–F–C–G).
 // Rein synthetisch, deterministisch (fester Zufalls-Startwert), keine fremden Klänge.
 // Aufruf: node musik.mjs  → assets/music.wav (48 kHz, Stereo, 16 Bit)
 import fs from "node:fs";
 
-const SR = 48000, DUR = 67.5, N = SR * DUR;
+const SR = 48000, DUR = 151.875, N = SR * DUR;
 const BPM = 128, BEAT = 60 / BPM, BAR = BEAT * 4, STEP = BEAT / 4;
 
 const bus = () => [new Float32Array(N), new Float32Array(N)];
@@ -188,11 +188,14 @@ function bassBar(t0, c, cut = 850, g = 0.32) { for (const s of [2, 6, 10, 14]) b
 function arpBar(t0, c, g = 0.08, bright = 0.55) { for (let s = 0; s < 16; s++) pluck(t0 + s * STEP, arpTon(CH[c], ARP[s % 8]), g * (s % 4 === 0 ? 1.15 : 0.9), (s % 2 ? 0.35 : -0.35), bright); }
 function hookBar(t0, c, g = 0.05, okt = 0) { for (const [s, l, m] of HOOK[c]) lead(t0 + s * STEP, l * STEP * 0.92, m + okt, g); }
 
-for (let bar = 0; bar < 36; bar++) {
-  // Takte 16–23 sind die Emblem-Schau (doppelt so lang wie früher); danach rückt alles um 4 Takte.
+// Takte: 0–3 Auftakt · 4–7 Werkzeuge · 8–30 neue Apps · 31–36 Ring und Perfect Skin Beauty (Drop 1) · 37–44 Zeichen aus Sporen ·
+// 45–52 alle Betriebssysteme · 53–60 Sage-Protokol · 61–68 Stadt-Filme · 69–72 nachprüfbar · 73–76 Drop 2 · 77–80 Schluss
+const PLAN = [[4, 0], [8, 1], [31, 8], [37, 3], [45, 4], [53, 9], [61, 11], [69, 10], [73, 5], [77, 6], [81, 7]];
+for (let bar = 0; bar < 81; bar++) {
   const t0 = bar * BAR, c = bar % 4;
-  const sec = bar < 16 ? Math.floor(bar / 4) : bar < 24 ? 4 : Math.floor((bar - 4) / 4);
-  const inner = bar < 16 ? bar % 4 : bar < 24 ? bar - 16 : (bar - 4) % 4;
+  let sec = 7, von = 0; for (const [bis, k] of PLAN) { if (bar < bis) { sec = k; break; } von = bis; }
+  const lang = sec === 4 || sec === 8 || sec === 9 || sec === 10 || sec === 11 || sec === 3;
+  const inner = lang ? bar - von : (bar - von) % 4;
   switch (sec) {
     case 0: { // Intro: Lichtpunkt, Fluid, Logo
       pad(t0, BAR, CH[c], 0.035 + 0.01 * inner, (tt) => 500 + (inner * BAR + tt) * 260, inner === 0 ? 1.4 : 0.5, 0.9, 0.5);
@@ -201,12 +204,43 @@ for (let bar = 0; bar < 36; bar++) {
     case 1: { // Werkzeuge: Sende-Prüfer, Auslieferungsprüfer
       groove(t0); bassBar(t0, c, 800); pad(t0, BAR, CH[c], 0.025, 1300); arpBar(t0, c, 0.07, 0.5);
       break; }
-    case 2: { // Echte Apps: Videos
+    case 8: { // Neue Apps, 23 Takte: erst leicht, ab dem Rezeptbuch mit Melodie; Wechsel auf Takt 8, 13, 16, 18, 21, 24, 27
+      const ende = inner === 22, hoch = inner >= 13;
+      if (!ende) { groove(t0, { sech: true, offen: inner % 2 === 1, clapOn: inner >= 2 }); bassBar(t0, c, hoch ? 1050 : 900); }
+      else { groove(t0, { sech: true, kickAus: 2, clapOn: false }); for (const s of [2, 6]) bass(t0 + s * STEP, STEP * 1.6, BASS[c], 0.3, 1200); }
+      pad(t0, BAR, CH[c], 0.025, 1400 + inner * 60); arpBar(t0, c, 0.07, 0.5 + inner * 0.014);
+      if (inner >= 8 && inner < 11) { for (let s = 0; s < 16; s += 2) bell(t0 + s * STEP, 88 + [0, 3, 7, 10][(s / 2) % 4], 0.018, s % 4 ? 0.5 : -0.5, 0.5, 0.5); } // das Mikrofon hört zu
+      if (hoch && !ende) hookBar(t0, c, 0.026);
+      if (inner === 5 || inner === 13 || inner === 19) for (let k = 0; k < 3; k++) bell(t0 + k * STEP, 84 + [0, 4, 7][k], 0.035, k - 1, 1.2, 0.5);
+      break; }
+    case 9: { // Alle Betriebssysteme: vier Takte Aufbau, vier Takte mit vollem Schlag
+      if (inner < 4) {
+        kick(t0, 0.8); kick(t0 + BEAT * 2, 0.6); if (inner >= 2) { kick(t0 + BEAT, 0.5); kick(t0 + BEAT * 3, 0.5); }
+        for (let s = 0; s < 16; s++) hat(t0 + s * STEP, false, s % 4 === 2 ? 0.07 : 0.035, s % 2 ? 0.4 : -0.4);
+        bass(t0, BAR * 0.95, BASS[c], 0.22, 520 + inner * 120); pad(t0, BAR, CH[c], 0.045, 2000 + inner * 250, 0.3, 0.8, 0.5); arpBar(t0, c, 0.065, 0.55 + inner * 0.06);
+      } else if (inner < 7) {
+        groove(t0, { sech: true, offen: inner % 2 === 1 }); bassBar(t0, c, 1100); pad(t0, BAR, CH[c], 0.035, 2600); arpBar(t0, c, 0.075, 0.8);
+        supersaw(t0, 0.28, CH[c].map((m) => m + 12), 0.022, 6500, 0.003, 0.25, FX, 0.4);
+      } else { groove(t0, { kickAus: 2, clapOn: false }); pad(t0, BAR, CH[c], 0.05, 2200, 0.2, 1.2, 0.6); arpBar(t0, c, 0.04, 0.5); }
+      break; }
+    case 11: { // Sage-Protokol: weit und dunkel, tiefe Fläche, einzelne Glocken, kein Schlag bis zur Mitte
+      pad(t0, BAR, CH[c].map((m) => m - 12), 0.07, 900 + inner * 160, 0.6, 1.5, 0.8); bass(t0, BAR * 0.95, BASS[c] - 12, 0.22, 300);
+      for (const [s, l, m] of HOOK[c]) if (l >= 3) bell(t0 + s * STEP, m + 12, 0.045, (s % 8 ? 0.5 : -0.5), 2.6, 0.8);
+      if (inner >= 4) { kick(t0, 0.55); kick(t0 + BEAT * 2, 0.4); for (let s = 2; s < 16; s += 4) hat(t0 + s * STEP, false, 0.035, s % 8 ? 0.4 : -0.4); arpBar(t0, c, 0.028, 0.35); }
+      break; }
+    case 10: { // Stadt-Filme: ruhig und weit, Glocken tragen die Melodie; ab der Mitte kommt leiser Schlag dazu
+      pad(t0, BAR, CH[c], 0.06, 2100 + inner * 120, 0.5, 1.3, 0.7);
+      bass(t0, BAR * 0.95, BASS[c], 0.2, 420);
+      kick(t0, 0.6); if (inner >= 4) { kick(t0 + BEAT * 2, 0.5); for (let s = 2; s < 16; s += 4) hat(t0 + s * STEP, false, 0.045, s % 8 ? 0.4 : -0.4); arpBar(t0, c, 0.03, 0.4); }
+      for (const [s, l, m] of HOOK[c]) if (s % 4 === 0 || l >= 3) bell(t0 + s * STEP, m, 0.05, (s % 8 ? 0.4 : -0.4), 1.8, 0.6);
+      break; }
+    case 2: { // (frei; früher: Videos der alten App-Szene)
       if (inner < 3) { groove(t0, { sech: true, offen: inner % 2 === 1 }); bassBar(t0, c, 950); }
       else { groove(t0, { sech: true, kickAus: 2, clapOn: false }); for (const s of [2, 6]) bass(t0 + s * STEP, STEP * 1.6, BASS[c], 0.3, 1200); }
       pad(t0, BAR, CH[c], 0.025, 1500 + inner * 300); arpBar(t0, c, 0.075, 0.55 + inner * 0.1);
       break; }
-    case 3: case 6: { // Drop 1 / Drop 2
+    case 3: case 6: { // Drop 1 (sechs Takte: vier am Ring, zwei leiser für Perfect Skin Beauty) / Drop 2
+      if (sec === 3 && inner >= 4) { groove(t0, { sech: true }); bassBar(t0, c, 900, 0.3); pad(t0, BAR, CH[c], 0.05, 2400, 0.2, 0.9, 0.6); arpBar(t0, c, 0.06, 0.7); break; }
       groove(t0, { sech: true, offen: true }); bassBar(t0, c, 1150, 0.34);
       supersaw(t0, BAR * 0.98, CH[c], 0.016, 5200, 0.01, 0.3);
       hookBar(t0, c, 0.055); if (sec === 6) hookBar(t0, c, 0.03, 12);
@@ -250,31 +284,44 @@ whoosh(BEAT * 8, 0.9, 0.18, -1); impact(BEAT * 8, 0.35, 2.4);                   
 bell(4.45, 88, 0.05, 0.3, 2.5, 0.7);                                                      // Schriftzug
 riser(5.625, 7.5, 0.26); rueckwaerts(6.56, 7.5, 0.24); wirbel(5.625, 7.5, 0.04, 0.3);
 impact(7.5, 0.6);                                                                         // Groove setzt ein
-for (const t of [11.25, 15, 18.75]) whoosh(t, 1.0, 0.2, t === 15 ? -1 : 1);
-riser(20.625, 22.5, 0.32); rueckwaerts(21.56, 22.5, 0.3); wirbel(20.625, 22.5, 0.06, 0.42);
-impact(22.5, 1.0);                                                                        // Drop 1
-whoosh(26.25, 0.9, 0.16, -1);
-whoosh(30, 0.8, 0.18, 1);
-// Emblem-Schau: je Gruppe setzt sich das Zeichen auf dem Takt, hält, und zerfällt nach 5 Schlägen in Sporen
+for (const t of [11.25, 15, 24.375, 30, 33.75, 39.375, 45, 50.625]) whoosh(t, 1.0, 0.18, (t * 8) % 3 < 1 ? -1 : 1);   // Werkzeug- und App-Wechsel
+for (let k = 0; k < 6; k++) bell(51 + k * 0.9, 96 - k * 2, 0.02, k % 2 ? 0.6 : -0.6, 0.6, 0.7);                 // Blasen im Wasser
+riser(56.25, 58.125, 0.32); rueckwaerts(57.19, 58.125, 0.3); wirbel(56.25, 58.125, 0.06, 0.42);
+impact(58.125, 1.0);                                                                      // Drop 1: der Ring
+whoosh(61.875, 0.9, 0.16, -1);
+whoosh(65.625, 1.0, 0.2, 1); bell(65.7, 84, 0.06, -0.3, 2.4, 0.7); bell(65.85, 91, 0.05, 0.3, 2.4, 0.7);        // Perfect Skin Beauty
+whoosh(69.375, 0.8, 0.18, 1);
+// Zeichen aus Sporen: je Gruppe setzt sich das Zeichen auf dem Takt, hält, und zerfällt nach 5 Schlägen
 const PENTA = [81, 84, 86, 88, 91, 93];
 for (let g = 0; g < 4; g++) {
-  const T = 30 + g * 3.75, B = T + BEAT * 5;
+  const T = 69.375 + g * 3.75, B = T + BEAT * 5;
   if (g) whoosh(T, 0.6, 0.12, g % 2 ? -1 : 1);
   for (let k = 0; k < 6; k++) bell(B + k * 0.06, PENTA[(k * 2 + g) % 6], 0.04 - k * 0.004, (k % 2 ? 1 : -1) * (0.2 + k * 0.1), 1.6, 0.7);
   whoosh(B + 0.3, 0.9, 0.1, g % 2 ? 1 : -1);
   if (g < 3) rueckwaerts(B + 0.6, T + 3.75, 0.12);
 }
-whoosh(45, 1.2, 0.2, -1); impact(45, 0.4, 2.5);
-for (let k = 0; k < 8; k++) bell(45.7 + k * BEAT * 0.5, 84 + [0, 3, 7, 12][k % 4], 0.035, k % 2 ? 0.5 : -0.5, 0.9, 0.4); // Zahlen ticken
-riser(50.625, 52.5, 0.32); rueckwaerts(51.56, 52.5, 0.3); wirbel(50.625, 52.5, 0.06, 0.42);
-impact(52.5, 1.0);                                                                        // Drop 2
-whoosh(56.25, 0.9, 0.16, 1);
-whoosh(60, 1.2, 0.22, -1); impact(60, 0.45, 2.0);
-riser(61.875, 63.75, 0.2); rueckwaerts(61.875, 63.75, 0.32); wirbel(62.8, 63.75, 0.03, 0.22);
-impact(63.75, 1.0, 3.6);                                                                  // Logo setzt sich zusammen
-supersaw(63.75, 2.4, [48, 55, 60, 62, 64, 67, 72], 0.02, 3800, 0.02, 1.2, FX, 0.6);     // C(add9) — Schlussakkord
-drone(63.75, 67.4, [[36, 0], [43, -0.2], [48, 0.2]], 0.07, 0.05);
-bell(63.75, 84, 0.06, -0.4, 3.4, 0.8); bell(63.9, 88, 0.05, 0.4, 3.4, 0.8); bell(64.7, 91, 0.04, 0, 2.6, 0.8);
+whoosh(84.375, 1.2, 0.2, -1); impact(84.375, 0.4, 2.5);                                   // alle Betriebssysteme
+for (let k = 0; k < 3; k++) bell(85.225 + k * 0.47, [84, 88, 91][k], 0.06, k - 1, 1.6, 0.6);  // drei Geräte
+whoosh(91.875, 0.9, 0.18, 1); impact(91.875, 0.3, 1.8);                                   // Marktplatz Spezial
+for (let k = 0; k < 11; k++) bell(92.125 + k * 0.075, 84 + [0, 3, 7, 12][k % 4], 0.03, k % 2 ? 0.5 : -0.5, 0.7, 0.4);
+riser(97.5, 99.375, 0.24); rueckwaerts(98.2, 99.375, 0.3);                                // das schwarze Loch zieht zu
+impact(99.375, 0.8, 4.2); whoosh(100.1, 1.6, 0.18, -1);                                   // Sage-Protokol
+for (const t of [103.125, 106.875, 110.625]) whoosh(t, 1.1, 0.1, t === 106.875 ? -1 : 1);
+rueckwaerts(113, 114.375, 0.2);
+impact(114.375, 0.5, 3.2); whoosh(114.375, 1.4, 0.16, -1);                                // Stadt-Filme
+for (const t of [118.125, 121.875, 125.625]) whoosh(t, 1.1, 0.12, t === 121.875 ? -1 : 1);
+rueckwaerts(127.975, 129.375, 0.22);
+whoosh(129.375, 1.2, 0.2, -1); impact(129.375, 0.4, 2.5);                                 // nachprüfbar
+for (let k = 0; k < 8; k++) bell(130.075 + k * BEAT * 0.5, 84 + [0, 3, 7, 12][k % 4], 0.035, k % 2 ? 0.5 : -0.5, 0.9, 0.4); // Zahlen ticken
+riser(135, 136.875, 0.32); rueckwaerts(135.94, 136.875, 0.3); wirbel(135, 136.875, 0.06, 0.42);
+impact(136.875, 1.0);                                                                     // Drop 2
+whoosh(140.625, 0.9, 0.16, 1);
+whoosh(144.375, 1.2, 0.22, -1); impact(144.375, 0.45, 2.0);
+riser(146.25, 148.125, 0.2); rueckwaerts(146.25, 148.125, 0.32); wirbel(147.175, 148.125, 0.03, 0.22);
+impact(148.125, 1.0, 3.6);                                                                // Logo setzt sich zusammen
+supersaw(148.125, 2.4, [48, 55, 60, 62, 64, 67, 72], 0.02, 3800, 0.02, 1.2, FX, 0.6);   // C(add9) — Schlussakkord
+drone(148.125, 151.775, [[36, 0], [43, -0.2], [48, 0.2]], 0.07, 0.05);
+bell(148.125, 84, 0.06, -0.4, 3.4, 0.8); bell(148.275, 88, 0.05, 0.4, 3.4, 0.8); bell(149.075, 91, 0.04, 0, 2.6, 0.8);
 
 // ── Seitenketten-Pumpen, Delay, Hall, Summe ─────────────────
 const duck = new Float32Array(N).fill(1);
@@ -315,11 +362,11 @@ for (let i = 0; i < N; i++) {
   const yl = hpA * (hpL + l - xL), yr = hpA * (hpR + r - xR); xL = l; xR = r; hpL = yl; hpR = yr;
   mix[0][i] = yl; mix[1][i] = yr;
 }
-// weiche Begrenzung + Normalisierung + Ausblenden auf Stille bei 67,5 s
+// weiche Begrenzung + Normalisierung + Ausblenden auf Stille am Ende
 let peak = 0; for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(mix[0][i]), Math.abs(mix[1][i]));
 const pre = 1.35 / peak; let peak2 = 0;
 for (let i = 0; i < N; i++) for (const c of mix) { c[i] = Math.tanh(c[i] * pre); peak2 = Math.max(peak2, Math.abs(c[i])); }
-const norm = 0.93 / peak2, fadeA = si(65.9);
+const norm = 0.93 / peak2, fadeA = si(150.275);
 const buf = Buffer.alloc(44 + N * 4);
 buf.write("RIFF", 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write("WAVE", 8); buf.write("fmt ", 12); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22);
 buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34); buf.write("data", 36); buf.writeUInt32LE(N * 4, 40);

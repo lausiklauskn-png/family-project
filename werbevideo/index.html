@@ -62,10 +62,10 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 #ringTilt{position:absolute;left:960px;top:560px;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-10deg)}
 #ring{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;--R:0}
 .slot,.face{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
-.bill{position:absolute;left:-65px;top:-65px;width:130px;height:130px;transform-style:preserve-3d}
-.tile{width:100%;height:100%;border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 34px rgba(124,156,255,.45);background:#11151f}
+.bill{position:absolute;left:-56px;top:-56px;width:112px;height:112px;transform-style:preserve-3d}
+.tile{width:100%;height:100%;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 34px rgba(124,156,255,.45);background:#11151f}
 .tile img,.tile svg{width:100%;height:100%;display:block}
-#ringText{position:absolute;left:-700px;top:-480px;width:1400px;text-align:center;transform:translateZ(0)}
+#ringText{position:absolute;left:-700px;top:-530px;width:1400px;text-align:center;transform:translateZ(0)}
 .bub{position:absolute;left:960px;top:560px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0,rgba(255,255,255,.15) 18%,rgba(110,231,211,.08) 50%,rgba(167,139,250,.35) 92%,rgba(255,255,255,.5) 100%);mix-blend-mode:screen}
 #shock{position:absolute;left:810px;top:410px;width:300px;height:300px;border-radius:50%;border:6px solid rgba(110,231,211,.9);box-shadow:0 0 40px rgba(110,231,211,.8),inset 0 0 40px rgba(167,139,250,.7);opacity:0}
 /* Szene E */
@@ -92,6 +92,49 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 /* Szene G */
 .slam{position:absolute;left:0;right:0;text-align:center;font-size:190px;font-weight:900;letter-spacing:-.04em;line-height:1}
 .claim{position:absolute;left:140px;font-size:84px;font-weight:800;letter-spacing:-.02em;background:radial-gradient(closest-side,rgba(11,13,20,.85),rgba(11,13,20,0))}
+/* Szene N: neue Apps */
+#bgN .blob{position:absolute;inset:0;opacity:0}
+.pstage{position:absolute;left:0;top:0;width:1920px;height:1080px;perspective:1900px;perspective-origin:1390px 520px;opacity:0}
+.ph{position:absolute;left:1206px;top:158px;width:368px;height:764px;border-radius:54px;padding:14px;background:linear-gradient(145deg,#2f374a,#0c0f17);box-shadow:0 50px 120px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.09),0 0 90px rgba(110,231,211,.18);transform-style:preserve-3d}
+.ph .vw{position:relative;width:340px;height:736px;border-radius:40px;overflow:hidden;background:#0b0d14}
+.ph .vw img,.ph .vw video{position:absolute;left:0;top:0;width:340px;height:736px;object-fit:cover;object-position:50% 0}
+.ph .glare{position:absolute;left:-60%;top:0;width:50%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));opacity:0}
+.ph .sh{position:absolute;inset:0;background:#0b0d14;opacity:0}
+.nseg{position:absolute;inset:0;opacity:0}
+.feat{position:absolute;left:120px;display:flex;align-items:center;gap:18px;font-size:32px;font-weight:600;white-space:nowrap}
+.feat i{width:40px;height:40px;border-radius:50%;display:block;flex:none;background:rgba(110,231,211,.16);border:2px solid #6ee7d3;position:relative}
+.feat i::after{content:"";position:absolute;left:12px;top:6px;width:10px;height:18px;border:solid #6ee7d3;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.also{position:absolute;left:120px;display:flex;align-items:center;gap:18px;padding:12px 24px 12px 12px;border-radius:22px;border:1px solid rgba(255,255,255,.16);background:rgba(17,21,31,.72);font-size:26px;color:#c4cede;white-space:nowrap}
+.also img{width:64px;height:64px;border-radius:16px;display:block}
+.also b{color:#eef2f8;font-weight:700}
+.prog{position:absolute;left:120px;top:1010px;display:flex;gap:12px}
+.prog span{width:70px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;display:block;position:relative}
+.prog span b{position:absolute;inset:0;background:#6ee7d3;transform-origin:0 50%;transform:scaleX(0);display:block}
+.lupe{position:absolute;left:790px;top:800px;width:760px;height:190px;border-radius:44px;overflow:hidden;z-index:5;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 3px rgba(110,231,211,.75),0 0 60px rgba(110,231,211,.35);opacity:0}
+.lupe img{position:absolute;left:0;top:-1283px;width:760px;height:auto;opacity:0}
+.lupe img:first-child{opacity:1}
+/* Szene P: alle Betriebssysteme */
+.dev{position:absolute;top:330px;width:500px;height:470px;border-radius:30px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(26,33,64,.82),rgba(11,13,20,.86));box-shadow:0 30px 90px rgba(0,0,0,.5);overflow:hidden}
+.dev svg.art{position:absolute;left:150px;top:36px;width:200px;height:170px}
+.dev .dn{position:absolute;left:0;right:0;top:226px;text-align:center;font-size:54px;font-weight:800;letter-spacing:-.02em}
+.dev .ds{position:absolute;left:30px;right:30px;top:300px;text-align:center;font-size:25px;line-height:1.3;color:#c4cede}
+.dev .di{position:absolute;left:0;right:0;top:386px;display:flex;justify-content:center;gap:12px}
+.dev .di img{width:54px;height:54px;border-radius:13px;display:block}
+.pcard{position:absolute;width:404px;height:132px;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:rgba(17,21,31,.8);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.pcard img{position:absolute;left:18px;top:18px;width:96px;height:96px;border-radius:22px}
+.pcard .pn{position:absolute;left:132px;top:22px;font-size:29px;font-weight:700;white-space:nowrap}
+.pcard .pb{position:absolute;left:132px;top:72px;display:flex;gap:10px}
+.os{padding:6px 14px;border-radius:999px;font-family:GeistMono,monospace;font-size:19px;white-space:nowrap}
+.os.a{border:1px solid rgba(110,231,211,.6);background:rgba(110,231,211,.12);color:#bff7ec}
+.os.w{border:1px solid rgba(167,139,250,.7);background:rgba(167,139,250,.14);color:#e3d8ff}
+/* Szene S: Stadt-Filme */
+.fFrame{position:absolute;left:160px;top:70px;width:1600px;height:900px;border-radius:30px;overflow:hidden;background:#05060a;box-shadow:0 50px 140px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1),0 0 120px rgba(230,180,80,.16);opacity:0}
+.fFrame video{position:absolute;left:0;top:0;width:1600px;height:900px;object-fit:cover;opacity:0}
+.fScrim{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(rgba(5,6,10,0),rgba(5,6,10,.86))}
+.scap{position:absolute;left:70px;right:70px;bottom:54px;opacity:0}
+.scap .s1{font-size:84px;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.scap .s2{font-size:36px;color:#dfe6f2;margin-top:12px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.fKick{position:absolute;left:70px;top:48px;padding:10px 22px;border-radius:999px;background:rgba(5,6,10,.6);border:1px solid rgba(255,255,255,.2);font-family:GeistMono,monospace;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#ffd27a;opacity:0}
 /* FX */
 #fx{position:absolute;inset:0;pointer-events:none;z-index:50}
 #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff,rgba(220,235,255,.85) 45%,rgba(160,190,255,.6));opacity:0}
@@ -107,8 +150,8 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="67.5">
-<audio id="music" src="assets/music.wav" data-start="0" data-duration="67.5" data-track-index="2" data-volume="1"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="151.875">
+<audio id="music" src="assets/music.wav" data-start="0" data-duration="151.875" data-track-index="2" data-volume="1"></audio>
 <div id="cam">
   <!-- Hintergruende -->
   <div id="bgA" class="clip" data-start="0" data-duration="8.2" data-track-index="0" style="z-index:1">
@@ -121,23 +164,51 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
     </div>
   </div>
   <div id="bgB" class="clip" data-start="7.2" data-duration="8.6" data-track-index="0" style="z-index:2"><div class="full in"><img class="bgimg" id="wirbel" src="assets/bg/wirbel.jpg" alt=""><div class="dim" style="opacity:.8"></div></div></div>
-  <div id="bgC" class="clip" data-start="14.6" data-duration="8.2" data-track-index="0" style="z-index:3"><div class="full in"><img class="bgimg" id="tisch" src="assets/bg/tisch-weich.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.62)"></div></div></div>
-  <div id="bgD" class="clip" data-start="22.3" data-duration="8.2" data-track-index="0" style="z-index:4"><div class="full in"><img class="bgimg" id="erde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
-  <div id="bgE" class="clip" data-start="29.8" data-duration="15.6" data-track-index="0" style="z-index:5"><div class="full in">
+  <div id="bgC" class="clip" data-start="14.6" data-duration="43.9" data-track-index="0" style="z-index:3"><div class="full in" id="bgN">
+    <div id="gridN" style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#18203c 0,#0b0d14 72%)"></div>
+    <img class="bgimg" id="tisch" src="assets/bg/tisch-weich.jpg" alt="" style="opacity:0">
+    <div class="blob" id="nb0" style="background:radial-gradient(circle at 72% 46%,rgba(110,231,211,.30),rgba(110,231,211,0) 46%),radial-gradient(circle at 16% 86%,rgba(124,156,255,.22),rgba(124,156,255,0) 42%)"></div>
+    <div class="blob" id="nb1" style="background:radial-gradient(circle at 72% 46%,rgba(124,156,255,.32),rgba(124,156,255,0) 46%),radial-gradient(circle at 14% 84%,rgba(110,231,211,.20),rgba(110,231,211,0) 42%)"></div>
+    <div class="blob" id="nb2" style="background:radial-gradient(circle at 72% 46%,rgba(255,150,80,.28),rgba(255,150,80,0) 46%),radial-gradient(circle at 14% 84%,rgba(230,180,80,.2),rgba(230,180,80,0) 42%)"></div>
+    <div class="blob" id="nb3" style="background:radial-gradient(circle at 72% 46%,rgba(90,170,255,.32),rgba(90,170,255,0) 46%),radial-gradient(circle at 14% 84%,rgba(167,139,250,.24),rgba(167,139,250,0) 42%)"></div>
+    <div class="dim" style="background:radial-gradient(ellipse at 50% 50%,rgba(11,13,20,.1),rgba(11,13,20,.7))"></div></div></div>
+  <div id="bgD" class="clip" data-start="57.925" data-duration="11.9" data-track-index="0" style="z-index:4"><div class="full in"><img class="bgimg" id="erde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.55)"></div></div></div>
+  <div id="bgE" class="clip" data-start="69.175" data-duration="15.6" data-track-index="0" style="z-index:5"><div class="full in">
     <img class="bgimg e0" src="assets/bg/netz.jpg" alt=""><img class="bgimg e1" src="assets/bg/pilze.jpg" alt="" style="opacity:0"><img class="bgimg e2" src="assets/bg/buch.jpg" alt="" style="opacity:0"><img class="bgimg e3" src="assets/bg/tisch.jpg" alt="" style="opacity:0;filter:blur(6px);transform:scale(1.05)"><div class="dim" style="background:rgba(11,13,20,.6)"></div></div></div>
-  <div id="bgF" class="clip" data-start="44.7" data-duration="8.1" data-track-index="0" style="z-index:6"><div class="full in"><div id="gridbg"></div></div></div>
-  <div id="bgG" class="clip" data-start="52.5" data-duration="8" data-track-index="0" style="z-index:7"><div class="full in">
+  <div id="bgP" class="clip" data-start="83.975" data-duration="15.8" data-track-index="0" style="z-index:6"><div class="full in"><img class="bgimg" id="pErde" src="assets/bg/kosmos-erde.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.72)"></div></div></div>
+  <div id="bgY" class="clip" data-start="99.075" data-duration="15.8" data-track-index="0" style="z-index:6"><div class="full in"><img class="bgimg" src="assets/bg/kosmos2.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.8)"></div></div></div>
+  <div id="bgS" class="clip" data-start="114.075" data-duration="15.8" data-track-index="0" style="z-index:6"><div class="full in"><img class="bgimg" id="sGold" src="assets/bg/mycel-gold.jpg" alt=""><div class="dim" style="background:rgba(11,13,20,.78)"></div></div></div>
+  <div id="bgF" class="clip" data-start="129.075" data-duration="8.1" data-track-index="0" style="z-index:6"><div class="full in"><div id="gridbg"></div></div></div>
+  <div id="bgG" class="clip" data-start="136.875" data-duration="8" data-track-index="0" style="z-index:7"><div class="full in">
     <img class="bgimg g0" src="assets/bg/wald.jpg" alt=""><img class="bgimg g1" src="assets/bg/mycel-gold.jpg" alt="" style="opacity:0"><img class="bgimg g2" src="assets/bg/netz.jpg" alt="" style="opacity:0"><div class="dim" style="background:rgba(11,13,20,.45)"></div></div></div>
-  <div id="bgH" class="clip" data-start="59.8" data-duration="7.7" data-track-index="0" style="z-index:8"><div class="full in"><img id="kos2" src="assets/bg/kosmos2.jpg" alt="" style="position:absolute;left:0;top:0;width:2701px;height:1080px"><div class="dim" style="background:rgba(11,13,20,.5)"></div></div></div>
+  <div id="bgH" class="clip" data-start="144.175" data-duration="7.7" data-track-index="0" style="z-index:8"><div class="full in"><img id="kos2" src="assets/bg/kosmos2.jpg" alt="" style="position:absolute;left:0;top:0;width:2701px;height:1080px"><div class="dim" style="background:rgba(11,13,20,.5)"></div></div></div>
 
   <div id="fluidWrap"><canvas id="fluid" width="1920" height="1080"></canvas></div>
 
-  <!-- Telefone (nicht getaktet, Videos tragen ihr eigenes data-start) -->
-  <div id="phones" class="full" style="z-index:25">
-    <div class="phone" id="ph1" style="left:1180px;top:166px"><div class="vw" style="width:352px;height:720px"><video id="vMix" src="assets/clips/mixarium.mp4" muted playsinline data-start="15.2" data-duration="4.5" data-track-index="1"></video></div></div>
-    <div class="phone" id="ph2" style="left:1110px;top:180px;border-radius:44px"><div class="vw" style="width:500px;height:692px;border-radius:32px"><video id="vRez" src="assets/clips/rezeptbuch.mp4" muted playsinline data-start="18.75" data-duration="3.9" data-track-index="1"></video></div></div>
-    <div id="spark" class="abs" style="left:1380px;top:526px;width:0;height:0"></div>
-  </div>
+  <!-- Telefone und Stadt-Filme (nicht getaktet, Videos tragen ihr eigenes data-start) -->
+  <div id="phones" class="full" style="z-index:25"></div>
+  <div id="sage" class="full" style="z-index:26"><div id="yFrame" class="fFrame" style="box-shadow:0 50px 140px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1),0 0 120px rgba(110,231,211,.16)">
+    <video id="yv0" src="assets/clips/sage-1-observatorium.mp4" muted playsinline data-start="99.175" data-duration="4.2" data-track-index="1"></video>
+    <video id="yv1" src="assets/clips/sage-2-schwarzes-loch.mp4" muted playsinline data-start="102.975" data-duration="4.2" data-track-index="4"></video>
+    <video id="yv2" src="assets/clips/sage-3-truhe.mp4" muted playsinline data-start="106.725" data-duration="4.2" data-track-index="1"></video>
+    <video id="yv3" src="assets/clips/sage-4-mycel.mp4" muted playsinline data-start="110.475" data-duration="4.2" data-track-index="4"></video>
+    <div class="fScrim"></div><div id="yKick" class="fKick" style="color:#6ee7d3">04 · Sage-Protokol</div>
+    <div class="scap" id="yc0"><div class="s1">Apps finden einander.</div><div class="s2">Weil sie dasselbe meinen</div></div>
+    <div class="scap" id="yc1"><div class="s1">Kein Server dazwischen.</div><div class="s2">Kein Verzeichnis, bei dem man sich anmeldet</div></div>
+    <div class="scap" id="yc2"><div class="s1">Die Werkzeugkiste liegt offen.</div><div class="s2">Suche nach Bedeutung · Verschlüsselung · Siegel</div></div>
+    <div class="scap" id="yc3"><div class="s1">Ein Netz wie ein Mycel.</div><div class="s2">Sage-Protokol: der offene Bauplan hinter den Apps</div></div>
+  </div><div class="cap" id="yCapF" style="left:0;right:0;top:992px;text-align:center;opacity:0">Sequenzen aus Sage-Protokol</div></div>
+  <div id="stadt" class="full" style="z-index:26"><div id="sFrame" class="fFrame">
+    <video id="sv0" src="assets/clips/stadt-1-baum.mp4" muted playsinline data-start="114.175" data-duration="4.2" data-track-index="1"></video>
+    <video id="sv1" src="assets/clips/stadt-2-leben.mp4" muted playsinline data-start="117.975" data-duration="4.2" data-track-index="4"></video>
+    <video id="sv2" src="assets/clips/stadt-3-agenten.mp4" muted playsinline data-start="121.725" data-duration="4.2" data-track-index="1"></video>
+    <video id="sv3" src="assets/clips/stadt-4-kern.mp4" muted playsinline data-start="125.475" data-duration="4.2" data-track-index="4"></video>
+    <div class="fScrim"></div><div id="sKick" class="fKick">05 · Hinter den Kulissen</div>
+    <div class="scap" id="sc0"><div class="s1">Vier erfundene Städte.</div><div class="s2">Der Übungsplatz für unsere Apps</div></div>
+    <div class="scap" id="sc1"><div class="s1">Ämter, Firmen, Familien.</div><div class="s2">Sie schreiben sich Briefe · alles erfunden</div></div>
+    <div class="scap" id="sc2"><div class="s1">Agenten üben an dieser Post.</div><div class="s2">Lesen, einordnen, prüfen</div></div>
+    <div class="scap" id="sc3"><div class="s1">Selbstverbessernde App.</div><div class="s2">Mit und ohne KI</div></div>
+  </div><div class="cap" id="sCapF" style="left:0;right:0;top:992px;text-align:center;opacity:0">Aus der Entdecker-Tour von Datei-Organizer und Familienakte</div></div>
 
   <!-- Inhalte -->
   <div id="cA" class="clip" data-start="0" data-duration="7.7" data-track-index="3" style="z-index:30">
@@ -157,35 +228,55 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
       <div class="scr"><img id="b1o" src="assets/shots/sende-original.jpg" alt=""><img id="b1k" src="assets/shots/sende-ki.jpg" alt="" style="clip-path:inset(0 100% 0 0)"><img id="b2o" src="assets/shots/pruefer-mail.jpg" alt="" style="opacity:0"><img id="b2k" src="assets/shots/pruefer-bild.jpg" alt="" style="opacity:0;clip-path:inset(0 100% 0 0)"></div>
       <div class="scan" id="scan"></div><div class="chip" id="chipB">Original</div></div>
     <div class="cap" id="capB" style="left:800px;top:880px">Bildschirmfoto · Beispiel-Mail, Angaben erfunden</div>
-    <div class="grpB" id="gB1"><div class="appic" style="top:240px" data-ic="sende"></div><div class="name" style="top:420px">Sende-Prüfer</div><div class="desc" style="top:520px">Prüft einen Text, bevor er an eine KI geht.</div><div class="badge" style="top:660px">Leistung 99 · Handy · gemessen 01.10.2026</div></div>
-    <div class="grpB" id="gB2" style="opacity:0"><div class="appic" style="top:240px" data-ic="pruefer"></div><div class="name" style="top:420px">Auslieferungs&shy;prüfer</div><div class="desc" style="top:600px">Sieh nach, was eine Seite oder Datei wirklich nach außen gibt.</div><div class="badge" style="top:740px">Leistung 98 · Handy · gemessen 28.09.2026</div></div>
+    <div class="grpB" id="gB1"><div class="appic" style="top:240px" data-ic="sende"></div><div class="name" style="top:420px">Sende-Prüfer</div><div class="desc" style="top:520px">Prüft einen Text, bevor er an eine KI geht.</div><div class="badge" style="top:660px">Leistung 100 · Handy · gemessen 30.12.2026</div></div>
+    <div class="grpB" id="gB2" style="opacity:0"><div class="appic" style="top:240px" data-ic="pruefer"></div><div class="name" style="top:420px">Auslieferungs&shy;prüfer</div><div class="desc" style="top:600px">Sieh nach, was eine Seite oder Datei wirklich nach außen gibt.</div><div class="badge" style="top:740px">Läuft im Browser · ohne Anmeldung</div></div>
   </div>
 
-  <div id="cC" class="clip" data-start="15" data-duration="7.6" data-track-index="3" style="z-index:30">
-    <div class="kicker">02 · Apps im Alltag</div>
-    <div id="gC1"><div class="appic" style="top:240px" data-ic="mixarium"></div><div class="name" style="top:420px">Mein Mixarium</div><div class="desc" style="top:520px">Getränke-Labor für Cocktails, Mocktails, Smoothies, Limonaden, Tees und Sirupe.</div><div class="badge" style="top:700px">Leistung 85 · Handy · gemessen 27.09.2026</div></div>
-    <div id="gC2" style="opacity:0"><div class="appic" style="top:240px" data-ic="rezeptbuch"></div><div class="name" style="top:420px">Mein Rezeptbuch</div><div class="desc" style="top:520px">Eigene Rezepte sammeln, ordnen, suchen und kochen.</div><div class="badge" style="top:660px">Leistung 82 · Handy · gemessen 01.10.2026</div></div>
-    <div class="cap" id="capC" style="left:120px;top:960px">Bildschirmaufnahme der App</div>
+  <div id="cN" class="clip" data-start="14.9" data-duration="43.4" data-track-index="3" style="z-index:30">
+    <div class="kicker" id="nKick">02 · Neu im Regal</div><div class="prog" id="nProg"></div>
+    <div class="cap" id="capN" style="left:120px;top:960px">Bildschirmfotos der Web-Apps · Beispiel-Daten</div>
   </div>
 
-  <div id="cD" class="clip" data-start="22.4" data-duration="7.9" data-track-index="3" style="z-index:30">
+  <div id="cD" class="clip" data-start="58.025" data-duration="7.9" data-track-index="3" style="z-index:30">
     <div id="shock"></div><div id="bubs" class="full"></div>
     <div id="ringPersp"><div id="ringTilt"><div id="ring"></div>
-      <div id="ringText"><div id="d25" style="font-size:190px;font-weight:900;letter-spacing:-.04em;line-height:1">25 Apps</div><div id="dSub" style="font-size:40px;color:#c4cede;margin-top:18px">Werkzeuge · Apps · ein Netz</div></div>
+      <div id="ringText"><div id="d25" style="font-size:190px;font-weight:900;letter-spacing:-.03em;line-height:1">40 PLUS</div><div id="dSub" style="font-size:46px;font-weight:600;letter-spacing:.26em;text-indent:.26em;color:#c4cede;margin-top:6px">APPS UND WERKZEUGE</div></div>
     </div></div>
   </div>
 
-  <div id="cE" class="clip" data-start="29.9" data-duration="15.1" data-track-index="3" style="z-index:30"></div>
-
-  <div id="cF" class="clip" data-start="44.9" data-duration="7.8" data-track-index="3" style="z-index:30">
-    <div class="kicker" style="top:96px">03 · Nachprüfbar</div>
-    <div id="fHead" style="position:absolute;left:140px;top:142px;font-size:72px;font-weight:800;letter-spacing:-.02em">Jede Zahl mit Datum.</div>
-    <div id="rows"></div>
-    <div id="fPill" class="badge" style="left:50%;top:880px;transform:translateX(-50%);font-size:28px;padding:16px 30px">7 Apps mit Leistung 100 · gemessen 27.09.–02.10.2026</div>
-    <div id="fFoot" class="cap" style="left:0;right:0;top:960px;text-align:center">Lighthouse 13.5.0 · Handy · Leistung · Quelle: family-projekt.de</div>
+  <div id="cK" class="clip" data-start="65.4" data-duration="4.1" data-track-index="4" style="z-index:31">
+    <div id="kGlow" style="position:absolute;left:260px;top:240px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(230,190,140,.5),rgba(230,190,140,0) 62%);mix-blend-mode:screen;opacity:0"></div>
+    <div id="kTile" style="position:absolute;left:390px;top:370px;width:340px;height:340px;border-radius:76px;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.2),0 0 90px rgba(230,190,140,.45);opacity:0"><img src="assets/icons/psb-gross.png" alt="" style="width:100%;height:100%;display:block"></div>
+    <div id="kKick" class="kicker" style="left:830px;top:388px;color:#ffd9a8">Eine von über 40 Apps</div>
+    <div id="kName" style="position:absolute;left:826px;top:436px;font-size:100px;font-weight:800;letter-spacing:-.03em;line-height:1.02;white-space:nowrap">Perfect Skin<br>Beauty</div>
+    <div id="kSub" class="badge" style="left:830px;top:672px;font-size:26px;border-color:rgba(255,217,168,.6);background:rgba(255,217,168,.1);color:#ffe9cf">Beauty &amp; Kosmetik · als App installierbar</div>
   </div>
 
-  <div id="cG" class="clip" data-start="52.5" data-duration="7.7" data-track-index="3" style="z-index:30">
+  <div id="cE" class="clip" data-start="69.275" data-duration="15.1" data-track-index="3" style="z-index:30"></div>
+
+  <div id="cP" class="clip" data-start="84.275" data-duration="15.3" data-track-index="3" style="z-index:30">
+    <div class="kicker" id="pKick" style="top:96px">03 · Für alle Betriebssysteme</div>
+    <div id="pA" class="full">
+      <div id="pHead" style="position:absolute;left:120px;top:150px;font-size:104px;font-weight:800;letter-spacing:-.03em;white-space:nowrap">Eine App. <span style="color:#6ee7d3">Jedes Gerät.</span></div>
+      <div id="pDevs" class="full"></div>
+      <div class="cap" id="pCapA" style="left:0;right:0;top:850px;text-align:center;font-size:22px">Gezählt am 01.01.2027 · Update-Server family-projekt.de</div>
+    </div>
+    <div id="pB" class="full" style="opacity:0">
+      <div id="pHeadB" style="position:absolute;left:120px;top:142px;font-size:72px;font-weight:800;letter-spacing:-.02em;white-space:nowrap">Marktplatz Spezial: die Pro-Fassungen.</div>
+      <div id="pGrid" class="full"></div>
+      <div class="cap" id="pCapB" style="left:0;right:0;top:960px;text-align:center;font-size:22px">Zugang per Passkey · Stand 01.01.2027 · Die Web-Apps laufen in jedem Browser, auch auf dem iPhone</div>
+    </div>
+  </div>
+
+  <div id="cF" class="clip" data-start="129.275" data-duration="7.8" data-track-index="3" style="z-index:30">
+    <div class="kicker" style="top:96px">06 · Nachprüfbar</div>
+    <div id="fHead" style="position:absolute;left:140px;top:142px;font-size:72px;font-weight:800;letter-spacing:-.02em">Jede Zahl mit Datum.</div>
+    <div id="rows"></div>
+    <div id="fPill" class="badge" style="left:50%;top:880px;transform:translateX(-50%);font-size:28px;padding:16px 30px">20 Apps mit Leistung 100 · gemessen 23.–31.12.2026</div>
+    <div id="fFoot" class="cap" style="left:0;right:0;top:960px;text-align:center">Lighthouse 13.9.0 · Handy · Leistung · Quelle: family-projekt.de</div>
+  </div>
+
+  <div id="cG" class="clip" data-start="136.875" data-duration="7.7" data-track-index="3" style="z-index:30">
     <div class="slam" id="w1" style="top:250px">Finden.</div>
     <div class="slam" id="w2" style="top:450px;color:#6ee7d3">Entdecken.</div>
     <div class="slam" id="w3" style="top:650px;color:#a78bfa">Anbieten.</div>
@@ -195,7 +286,7 @@ body{font-family:Geist,system-ui,sans-serif;color:#eef2f8;-webkit-font-smoothing
     <div class="claim" id="k3" style="top:540px;color:#6ee7d3">Offline nutzbar.</div>
   </div>
 
-  <div id="cH" class="clip" data-start="59.9" data-duration="7.6" data-track-index="3" style="z-index:30">
+  <div id="cH" class="clip" data-start="144.275" data-duration="7.6" data-track-index="3" style="z-index:30">
     <div id="hTiles" class="full"></div>
     <div id="logoH" style="position:absolute;left:870px;top:250px;width:180px;height:180px"></div>
     <div id="titleH" class="bigtitle" style="top:458px;font-size:96px"></div>
@@ -219,7 +310,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
 const cv = document.getElementById('fluid');
-const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: true });
+const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, preserveDrawingBuffer: true });
 r.setPixelRatio(1); r.setSize(1920, 1080, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.9; r.setClearColor(0x000000, 1);
 const sc = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(35, 1920 / 1080, 0.1, 100); cam.position.set(0, 0, 6);
 const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -299,9 +390,53 @@ function spores(t, sBlob) {
   }
   spor.instanceMatrix.needsUpdate = true; spor.instanceColor.needsUpdate = true;
 }
+/* Zwei Vollbild-Effekte als Shader: Wasser mit Blasen (unter Mein Mixarium) und ein schwarzes Loch als Übergang (vor Sage-Protokol). */
+const W0 = 50.3, W1 = 58.2, H0 = 98.6, H1 = 100.5;
+const fsc = new THREE.Scene(), fcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const fmat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { t: { value: 0 }, k: { value: 0 }, mode: { value: 0 } },
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+  fragmentShader: `precision highp float; varying vec2 v; uniform float t, k; uniform int mode;
+float h1(float n){ return fract(sin(n * 127.1) * 43758.5453); }
+float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+float caust(vec2 p, float tt){ vec2 i = p; float c = 1.0; const float it = 0.005;
+  for (int n = 0; n < 4; n++) { float q = tt * (1.0 - 3.5 / float(n + 1)); i = p + vec2(cos(q - i.x) + sin(q + i.y), sin(q - i.y) + cos(q + i.x)); c += 1.0 / length(vec2(p.x / (sin(i.x + q) / it), p.y / (cos(i.y + q) / it))); }
+  c /= 4.0; c = 1.17 - pow(c, 1.4); return pow(abs(c), 8.0); }
+vec3 stars(vec2 p){ vec2 g = floor(p * 90.0), f = fract(p * 90.0) - 0.5; float r = h2(g); float d = length(f + vec2(h2(g + 3.1), h2(g + 7.7)) * 0.6 - 0.3);
+  return vec3(0.8, 0.9, 1.0) * step(0.93, r) * smoothstep(0.12, 0.0, d) * (0.5 + 0.5 * h2(g + 1.3)); }
+void main(){
+  vec2 uv = (v - 0.5) * vec2(16.0 / 9.0, 1.0);
+  if (mode == 1) { // Wasser: Lichtnetz (Kaustik) + aufsteigende Blasen
+    vec2 p = mod(uv * 6.2831 * 0.9, 6.2831) - 250.0; float c = caust(p, t * 0.45 + 23.0);
+    vec3 col = vec3(0.10, 0.50, 0.62) * c * 0.75 + vec3(0.02, 0.07, 0.11) * (0.6 + 0.4 * v.y);
+    float rays = pow(ns(vec2(uv.x * 3.0 + uv.y * 1.2, t * 0.12)), 3.0) * smoothstep(-0.5, 0.5, uv.y) * 0.35; col += vec3(0.25, 0.55, 0.6) * rays;
+    for (int n = 0; n < 26; n++) { float f = float(n), sz = 0.012 + 0.03 * h1(f + 0.7), sp = 0.10 + 0.16 * h1(f + 2.3);
+      float y = mod(t * sp + h1(f + 5.1) * 2.0, 1.4) - 0.7; float x = (h1(f + 9.4) - 0.5) * 1.9 + 0.03 * sin(t * 1.7 + f * 2.0 + y * 9.0);
+      vec2 d = uv - vec2(x, y); float r = length(d) / sz; float rim = smoothstep(1.0, 0.82, r) * smoothstep(0.55, 0.95, r);
+      float hl = smoothstep(0.32, 0.0, length(d / sz - vec2(-0.38, 0.42))); col += vec3(0.55, 0.9, 1.0) * (rim * 0.5 + hl * 0.7) * step(r, 1.0); }
+    gl_FragColor = vec4(col * k, 1.0); return; }
+  // Schwarzes Loch: Horizont mit Radius R, Lichtring, verbogene Sterne, wirbelnde Scheibe
+  float R = k * 1.25, r = length(uv), a = atan(uv.y, uv.x);
+  float ring = exp(-abs(r - R * 1.02) * 42.0) + 0.35 * exp(-abs(r - R * 1.02) * 9.0);
+  float sw = ns(vec2(a * 3.0 + t * 2.4 + 3.0 / (r + 0.05), r * 9.0 - t * 1.5)); float disk = sw * exp(-max(r - R, 0.0) * 5.5) * smoothstep(R, R + 0.02, r);
+  vec2 lp = uv * (1.0 + R * R * 0.9 / (r * r + 0.001)); vec3 st = stars(lp + 0.3) * smoothstep(R, R + 0.25, r) * exp(-max(r - R, 0.0) * 2.2) * 2.5;
+  vec3 glow = vec3(1.0, 0.78, 0.45) * ring * 1.6 + vec3(1.0, 0.55, 0.2) * disk * 1.1 + vec3(0.45, 0.6, 1.0) * disk * sw * 0.5 + st;
+  float inside = 1.0 - smoothstep(R - 0.006, R + 0.006, r);
+  float al = clamp(max(inside, max(glow.r, max(glow.g, glow.b))), 0.0, 1.0) * step(0.0005, k);
+  gl_FragColor = vec4(glow * (1.0 - inside) * step(0.0005, k), al); }` });
+fsc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fmat));
+function vollbild(T) {
+  const u = fmat.uniforms; u.t.value = T;
+  if (T >= W0 && T <= W1) { u.mode.value = 1; u.k.value = cl((T - W0) / 0.9) * (1 - cl((T - (W1 - 0.8)) / 0.7)); r.setRenderTarget(null); r.setClearColor(0x000000, 1); r.clear(); r.render(fsc, fcam); return true; }
+  if (T >= H0 && T <= H1) { const g = cl((T - (H0 + 0.1)) / 0.75), b = cl((T - (H0 + 1.0)) / 0.8); u.mode.value = 2; u.k.value = g * g * (3 - 2 * g) * (1 - b * b * (3 - 2 * b)); r.setRenderTarget(null); r.setClearColor(0x000000, 0); r.clear(); r.render(fsc, fcam); r.setClearColor(0x000000, 1); return true; }
+  return false;
+}
 let cleared = false, ready = false;
-function renderAt(t) {
+function renderAt(T) {
   if (!ready) return;
+  // Zeitachse 2027: Ring (+35,625 s), Sporen (+39,375 s) und Finale (+84,375 s) gegenüber der 67,5-s-Fassung.
+  if (vollbild(T)) { cleared = false; return; }
+  let t = -1; if (T >= 57.6 && T < 65.75) t = T - 35.625; else if (T >= 69 && T < 84.33) t = T - 39.375; else if (T >= 143.9) t = T - 84.375;
   const inD = t >= 22.3 && t <= 30.4, inH = t >= 59.9 && t <= 64.1, inE = TG.length === 4 && t >= E_ON && t <= E_OFF;
   if (!inD && !inH && !inE) { if (!cleared) { r.clear(); cleared = true; } return; }
   cleared = false; mc.reset();
@@ -333,7 +468,6 @@ const gr=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop
 const box=(p,a,b,inner,defs='')=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs>${gr(p+'g',a,b)}<radialGradient id="${p}s" cx=".28" cy=".18" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>${defs}</defs><rect width="200" height="200" rx="44" fill="url(#${p}g)"/>${inner}<rect width="200" height="200" rx="44" fill="url(#${p}s)"/><rect x="1.5" y="1.5" width="197" height="197" rx="43" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/></svg>`;
 const star=(cx,cy,R,r)=>{let s='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;s+=(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)+' '}return s};
 const EM={
- kuechen:p=>box(p,'#ffb347','#ff5e62',`<g transform="rotate(-6 100 100)"><rect x="50" y="42" width="100" height="126" rx="12" fill="#fffdf6"/><g fill="#ff5e62">${[66,86,106,126].map(x=>`<circle cx="${x}" cy="44" r="6"/>`).join('')}</g><g stroke="#f0a35e" stroke-width="6" stroke-linecap="round" fill="none"><path class="draw" pathLength="1" d="M66 78H134"/><path class="draw" pathLength="1" d="M66 98H126"/><path class="draw" pathLength="1" d="M66 118H112"/></g><path class="draw" pathLength="1" d="M70 142l12 12 28-30" stroke="#22b573" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`),
  brain:p=>{const N=[[68,82],[94,60],[126,62],[148,88],[136,120],[106,132],[76,118],[100,96],[58,108],[124,94]],E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[0,7],[7,2],[7,5],[8,0],[8,6],[9,3],[9,7],[9,4],[1,7]];
   return box(p,'#1d2748','#0b1020',`<path d="M100 26 L164 63 L164 137 L100 174 L36 137 L36 63Z" fill="none" stroke="#7c9cff" stroke-opacity=".55" stroke-width="4"/><g stroke="#7c9cff" stroke-opacity=".6" stroke-width="3">${E.map(([a,b])=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join('')}</g>${N.map(([x,y],i)=>`<circle class="pls" cx="${x}" cy="${y}" r="${i==7?10:7}" fill="${i%2?'#a78bfa':'#6ee7d3'}"/>`).join('')}`)},
  workfloh:p=>box(p,'#ff4a3d','#b0110a',`<path class="draw" pathLength="1" d="M46 64 L74 146 L100 88 L126 146 L154 64" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><g class="hop" fill="#fff"><ellipse cx="150" cy="44" rx="11" ry="8"/><circle cx="163" cy="38" r="5"/><path d="M144 50 l-6 10 M152 51 l0 11 M158 48 l7 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`),
@@ -343,13 +477,18 @@ const EM={
  mtresor:p=>{let t='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180,r1=i%2?42:38;t+=`<line x1="${(100+r1*Math.cos(a)).toFixed(1)}" y1="${(100+r1*Math.sin(a)).toFixed(1)}" x2="${(100+48*Math.cos(a)).toFixed(1)}" y2="${(100+48*Math.sin(a)).toFixed(1)}"/>`}
   return box(p,'#3d4859','#141921',`<rect class="bolt" x="14" y="92" width="34" height="16" rx="6" fill="#6ee7d3"/><rect class="bolt" x="152" y="92" width="34" height="16" rx="6" fill="#6ee7d3"/><circle cx="100" cy="100" r="56" fill="#1d232c" stroke="#6ee7d3" stroke-width="5"/><g class="spin" stroke="#9fb3c8" stroke-width="3">${t}</g><circle cx="100" cy="100" r="24" fill="#2a323e" stroke="#c7d2df" stroke-width="3"/><path d="M100 36 l8 12 h-16z" fill="#6ee7d3"/><circle class="pls" cx="100" cy="100" r="7" fill="#6ee7d3"/>`)},
  ki:p=>box(p,'#1f56e0','#0a2a78',`<g class="spin">${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<polygon points="${star(100+68*Math.cos(a),100+68*Math.sin(a),9,3.8)}" fill="#ffcc33"/>`}).join('')}</g><rect x="66" y="66" width="68" height="68" rx="12" fill="#0b1d4d" stroke="#ffcc33" stroke-width="4"/><g stroke="#ffcc33" stroke-width="4" stroke-linecap="round">${[80,100,120].map(v=>`<line x1="${v}" y1="56" x2="${v}" y2="64"/><line x1="${v}" y1="136" x2="${v}" y2="144"/><line x1="56" y1="${v}" x2="64" y2="${v}"/><line x1="136" y1="${v}" x2="144" y2="${v}"/>`).join('')}</g><text x="100" y="112" text-anchor="middle" font-family="Geist,sans-serif" font-weight="800" font-size="32" fill="#fff">KI</text>`),
+ beutel:p=>box(p,'#2f9e6b','#14553a',`<path d="M58 78 H142 L150 162 Q151 172 141 172 H59 Q49 172 50 162Z" fill="#fffdf6"/><path class="draw" pathLength="1" d="M78 92 V66 Q78 40 100 40 Q122 40 122 66 V92" fill="none" stroke="#fffdf6" stroke-width="10" stroke-linecap="round"/><path class="draw" pathLength="1" d="M80 128l14 14 28-32" stroke="#2f9e6b" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
  sage:p=>box(p,'#114a47','#06181b',`<g class="draw2" stroke="#6ee7d3" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"><path class="draw" pathLength="1" d="M100 158 C80 166 60 162 34 176"/><path class="draw" pathLength="1" d="M100 158 C120 168 142 160 168 178"/><path class="draw" pathLength="1" d="M100 158 C96 172 104 180 98 194"/><path class="draw" pathLength="1" d="M70 165 C64 176 52 178 44 190"/><path class="draw" pathLength="1" d="M134 165 C144 178 150 182 160 192"/></g><ellipse cx="100" cy="92" rx="66" ry="40" fill="#6ee7d3" opacity=".25" filter="url(#${p}b)"/><path d="M88 104 Q86 140 80 158 L120 158 Q114 140 112 104Z" fill="#e8f6f1"/><path d="M48 106 Q100 22 152 106 Z" fill="url(#${p}c)"/><g fill="#eafff9" opacity=".85"><circle cx="82" cy="78" r="6"/><circle cx="112" cy="64" r="5"/><circle cx="126" cy="88" r="4"/></g><g class="rise" fill="#bff7ec">${[[62,52],[140,46],[100,30],[154,70],[46,72]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`,`<linearGradient id="${p}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8fff0"/><stop offset=".6" stop-color="#3fc7b4"/><stop offset="1" stop-color="#1c7f8a"/></linearGradient><filter id="${p}b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>`)
 };
 const logo=p=>`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${p}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7d3"/><stop offset=".5" stop-color="#7c9cff"/><stop offset="1" stop-color="#a06bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#${p})"/><g fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"><path d="M20 42 L32 22 L44 42"/><path d="M20 42 L44 42"/></g><circle cx="32" cy="22" r="5" fill="white"/><circle cx="20" cy="42" r="5" fill="white"/><circle cx="44" cy="42" r="5" fill="white"/></svg>`;
 const ICON={mycel:'mycel.png',bookledger:'bookledger-neu.png'};
+EM.fplogo=p=>logo(p);
 const ic=k=> EM[k]? EM[k](U()) : `<img src="assets/icons/${ICON[k]||k+'.png'}" alt="">`;
 $$('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
-const APPS=[['rezeptbuch','Mein Rezeptbuch'],['mixarium','Mein Mixarium'],['bookledger','BookLedgerPro'],['mtresor','Mein Tresor'],['jtresor','Jasons Tresor'],['tomy','Tomys Hub'],['sage','Sage-Protokol'],['mycel','Mycel-Karte'],['kimbell','Kim-Bell'],['kimseek','Kimseek'],['kimboard','Kimboard'],['privatbrain','Private Brain'],['workfloh','Mein WorkFloh'],['point','PWA Toolpoint'],['pruefer','Auslieferungsprüfer'],['sende','Sende-Prüfer'],['ki','KI-Schulung'],['kimhubco','Kim Hub Company'],['wfpdf','Workfloh PDF'],['sbkim','SBKIM-Demo'],['kimtool','SB·KIMTool·Point'],['werbetechnik','Muster Werbetechnik'],['brain','Company Brain'],['kuechen','Küchenzettel'],['psbeauty','Perfect Skin Beauty']];
+// 41 Karten: 39 sichtbare Einträge auf family-projekt.de (Stand 01.01.2027) + family-projekt.de selbst und Beutel (nur in PWA Toolpoint).
+const M=(id,n)=>['m/'+id,n];
+const APPS=[M('markt-rezeptbuch','Mein Rezeptbuch'),M('eigen-muttis-rezeptbuch','Muttis Rezeptbuch'),M('markt-mixarium','Mein Mixarium'),['bookledger','BookLedgerPro'],['mtresor','Mein Tresor'],['jtresor','Jasons Tresor'],M('markt-tomys-hub','Tomys Hub'),M('markt-perfect-skin-beauty','Perfect Skin Beauty'),M('markt-perfect-skin-fashion','Perfect Skin Fashion'),M('eigen-sage','Sage-Protokol'),M('markt-mycel-karte','Mycel-Karte'),M('markt-kim-bell','Kim-Bell'),M('markt-kimseek','Kimseek'),M('markt-kimboard','Kimboard'),M('eigen-kim-sync','Kim-sync'),M('markt-privat-brain','Private Brain V3'),M('markt-workfloh','WorkFloh'),['point','PWA Toolpoint'],M('markt-auslieferungspruefer','Auslieferungsprüfer'),M('eigen-sende-pruefer','Sende-Prüfer'),M('markt-ki-schulung','KI-Schulung'),M('markt-kim-hub-company','Kim Hub Company'),M('eigen-workflow-pdf','Workflow PDF'),M('eigen-sbkim-demo','SBKIM-Demo'),M('eigen-kimtool-point','SB·KIMTool·Point'),M('eigen-sage-suchtool','Such-Werkzeug'),M('eigen-sage-pinnwand','Pinnwand'),M('eigen-workfloh-page','Muster Werbetechnik'),M('eigen-company-brain','Company Brain'),M('eigen-notizblock','Notizblock'),M('eigen-fp-videos','Videos'),M('eigen-in-and-out','Mein In-and-Out-Book'),M('eigen-workflow-calculate','Workflow Calculate'),M('eigen-workflow-needs','Workflow Bedarfsanalyse'),M('eigen-bookledger-basic','BookLedger Basic'),M('eigen-private-akte','Private Akte'),M('eigen-familienakte','Meine Familienakte'),M('eigen-pseudodoc','PseudoDoc'),M('eigen-familienbuero','Familienbüro'),['fplogo','Family Projekt'],['beutel','Beutel']];
+if(APPS.length!==41)throw new Error('Die Zahl im Bild (41) und die Liste ('+APPS.length+') stimmen nicht überein');
 /* Logo + Titel */
 $('#logoA').innerHTML=logo('lgA'); $('#logoH').innerHTML=[0,1,2,3].map(i=>`<div class="lsh" style="position:absolute;inset:0;clip-path:${['polygon(0 0,58% 0,46% 52%,0 44%)','polygon(58% 0,100% 0,100% 56%,46% 52%)','polygon(0 44%,46% 52%,40% 100%,0 100%)','polygon(46% 52%,100% 56%,100% 100%,40% 100%)'][i]}">${logo('lgH'+i)}</div>`).join('');
 $$('#logoH .lsh svg').forEach(s=>{s.style.width='100%';s.style.height='100%';s.style.display='block'});
@@ -363,19 +502,21 @@ const ring=$('#ring');
 APPS.forEach(([k],i)=>{const phi=i*360/APPS.length;const s=document.createElement('div');s.className='slot';s.style.transform=`rotateY(${phi}deg) translateZ(calc(var(--R) * 1px))`;s.innerHTML=`<div class="face" style="transform:rotateY(${-phi}deg)"><div class="bill"><div class="tile">${ic(k)}</div></div></div>`;ring.appendChild(s)});
 for(let i=0;i<40;i++){const b=document.createElement('div');b.className='bub';const z=14+rnd()*46;b.style.width=b.style.height=z+'px';b.style.marginLeft=b.style.marginTop=(-z/2)+'px';b.dataset.x=((rnd()-.5)*1700).toFixed(0);b.dataset.y=((rnd()-.5)*900).toFixed(0);$('#bubs').appendChild(b)}
 /* Szene E */
-const GROUPS=[['Tresore',[['mtresor','Mein Tresor'],['jtresor','Jasons Tresor']],300],['Netzwerk',[['sage','Sage-Protokol'],['mycel','Mycel-Karte'],['sbkim','SBKIM-Demo'],['kimbell','Kim-Bell']],240],['Betrieb',[['workfloh','Mein WorkFloh'],['werbetechnik','Muster Werbetechnik'],['brain','Company Brain'],['bookledger','BookLedgerPro']],240],['Küche & Lernen',[['kuechen','Küchenzettel'],['ki','KI-Schulung']],300]];
+const GROUPS=[['Tresore',[['mtresor','Mein Tresor'],['jtresor','Jasons Tresor']],300],['Netzwerk',[['sage','Sage-Protokol'],['mycel','Mycel-Karte'],['sbkim','SBKIM-Demo'],['kimbell','Kim-Bell']],240],['Betrieb',[['workfloh','Mein WorkFloh'],['werbetechnik','Muster Werbetechnik'],['brain','Company Brain'],['bookledger','BookLedgerPro']],240],['Alltag & Lernen',[['m/eigen-notizblock','Notizblock'],['ki','KI-Schulung']],300]];
 GROUPS.forEach(([lab,items,sz],g)=>{const w=document.createElement('div');w.className='full eg';w.id='eg'+g;w.style.opacity=g?0:1;let h=`<div class="grpLabel">${lab}</div>`;const gap=sz+120,x0=960-(items.length-1)*gap/2;
  items.forEach(([k,n],j)=>{h+=`<div class="emb" id="em${g}_${j}" style="left:${x0+j*gap-sz/2}px;top:${540-sz/2+20}px;width:${sz}px;height:${sz}px"><div class="glow"></div><div class="ico">${ic(k)}</div><div class="lbl" style="top:${sz+26}px">${n}</div></div>`});w.innerHTML=h;$('#cE').appendChild(w)});
 /* Szene F */
-const ROWS=[['tomy','Tomys Hub','27.09.2026'],['mycel','Mycel-Karte','29.09.2026'],['sbkim','SBKIM-Demo','29.09.2026'],['kuechen','Küchenzettel','30.09.2026'],['ki','KI-Schulung','01.10.2026'],['kimbell','Kim-Bell','02.10.2026'],['kimseek','Kimseek','02.10.2026']];
+const ROWS=[['m/markt-kimseek','Kimseek','31.12.2026'],['bookledger','BookLedgerPro','31.12.2026'],['m/eigen-familienbuero','Familienbüro','31.12.2026'],['m/markt-mycel-karte','Mycel-Karte','30.12.2026'],['m/eigen-sende-pruefer','Sende-Prüfer','30.12.2026'],['m/eigen-pseudodoc','PseudoDoc','29.12.2026'],['m/markt-privat-brain','Private Brain V3','28.12.2026']];
 const strip=a=>`<div class="dg"><div class="st">${a.map(d=>`<span>${d}</span>`).join('')}</div></div>`;
 ROWS.forEach(([k,n,d],i)=>{const r=document.createElement('div');r.className='row';r.style.top=(300+i*80)+'px';const ones=[];for(let j=0;j<=100;j++)ones.push(j%10);
  r.innerHTML=`<div class="ic">${ic(k)}</div><div class="nm">${n}</div><div class="track"><div class="fill"></div></div><div class="odo">${strip(['0','1'])}${strip([0,1,2,3,4,5,6,7,8,9,0])}${strip(ones)}</div><div class="dt">gemessen ${d}</div>`;$('#rows').appendChild(r)});
 /* Szene H Kacheln */
-APPS.forEach(([k],i)=>{const a=i/APPS.length*Math.PI*2-Math.PI/2,x=960+460*Math.cos(a),y=520+330*Math.sin(a);const t=document.createElement('div');t.className='ht';t.style.cssText=`position:absolute;left:${x-48}px;top:${y-48}px;width:96px;height:96px`;t.dataset.dx=(960-x).toFixed(0);t.dataset.dy=(520-y).toFixed(0);t.innerHTML=`<div class="tile" style="border-radius:24px">${ic(k)}</div>`;$('#hTiles').appendChild(t)});
+APPS.forEach(([k],i)=>{const a=i/APPS.length*Math.PI*2-Math.PI/2,x=960+620*Math.cos(a),y=520+400*Math.sin(a);const t=document.createElement('div');t.className='ht';t.style.cssText=`position:absolute;left:${x-38}px;top:${y-38}px;width:76px;height:76px`;t.dataset.dx=(960-x).toFixed(0);t.dataset.dy=(520-y).toFixed(0);t.innerHTML=`<div class="tile" style="border-radius:18px">${ic(k)}</div>`;$('#hTiles').appendChild(t)});
 
 /* ---------- Zeitachse ---------- */
-const tl=gsap.timeline({paused:true});
+const master=gsap.timeline({paused:true});
+let tl=master; // die Helfer unten schreiben immer in den Abschnitt, der gerade gebaut wird
+const abschnitt=()=>{tl=gsap.timeline();return tl};
 const fxFlash=(t,o=.9,d=.5)=>tl.fromTo('#flash',{opacity:o},{opacity:0,duration:d,ease:'power2.out',immediateRender:false},t);
 const fxStreak=(t,y,s=1)=>{tl.set('#streak',{top:y},t);tl.fromTo('#streak',{opacity:1,scaleX:.3*s},{opacity:0,scaleX:1.25,duration:1.0,ease:'power2.out',immediateRender:false},t)};
 const shake=(t,a=14)=>tl.to('#cam',{keyframes:[{x:a,y:-a*.6,duration:.04},{x:-a*.8,y:a*.5,duration:.05},{x:a*.5,y:a*.3,duration:.05},{x:-a*.3,y:-a*.2,duration:.06},{x:0,y:0,duration:.1}]},t);
@@ -383,7 +524,7 @@ const leak=(t,d)=>{tl.fromTo('#leak',{opacity:0,x:-160},{opacity:.9,x:0,duration
 const fadeIn=(sel,t,d=.6)=>tl.fromTo(sel,{opacity:0},{opacity:1,duration:d,ease:'sine.inOut',immediateRender:false},t);
 const fadeOut=(sel,t,d=.6)=>tl.to(sel,{opacity:0,duration:d,ease:'sine.inOut'},t);
 // Grain
-tl.fromTo('#grain',{backgroundPosition:'0px 0px'},{backgroundPosition:'576px 10368px',duration:67.5,ease:'steps(1620)'},0);
+tl.fromTo('#grain',{backgroundPosition:'0px 0px'},{backgroundPosition:'576px 10368px',duration:151.875,ease:'steps(3645)'},0);
 
 /* A: Sonne, Mycel-Nebel, Erde */
 tl.fromTo('#kosImg',{'--r':0},{'--r':2600,duration:1.75,ease:'power2.in'},.25);
@@ -429,40 +570,114 @@ leak(14.6,1.0);
 tl.to('#cB .grpB, #cB .kicker',{opacity:0,y:-30,duration:.5,ease:'power2.in'},14.4);
 tl.to(['#winB','#capB'],{opacity:0,scale:.92,duration:.5,ease:'power2.in'},14.45);
 
-/* C: Apps im Alltag */
-fadeIn('#bgC .in',14.6,.8); tl.fromTo('#tisch',{scale:1.08},{scale:1,duration:8,ease:'none'},14.6);
-tl.fromTo('#cC .kicker',{x:-60,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},15.1);
-tl.fromTo('#ph1',{y:900,rotation:12,opacity:0},{y:0,rotation:-3,opacity:1,duration:.8,ease:'power3.out'},15.0);
-tl.to('#ph1',{y:-14,rotation:-1,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:1},15.8);
-appIn('#gC1',15.5); tl.fromTo('#capC',{opacity:0},{opacity:1,duration:.5},16.4);
-tl.to('#gC1',{x:-100,opacity:0,duration:.4,ease:'power2.in'},18.55);
-tl.to('#ph1',{x:-500,rotation:-18,opacity:0,duration:.5,ease:'power3.in'},18.6);
-tl.fromTo('#ph2',{x:600,rotation:15,opacity:0},{x:0,rotation:2,opacity:1,duration:.65,ease:'power3.out'},18.75);
-tl.fromTo('#gC2',{opacity:0},{opacity:1,duration:.01,immediateRender:false},18.7); appIn('#gC2',18.85);
-tl.to('#gC2, #cC .kicker, #capC',{opacity:0,duration:.5,ease:'power2.in'},20.5);
-tl.to('#ph2',{x:-150,y:0,scale:.06,rotation:30,opacity:.0,duration:1.6,ease:'power3.in'},20.6);
-for(let i=0;i<16;i++){const d=document.createElement('div');d.className='pulse';d.style.transform='scale(1.4)';$('#spark').appendChild(d);const a=i/16*Math.PI*2;tl.fromTo(d,{x:Math.cos(a)*520-420,y:Math.sin(a)*420,opacity:0},{x:-420,y:0,opacity:1,duration:1.4,ease:'power3.in',immediateRender:false},20.8);tl.to(d,{opacity:0,duration:.2},22.25)}
-fadeOut('#bgC .in',21.9,.6);
+/* N: die neuen Apps (15–45 s), je App ein Abschnitt mit drei Telefonen */
+const NEU=[
+  {g:0,t:15,d:9.375,ic:'m/eigen-private-akte',name:'Private Akte',desc:'Alles Wichtige an einem Ort: dein privater Aktenschrank.',feats:['Unterlagen in Akten, je Person','Fristen und Termine im Blick','Portemonnaie mit Bons und Posten','Suche: „Welche Unterlage brauchst du?“'],shots:['akte-1','akte-2','akte-3','akte-4','akte-5','akte-6'],video:{src:'akte.mp4',ab:.25,d:6.2,von:0},also:{ic:'m/eigen-familienakte',html:'Für alle zusammen: <b>Meine Familienakte</b>'}},
+  {g:1,t:24.375,d:5.625,ic:'m/eigen-notizblock',name:'Notizblock',desc:'Notizen, Kalender, Einkaufszettel und Portemonnaie in einer App.',feats:['Einfach schreiben, die App sortiert','„Morgen 9 Uhr Zahnarzt“ wird Erinnerung','Einkaufszettel nach Abteilungen'],shots:['notiz-1','notiz-2','notiz-4','notiz-3'],video:{src:'notizblock.mp4',ab:.25,d:5.1,von:.1}},
+  {g:1,t:30,d:3.75,ic:'m/eigen-notizblock',name:'Notizblock',desc:'Kein normaler Notizblock: auch der Prospekt kommt aufs Blatt.',feats:['Prospekt als PDF aufs Notizblatt','Markieren, unterstreichen, malen'],shots:['notiz-p2','notiz-p1','notiz-p3'],halt:1},
+  {g:1,t:33.75,d:5.625,gross:1,ic:'m/eigen-notizblock',name:'Notizblock',desc:'Wie eine Sekretärin: antippen, sprechen, weiterarbeiten.',feats:['Das Mikrofon schwebt über anderen Apps','Durchsichtig, es verdeckt nichts','Aus dem Satz wird Termin, Notiz, Einkauf'],shots:['mik-nb-knopf','mik-nb-hoert','mik-nb-antwort'],seiten:['notiz-f1','notiz-2'],marke:'Android-App · Nachbau nach der App · erfundenes Prospekt'},
+  {g:2,t:39.375,d:5.625,tisch:1,ic:'m/markt-rezeptbuch',name:'Mein Rezeptbuch',desc:'Im neuen Design: Rezepte sammeln, planen, einkaufen und kochen.',feats:['Wochenplan für sieben Tage','Einkaufsliste nach Laden und Abteilung','Kochmodus: Schritt für Schritt'],shots:['rezept-1','rezept-3','rezept-4','rezept-5'],video:{src:'rezeptbuch.mp4',ab:.25,d:5.1,von:.4}},
+  {g:2,t:45,d:5.625,gross:1,ic:'m/markt-rezeptbuch',name:'Mein Rezeptbuch',desc:'Im Prospekt blättern und die Einkaufsliste einfach sagen.',feats:['Dasselbe Mikrofon über dem Prospekt','Auch über der App des Ladens','Gesagt, und es steht auf der Liste'],shots:['mik-rz-knopf','mik-rz-hoert','rezept-e1'],seiten:['rezept-4','rezept-e1'],marke:'Android-App · Nachbau nach der App · erfundenes Prospekt'},
+  {g:3,t:50.625,d:7.5,ic:'m/markt-mixarium',name:'Mein Mixarium',desc:'Dein Getränke-Labor: Cocktails, Mocktails, Smoothies und mehr.',feats:['Mengen in ml, cl und oz','Portionen mit einem Tipp anpassen','Mixen Schritt für Schritt','Alkoholfrei klar gekennzeichnet'],shots:['mix-1','mix-2','mix-3','mix-4'],video:{src:'mixarium.mp4',ab:.25,d:5.6,von:.4}}
+];
+(function(){
+  const phones=$('#phones'), cN=$('#cN'), rot=(a,n)=>a.map((_,j)=>a[(j+n)%a.length]);
+  $('#nProg').innerHTML=[0,1,2,3].map(()=>'<span><b></b></span>').join('');
+  NEU.forEach((A,i)=>{
+    const seg=document.createElement('div');seg.className='nseg';seg.id='ns'+i;
+    const y=A.also?170:215, dl=A.zeilen||2, fy=y+262+dl*41+30;
+    let h=`<div class="appic" style="top:${y}px;width:130px;height:130px;border-radius:30px">${ic(A.ic)}</div><div class="name" style="top:${y+156}px;max-width:760px;white-space:nowrap">${A.name}</div><div class="desc" style="top:${y+252}px;max-width:640px">${A.desc}</div>`;
+    A.feats.forEach((f,j)=>h+=`<div class="feat" style="top:${fy+j*60}px"><i></i>${f}</div>`);
+    if(A.marke)h+=`<div class="badge" style="top:${fy+A.feats.length*60+18}px;font-size:20px">${A.marke}</div>`;
+    if(A.also)h+=`<div class="also" style="top:${fy+A.feats.length*60+16}px"><img src="assets/icons/${A.also.ic}.png" alt=""><span>${A.also.html}</span></div>`;
+    seg.innerHTML=h;cN.appendChild(seg);
+    const st=document.createElement('div');st.className='pstage';st.id='pst'+i;
+    st.innerHTML=[1,2,0].map(p=>`<div class="ph" id="ph${i}_${p}" style="z-index:${p?1:3}"><div class="vw">${(p&&A.seiten?[A.seiten[p-1]]:rot(A.shots,p)).map((n,j)=>`<img src="assets/shots/${n}.jpg" alt="" class="sl" data-j="${j}">`).join('')}${p===0&&A.video?`<video id="nv${i}" src="assets/clips/${A.video.src}" muted playsinline data-start="${(A.t+A.video.ab).toFixed(2)}" data-duration="${A.video.d}" data-media-start="${A.video.von||0}" data-track-index="${i%2?4:1}" class="sv"></video>`:''}<div class="sh"></div><div class="glare"></div></div></div>`).join('');
+    if(A.gross)st.insertAdjacentHTML('beforeend','<div class="lupe" id="lu'+i+'">'+A.shots.filter(n=>n.startsWith('mik-')).map(n=>'<img src="assets/shots/'+n+'.jpg" alt="">').join('')+'</div>');
+    phones.appendChild(st);
+  });
+  const sp=document.createElement('div');sp.id='spark';sp.className='abs';sp.style.cssText='left:1390px;top:540px;width:0;height:0';phones.appendChild(sp);
 
-/* D: Drop 1 - 25 Apps im 3D-Ring */
+  fadeIn('#bgN',14.6,.8);
+  tl.fromTo('#nKick',{x:-60,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},15.1);
+  tl.fromTo('#capN',{opacity:0},{opacity:1,duration:.5},16.4);
+  NEU.forEach((A,i)=>{
+    const t=A.t, e=A.t+A.d, S='#ns'+i, P=k=>`#ph${i}_${k}`, last=i===NEU.length-1, n=A.shots.length;
+    // Hintergrundfarbe je App, Kuechentisch unter den beiden Kuechen-Apps
+    const erster=!i||NEU[i-1].g!==A.g, letzterTeil=last||NEU[i+1].g!==A.g;
+    if(erster)tl.to('#nb'+A.g,{opacity:1,duration:.8,ease:'sine.inOut'},t-.3); if(letzterTeil)tl.to('#nb'+A.g,{opacity:0,duration:.8,ease:'sine.inOut'},e-.4);
+    if(A.tisch===1)tl.to('#tisch',{opacity:.5,duration:.9,ease:'sine.inOut'},t-.3);
+    if(erster){const dd=NEU.filter(x=>x.g===A.g).reduce((q,x)=>q+x.d,0);tl.fromTo('#nProg span:nth-child('+(A.g+1)+') b',{scaleX:0},{scaleX:1,duration:dd,ease:'none'},t);}
+    // Text
+    tl.fromTo(S,{opacity:0,x:0},{opacity:1,duration:.01,immediateRender:false},t);
+    tl.fromTo(S+' .appic',{scale:0,rotation:-20,opacity:0},{scale:1,rotation:0,opacity:1,duration:.55,ease:'back.out(2)'},t+.1);
+    tl.fromTo(S+' .name',{x:-80,opacity:0,filter:'blur(10px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},t+.3);
+    tl.fromTo(S+' .desc',{y:24,opacity:0},{y:0,opacity:1,duration:.6,ease:'power2.out'},t+.65);
+    const f0=t+1.25, fs=Math.min(.75,(A.d-3.4)/A.feats.length);
+    tl.fromTo(S+' .feat',{x:-50,opacity:0},{x:0,opacity:1,duration:.45,stagger:fs,ease:'power3.out'},f0);
+    tl.fromTo(S+' .feat i',{scale:0},{scale:1,duration:.4,stagger:fs,ease:'back.out(3)'},f0+.08);
+    if(A.also)tl.fromTo(S+' .also',{y:30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.55,ease:'back.out(1.8)'},f0+fs*A.feats.length+.15);
+    tl.to(S,{x:-110,opacity:0,duration:.4,ease:'power2.in'},e-.5);
+    // Telefone
+    tl.fromTo('#pst'+i,{opacity:0},{opacity:1,duration:.01,immediateRender:false},t-.05);
+    tl.fromTo(P(0),{y:900,rotationX:18,rotation:8,opacity:0},{y:0,rotationX:0,rotation:0,opacity:1,scale:A.gross?1.16:1,duration:.85,ease:'power3.out'},t);
+    [[1,A.gross?-350:-316,26],[2,A.gross?350:316,-26]].forEach(([k,x,ry],q)=>{
+      tl.fromTo(P(k),{x:0,y:120,scale:.6,rotationY:0,opacity:0},{x,y:26,scale:A.gross?.7:.8,rotationY:ry,opacity:1,duration:.9,ease:'power3.out'},t+.3+q*.12);
+      tl.fromTo(P(k)+' .sh',{opacity:.55},{opacity:.28,duration:1.2,ease:'sine.out',immediateRender:false},t+.3);
+      tl.to(P(k),{y:k===1?10:40,duration:(A.d-1.8)/2,ease:'sine.inOut',yoyo:true,repeat:1},t+1.2);
+    });
+    tl.to(P(0),{y:-12,duration:(A.d-1.8)/2,ease:'sine.inOut',yoyo:true,repeat:1},t+.9);
+    // Bilderfolge: jedes Telefon blaettert im Takt weiter
+    const step=(A.d-1.3)/n;
+    [0,1,2].forEach(k=>{ $$(P(k)+' .sl').forEach(im=>{const j=+im.dataset.j; if(!j)return; tl.fromTo(im,{yPercent:100},{yPercent:0,duration:.6,ease:'power3.inOut'},t+.55+j*step+k*.1)}); });
+    for(let j=0;j<n;j++)tl.fromTo(P(0)+' .glare',{xPercent:0,opacity:0},{keyframes:[{xPercent:160,opacity:1,duration:.45,ease:'power1.in'},{xPercent:340,opacity:0,duration:.45,ease:'power1.out'}],immediateRender:false},t+1.0+j*step);
+    if(A.video){tl.fromTo(P(0)+' .sv',{opacity:0},{opacity:1,duration:.3,immediateRender:false},t+A.video.ab+.05);tl.to(P(0)+' .sv',{opacity:0,duration:.3},t+A.video.ab+A.video.d-.35)}
+    if(A.gross){ // Lupe auf dem schwebenden Mikrofon, blättert mit dem Telefon
+      const L='#lu'+i, ims=$$(L+' img'); tl.fromTo(L,{scale:.4,y:-60,opacity:0},{scale:1,y:0,opacity:1,duration:.55,ease:'back.out(1.7)'},t+1.0);
+      ims.forEach((im,j)=>{ if(j)tl.to(im,{opacity:1,duration:.3},t+.75+j*step) });
+      tl.to(L,{opacity:0,scale:.9,duration:.35,ease:'power2.in'},Math.min(e-.55,t+.55+ims.length*step));
+    }
+    // Abgang
+    if(!last){
+      tl.to(P(0),{x:-520,rotation:-14,opacity:0,duration:.5,ease:'power3.in'},e-.5);
+      tl.to([P(1),P(2)],{x:'-=260',opacity:0,duration:.42,ease:'power2.in'},e-.55);
+      tl.set('#pst'+i,{opacity:0},e+.02);
+      fxStreak(e,540,.7);
+    }else{
+      tl.to([P(1),P(2)],{x:0,scale:.1,opacity:0,duration:1.0,ease:'power3.in'},e-1.6);
+      tl.to(P(0),{scale:.05,rotation:30,opacity:0,duration:1.35,ease:'power3.in'},e-1.55);
+    }
+  });
+  const NE=58.125; // Ende der App-Strecke, danach der Ring
+  tl.to(['#nKick','#capN','#nProg'],{opacity:0,duration:.5,ease:'power2.in'},NE-1.9);
+  for(let i=0;i<16;i++){const d=document.createElement('div');d.className='pulse';d.style.opacity=0;$('#spark').appendChild(d);const a=i/16*Math.PI*2;tl.fromTo(d,{x:Math.cos(a)*560,y:Math.sin(a)*440,opacity:0},{x:0,y:0,opacity:1,duration:1.4,ease:'power3.in',immediateRender:false},NE-1.7);tl.to(d,{opacity:0,duration:.2},NE-.25)}
+  fadeOut('#bgN',NE-.6,.6);
+})();
+
+/* D: Drop 1 - 41 Apps im 3D-Ring (gebaut auf der alten Zeit 22,5–30 s, eingehängt 22,5 s später) */
+const tD=abschnitt();
 fadeIn('#bgD .in',22.3,.3); tl.fromTo('#erde',{scale:1.25},{scale:1.05,duration:8,ease:'power1.out'},22.3);
 fxFlash(22.5,1,.8); fxStreak(22.5,560,1.4); shake(22.5,22);
 tl.fromTo('#fluidWrap',{opacity:0},{opacity:.9,duration:.5,ease:'power2.out',immediateRender:false},22.4);
 tl.fromTo('#shock',{scale:.2,opacity:1},{scale:6,opacity:0,duration:1.0,ease:'power2.out',immediateRender:false},22.5);
 $$('#bubs .bub').forEach((b,i)=>{tl.fromTo(b,{x:0,y:0,scale:0,opacity:1},{x:+b.dataset.x,y:+b.dataset.y,scale:1,duration:1.1+rnd()*.6,ease:'expo.out',immediateRender:false},22.5+i*.006);tl.to(b,{y:'-=180',opacity:0,duration:2.2,ease:'sine.in'},24.0+rnd()*1.2)});
-tl.fromTo('#ring',{'--R':0},{'--R':700,duration:1.05,ease:'expo.out'},22.55);
+tl.fromTo('#ring',{'--R':0},{'--R':780,duration:1.05,ease:'expo.out'},22.55);
 tl.fromTo('#ring',{rotationY:0},{rotationY:-220,duration:7.5,ease:'none'},22.5);
 tl.fromTo('#ring .bill',{rotationY:0},{rotationY:220,duration:7.5,ease:'none'},22.5);
 tl.fromTo('#ring .tile',{scale:0},{scale:1,duration:.7,stagger:.02,ease:'back.out(2)'},22.55);
-tl.fromTo('#ringTilt',{rotationX:-10},{rotationX:-18,duration:1.2,ease:'power2.inOut'},26.25);
-tl.to('#ring',{'--R':820,duration:1.2,ease:'power2.inOut'},26.25);
+tl.fromTo('#ringTilt',{rotationX:-10},{rotationX:-13,duration:1.2,ease:'power2.inOut'},26.25);
+tl.to('#ring',{'--R':830,duration:1.2,ease:'power2.inOut'},26.25);
 tl.fromTo('#d25',{scale:2.2,opacity:0,filter:'blur(16px)'},{scale:1,opacity:1,filter:'blur(0px)',duration:.6,ease:'power4.out'},23.0);
 tl.fromTo('#dSub',{y:30,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'},23.5);
 tl.to('#ringText',{opacity:0,scale:.8,duration:.5,ease:'power2.in'},28.6);
 tl.to('#ring',{'--R':2600,duration:1.0,ease:'power3.in'},29.0);
 tl.to('#ring .tile',{opacity:0,duration:.4,ease:'power1.in'},29.55);
-leak(29.6,.8); fadeOut('#bgD .in',29.8,.6);
+leak(29.6,.8);
 
+master.add(tD,35.625);
+
+/* F, G, H: gebaut auf der ganz alten Zeit (37–60 s), eingehängt 60 s später */
+const tF=abschnitt();
 /* F: Nachpruefbar */
 fadeIn('#bgF .in',37.2,.5);
 tl.fromTo('#cF .kicker',{x:-60,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},37.5);
@@ -499,7 +714,7 @@ fadeIn('#bgH .in',52.3,.5); fxFlash(52.5,.6,.5); shake(52.5,12);
 tl.fromTo('#kos2',{x:-400,scale:1.08},{x:-200,scale:1,duration:7.7,ease:'power1.out'},52.3);
 tl.fromTo('#fluidWrap',{opacity:0},{opacity:1,duration:.5,ease:'power2.out',immediateRender:false},52.6);
 tl.to('#fluidWrap',{opacity:0,duration:.3},56.1);
-$$('#hTiles .ht').forEach((t,i)=>{tl.fromTo(t,{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:'back.out(2)',immediateRender:false},52.6+i*.02);tl.to(t,{x:+t.dataset.dx,y:+t.dataset.dy,scale:.1,rotation:180,opacity:0,filter:'blur(6px)',duration:1.2,ease:'power3.in'},53.4+i*.08)});
+$$('#hTiles .ht').forEach((t,i)=>{tl.fromTo(t,{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:'back.out(2)',immediateRender:false},52.6+i*.02);tl.to(t,{x:+t.dataset.dx,y:+t.dataset.dy,scale:.1,rotation:180,opacity:0,filter:'blur(6px)',duration:1.2,ease:'power3.in'},53.4+i*.045)});
 $$('#logoH .lsh').forEach((s,k)=>{const sx=k%2?1:-1,sy=k<2?-1:1;tl.fromTo(s,{x:sx*260,y:sy*220,rotation:sx*sy*50,opacity:0},{x:0,y:0,rotation:0,opacity:1,duration:.45,ease:'power4.out',immediateRender:false},56.0)});
 fxFlash(56.25,.8,.6); fxStreak(56.25,340,1.2); shake(56.25,14);
 tl.fromTo('#logoH',{filter:'drop-shadow(0px 0px 0px rgba(110,231,211,0))'},{filter:'drop-shadow(0px 0px 40px rgba(110,231,211,.8))',duration:.4,yoyo:true,repeat:1,ease:'sine.inOut',immediateRender:false},56.25);
@@ -510,7 +725,8 @@ tl.fromTo('#pillsH .pill',{y:30,opacity:0},{y:0,opacity:1,duration:.45,stagger:.
 tl.fromTo('#capH',{opacity:0},{opacity:1,duration:.5},57.9);
 fxStreak(58.5,700,1);
 tl.fromTo('#black',{opacity:0},{opacity:1,duration:.8,ease:'power1.in',immediateRender:false},59.2);
-tl.shiftChildren(7.5,true,37.0);
+master.add(tF,91.875);
+const tE=abschnitt();
 /* E: Embleme formen sich aus Sporen und zerfallen wieder (Sporen: three.js-Modul) */
 fadeIn('#bgE .in',29.8,.5);
 const ET=[30,33.75,37.5,41.25],DIS=2.34375;
@@ -535,8 +751,94 @@ ET.forEach((t,g)=>{const d=t+DIS;
 fxFlash(30.0,.6,.4); fxStreak(37.5,540,.8);
 leak(44.3,1.0); fadeOut('#bgE .in',44.8,.5);
 
-tl.set({},{},67.5);
-window.__timelines["main"]=tl;
+master.add(tE,39.375);
+tl=master;
+/* P: für alle Betriebssysteme (gebaut auf 67,5–82,5 s, eingehängt 16,875 s später). Zahlen: Update-Server family-projekt.de/updates/, gezählt am 01.01.2027. */
+(function(){
+  const PRO=[['private-akte','Private Akte Pro',0],['familienakte','Familienakte Pro',1],['notizblock-pro','Notizblock Pro',1],['rezeptbuch-pro','Mein Rezeptbuch Pro',0],['mixarium-pro','Mein Mixarium Pro',0],['privat-brain-pro','Private Brain Pro',0],['workflow-pdf-pro','Workflow PDF Pro',0],['bookledger-pro','BookLedger Pro',1],['datei-organizer','Datei-Organizer Pro',1],['pseudodoc-pro','PseudoDoc Pro',1],['familienbuero-pro','Familienbüro Pro',0]];
+  const nA=PRO.length, nW=PRO.filter(p=>p[2]).length;
+  const st='fill="none" stroke="#6ee7d3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+  const ART={
+    web:`<svg class="art" viewBox="0 0 200 170"><g ${st}><rect class="draw" pathLength="1" x="14" y="18" width="172" height="134" rx="16"/><path class="draw" pathLength="1" d="M14 52H186"/><circle class="draw" pathLength="1" cx="100" cy="102" r="34" stroke="#7c9cff"/><path class="draw" pathLength="1" d="M66 102H134M100 68C82 84 82 120 100 136M100 68C118 84 118 120 100 136" stroke="#7c9cff"/></g><g fill="#6ee7d3"><circle cx="34" cy="35" r="5"/><circle cx="52" cy="35" r="5"/><circle cx="70" cy="35" r="5"/></g></svg>`,
+    android:`<svg class="art" viewBox="0 0 200 170"><g ${st}><rect class="draw" pathLength="1" x="58" y="8" width="84" height="154" rx="18"/><path class="draw" pathLength="1" d="M88 24H112"/><path class="draw" pathLength="1" d="M78 92l16 16 30-36" stroke="#7c9cff" stroke-width="8"/></g><circle cx="100" cy="144" r="5" fill="#6ee7d3"/></svg>`,
+    windows:`<svg class="art" viewBox="0 0 200 170"><g ${st}><rect class="draw" pathLength="1" x="12" y="14" width="176" height="112" rx="12"/><path class="draw" pathLength="1" d="M100 126V150M64 152H136"/><rect class="draw" pathLength="1" x="42" y="38" width="116" height="66" rx="8" stroke="#7c9cff"/><path class="draw" pathLength="1" d="M42 56H158" stroke="#7c9cff"/></g></svg>`};
+  const DEV=[['web','Im Browser','Jede Web-App startet sofort.<br>Auch auf iPhone und iPad.',['m/eigen-private-akte','m/eigen-notizblock','m/markt-rezeptbuch','m/markt-mixarium','m/eigen-familienakte']],
+             ['android','Android',`<b class="cnt" data-n="${nA}" style="color:#6ee7d3;font-size:34px">0</b> Apps als eigene App<br>zum Installieren`,['pro/private-akte','pro/notizblock-pro','pro/rezeptbuch-pro','pro/mixarium-pro','pro/privat-brain-pro']],
+             ['windows','Windows',`<b class="cnt" data-n="${nW}" style="color:#a78bfa;font-size:34px">0</b> Apps als eigenes Programm<br>für den PC`,PRO.filter(p=>p[2]).map(p=>'pro/'+p[0])]];
+  $('#pDevs').innerHTML=DEV.map(([k,n,sub,ics],i)=>`<div class="dev" id="dev${i}" style="left:${150+i*560}px">${ART[k]}<div class="dn">${n}</div><div class="ds">${sub}</div><div class="di">${ics.map(c=>`<img src="assets/icons/${c}.png" alt="">`).join('')}</div></div>`).join('');
+  const W=404,G=24,X0=(1920-4*W-3*G)/2;
+  $('#pGrid').innerHTML=PRO.map(([k,n,w],i)=>{const r=Math.floor(i/4),c=i%4,off=r===2?(W+G)/2:0;return `<div class="pcard" style="left:${X0+off+c*(W+G)}px;top:${286+r*164}px"><img src="assets/icons/pro/${k}.png" alt=""><div class="pn" style="font-size:26px">${n}</div><div class="pb"><span class="os a">Android</span>${w?'<span class="os w">Windows</span>':''}</div></div>`}).join('')
+    +`<div id="pSum" style="position:absolute;left:0;right:0;top:812px;display:flex;justify-content:center;gap:26px;font-size:36px;font-weight:700"><span class="os a" style="font-size:32px;padding:14px 30px">${nA} × Android</span><span class="os w" style="font-size:32px;padding:14px 30px">${nW} × Windows</span><span class="os" style="font-size:32px;padding:14px 30px;border:1px solid rgba(124,156,255,.6);background:rgba(124,156,255,.12);color:#dbe4ff">Web-App: jeder Browser</span></div>`;
+
+  const tP=abschnitt();
+  fadeIn('#bgP .in',67.1,.5); tl.fromTo('#pErde',{scale:1.3,rotation:3},{scale:1.05,rotation:0,duration:15.6,ease:'power1.out'},67.1);
+  fxFlash(67.5,.5,.5); fxStreak(67.5,420,1);
+  tl.fromTo('#pKick',{x:-60,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},67.6);
+  tl.fromTo('#pHead',{y:50,opacity:0,filter:'blur(12px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.7,ease:'power3.out'},67.7);
+  DEV.forEach((d,i)=>{const D='#dev'+i,t=68.35+i*.47;
+    tl.fromTo(D,{y:120,rotationX:-28,opacity:0,transformPerspective:1400},{y:0,rotationX:0,opacity:1,duration:.75,ease:'power3.out'},t);
+    tl.fromTo(D+' .draw',{strokeDashoffset:1},{strokeDashoffset:0,duration:.9,stagger:.1,ease:'power2.out'},t+.2);
+    tl.fromTo(D+' .dn',{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.45,ease:'power4.out'},t+.35);
+    tl.fromTo(D+' .ds',{y:16,opacity:0},{y:0,opacity:1,duration:.5,ease:'power2.out'},t+.55);
+    tl.fromTo(D+' .di img',{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,stagger:.07,ease:'back.out(2.4)'},t+.85);
+    const c=document.querySelector(D+' .cnt'); if(c){const o={v:0};tl.to(o,{v:+c.dataset.n,duration:.9,ease:'power2.out',onUpdate:()=>{c.textContent=Math.round(o.v)}},t+.6)}
+    tl.to(D,{y:-10,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:1},t+1.4+i*.2);
+  });
+  tl.fromTo('#pCapA',{opacity:0},{opacity:1,duration:.5},70.4);
+  tl.to('#pA',{opacity:0,y:-50,scale:.96,duration:.5,ease:'power2.in'},74.45);
+  fxStreak(75,540,.9);
+  tl.fromTo('#pB',{opacity:0},{opacity:1,duration:.01,immediateRender:false},74.95);
+  tl.fromTo('#pHeadB',{x:-80,opacity:0,filter:'blur(10px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},75.0);
+  tl.fromTo('#pGrid .pcard',{y:60,scale:.85,opacity:0},{y:0,scale:1,opacity:1,duration:.5,stagger:.075,ease:'back.out(1.6)'},75.25);
+  tl.fromTo('#pGrid .pcard .os',{scale:0,opacity:0},{scale:1,opacity:1,duration:.32,stagger:.045,ease:'back.out(3)'},75.75);
+  tl.fromTo('#pSum .os',{y:30,opacity:0},{y:0,opacity:1,duration:.5,stagger:.25,ease:'back.out(2)'},77.4);
+  tl.fromTo('#pCapB',{opacity:0},{opacity:1,duration:.5},78.2);
+  tl.fromTo('#pGrid .pcard',{filter:'brightness(1)'},{filter:'brightness(1.35)',duration:.22,stagger:.05,yoyo:true,repeat:1,ease:'sine.inOut',immediateRender:false},79.4);
+  tl.to(['#pB','#pKick'],{opacity:0,scale:1.04,duration:.5,ease:'power2.in'},81.85);
+  fadeOut('#bgP .in',82.3,.5); // der Übergang ist das schwarze Loch
+  master.add(tP,16.875); tl=master;
+})();
+
+/* Film-Szenen im Rahmen: je vier Ausschnitte, ohne Sprache, je ein Thema als Schrift */
+function filmSzene(T,k){ // k: Kürzel der Elemente (s = Stadt, g = Sage)
+  const F='#'+k+'Frame', bg='#bg'+k.toUpperCase()+' .in';
+  fadeIn(bg,T-.3,.5); tl.fromTo(bg+' .bgimg',{scale:1.25},{scale:1.05,duration:15.6,ease:'none'},T-.3);
+  tl.fromTo(F,{scale:.84,y:60,rotationX:10,opacity:0,transformPerspective:1800},{scale:1,y:0,rotationX:0,opacity:1,duration:.8,ease:'power3.out'},T-.05);
+  tl.fromTo('#'+k+'Kick',{x:-40,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},T+.5);
+  tl.fromTo('#'+k+'CapF',{opacity:0},{opacity:1,duration:.5},T+.9);
+  for(let i=0;i<4;i++){const t=T+i*3.75, v='#'+k+'v'+i, c='#'+k+'c'+i;
+    tl.fromTo(v,{opacity:0},{opacity:1,duration:i?.4:.01,ease:'sine.inOut',immediateRender:false},t-(i?.2:.1));
+    tl.fromTo(v,{scale:1.0},{scale:1.07,duration:4.1,ease:'none',immediateRender:false},t-.2);
+    if(i<3)tl.to(v,{opacity:0,duration:.01},t+3.75+.25);
+    tl.fromTo(c,{opacity:0},{opacity:1,duration:.01,immediateRender:false},t+.3);
+    tl.fromTo(c+' .s1',{y:50,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.55,ease:'power3.out',immediateRender:false},t+.3);
+    tl.fromTo(c+' .s2',{y:24,opacity:0},{y:0,opacity:1,duration:.5,ease:'power2.out',immediateRender:false},t+.6);
+    tl.to(c,{opacity:0,y:-20,duration:.3,ease:'power2.in'},t+3.4);
+    if(i)fxFlash(t,.22,.35);
+  }
+  tl.to([F,'#'+k+'CapF'],{opacity:0,scale:.93,duration:.5,ease:'power2.in'},T+14.5);
+  leak(T+14.4,.9); fadeOut(bg,T+14.8,.5);
+}
+/* K: Perfect Skin Beauty tritt aus dem Ring (65,625–69,375 s). Nur Zeichen und Name. */
+(function(){const T=65.625;
+  tl.fromTo('#kGlow',{scale:.3,opacity:0},{scale:1,opacity:1,duration:.9,ease:'power2.out'},T);
+  tl.fromTo('#kTile',{x:560,y:120,scale:.18,rotation:40,opacity:0},{x:0,y:0,scale:1,rotation:0,opacity:1,duration:.75,ease:'back.out(1.5)'},T);
+  tl.to('#kTile',{y:-12,duration:1.3,ease:'sine.inOut',yoyo:true,repeat:1},T+.8);
+  tl.fromTo('#kKick',{x:-40,opacity:0},{x:0,opacity:1,duration:.45,ease:'power3.out'},T+.45);
+  tl.fromTo('#kName',{x:-80,opacity:0,filter:'blur(12px)'},{x:0,opacity:1,filter:'blur(0px)',duration:.6,ease:'power3.out'},T+.55);
+  tl.fromTo('#kSub',{scale:.6,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2.5)'},T+1.1);
+  fxStreak(T,540,.8);
+  tl.to(['#kTile','#kGlow','#kKick','#kName','#kSub'],{opacity:0,scale:1.06,duration:.4,ease:'power2.in'},T+3.25);
+  fadeOut('#bgD .in',T+3.2,.6);
+})();
+/* Shader-Leinwand: Wasser unter Mein Mixarium (hinter den Telefonen), schwarzes Loch als Übergang (über allem) */
+tl.fromTo('#fluidWrap',{opacity:0},{opacity:.7,duration:.5,ease:'sine.out',immediateRender:false},50.35);
+tl.set('#fluidWrap',{mixBlendMode:'normal',zIndex:45,opacity:1},98.62);
+tl.set('#fluidWrap',{mixBlendMode:'screen',zIndex:20},100.48);
+filmSzene(99.375,'y');    // Sage-Protokol
+filmSzene(114.375,'s');   // Stadt-Filme mit den Figuren
+master.set({},{},151.875);
+window.__timelines["main"]=master;
 })();
 </script>
 </body>
