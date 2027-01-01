@@ -170,6 +170,41 @@ node werkzeug/aufnahme/notizblock-prospekt.mjs    # Prospekt aufs Notizblatt, ma
 node werkzeug/aufnahme/private-akte.mjs daten     # danach: schluss fertig · schluss lang · foto · video
 ```
 
+## Abgabe (01.01.2027)
+
+`werkzeug/kodieren.sh` kodiert den gerenderten Master (1920 × 1080, 525 MB) in drei Fassungen:
+H.264 High, yuv420p, 30 Bilder/s, zwei Durchgänge, `+faststart`, AAC 48 kHz Stereo. Der Ton kommt
+aus `assets/music.wav`, um 1 dB leiser (−16,3 LUFS, Spitze unter 0 dBFS).
+
+| Kennung auf der Video-Seite | Bild | Video | Größe | SSIM gegen den Master |
+|---|---|---|---|---|
+| `werbevideo-2027-fassung2` | 1920 × 1080, Level 4.1 | 3,7 Mbit/s | 79,4 MB, dazu Vorschaufilm 11,7 MB | 0,982 im Mittel, schwächste Sekunde 0,961 |
+| `werbevideo-2027-fassung2-720p` | 1280 × 720, Level 3.1 | 1,9 Mbit/s | 41,6 MB | 0,981 · 0,960 |
+| `werbevideo-2027-fassung2-480p` | 854 × 480, Level 3.0 | 0,6 Mbit/s | 14,8 MB | 0,967 · 0,919 |
+
+Zusammen 147,8 MB; das Budget auf der Video-Seite waren 150 MB. **Die Bitraten liegen deshalb
+unter den Richtwerten** (5 bis 6 · 2,5 · 1 Mbit/s). Zu sehen ist das an den Szenen mit vielen
+Sporen und am Wasser: sie sind etwas weicher als der Master. Der Master liegt nicht im Depot;
+er lässt sich in rund 20 Minuten neu rendern.
+
 ## Geprüft und nicht geprüft
 
-Siehe den Abschnitt „Abgabe“ am Ende.
+**Geprüft:**
+
+- Der fertige Film an Standbildern alle zwei Sekunden und an jeder Nahtstelle. Helligkeit und
+  Bilddetail sind über alle Bilder gemessen (zehn Messpunkte je Sekunde). Dunkel ist nur das
+  Einblenden am Anfang (0,2 s) und das Ausblenden am Ende; die längste Strecke mit wenig Bild
+  ist das Licht der offenen Tür (rund eine Sekunde).
+- Funde aus dem ersten ganzen Durchlauf, die behoben sind: ein schwarzes Rechteck um das
+  Schlüssel-Video, leere Momente an vier Nahtstellen, eine Quellenzeile, die einen Schritt der
+  Mikrofon-Szene überlappte.
+- Ton bis zum Ende, keine stille Strecke.
+- Jede Fassung: Format mit `ffprobe`, `moov` vor `mdat`, 4 950 Bilder, 165,0 s.
+- `node tests/smoke_syntax.mjs` im Depot (die neuen Skripte laufen mit).
+
+**Nicht geprüft:**
+
+- Der Film in Bewegung, am Handy und am Tablet. Hier gibt es nur Standbilder und Messungen.
+- Das schwebende Mikrofon am Android-Gerät (siehe oben: nachgezeichnet).
+- „Als App installierbar · läuft ohne Internet“ bei Perfect Skin Beauty.
+- Die Installierbarkeit aller 41 Karten (Messung der ersten Bausitzung, nicht wiederholt).
