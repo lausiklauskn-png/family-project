@@ -192,8 +192,8 @@ er lässt sich in rund 20 Minuten neu rendern.
 **Geprüft:**
 
 - Der fertige Film an Standbildern alle zwei Sekunden und an jeder Nahtstelle. Helligkeit und
-  Bilddetail sind über alle Bilder gemessen (zehn Messpunkte je Sekunde). Dunkel ist nur das
-  Einblenden am Anfang (0,2 s) und das Ausblenden am Ende; die längste Strecke mit wenig Bild
+  Bilddetail sind über alle Bilder gemessen (zehn Messpunkte je Sekunde). Dunkel sind nur das
+  Einblenden am Anfang (0,2 s), ein Zehntel beim Schnitt ins Fernrohr und das Ausblenden am Ende; die längste Strecke mit wenig Bild
   ist das Licht der offenen Tür (rund eine Sekunde).
 - Funde aus dem ersten ganzen Durchlauf, die behoben sind: ein schwarzes Rechteck um das
   Schlüssel-Video, leere Momente an vier Nahtstellen, eine Quellenzeile, die einen Schritt der
@@ -201,6 +201,10 @@ er lässt sich in rund 20 Minuten neu rendern.
 - Ton bis zum Ende, keine stille Strecke.
 - Jede Fassung: Format mit `ffprobe`, `moov` vor `mdat`, 4 950 Bilder, 165,0 s.
 - `node tests/smoke_syntax.mjs` im Depot (die neuen Skripte laufen mit).
+- Die Video-Seite liefert die drei Einträge aus (Family-Projekt.de-Video #33, gemergt): jeder Teil
+  mit der richtigen Größe, erster und letzter Teil und der Vorschaufilm mit stimmender Prüfsumme.
+  Adresse: `lausiklauskn-png.github.io/Family-Projekt.de-Video/abspielen.html?id=werbevideo-2027-fassung2`
+  (ebenso `-720p` und `-480p`).
 
 **Nicht geprüft:**
 
