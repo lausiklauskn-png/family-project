@@ -1,0 +1,20 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><style>
+body{margin:0;width:390px;height:844px;position:relative;overflow:hidden;font-family:Roboto,Arial,sans-serif;background:#ddd}
+.hg{position:absolute;inset:0;background:url(muster-prospekt.png) -105px 0/600px auto no-repeat #fff8e1}
+.etikett{display:none;position:absolute;left:0;right:0;top:0;background:#111;color:#fff;font-size:11px;padding:4px 8px;z-index:9}
+.knopf{position:absolute;width:56px;height:56px;border-radius:28px;display:grid;place-items:center}
+.leiste{position:absolute;left:10px;width:370px;border-radius:30px;display:flex;align-items:center;color:#fff;box-sizing:border-box}
+.z{display:grid;place-items:center;height:56px;color:#fff}.mitte{flex:1;padding:2px 8px 2px 4px;font-size:14px;line-height:1.3}
+.antw{display:flex;align-items:center;height:44px}.antw b{font-size:14px}.antw span{flex:1}.ok{width:56px;height:44px;border-radius:22px;display:grid;place-items:center;font-size:22px;font-weight:700}
+svg{width:24px;height:24px;fill:#fff}
+</style><div class="hg"></div><div class="etikett">NACHBAU nach Quelltext (SchwebePlugin.java) · kein Foto vom Gerät · 1 px = 1 dp</div>
+<!-- FARBEN -->
+<script>
+const q=new URLSearchParams(location.search),app=q.get('app')||'nb',lage=q.get('lage')||'knopf';
+const F=app==='nb'?{g:'rgba(11,49,84,.6)',k:'rgba(11,111,122,.702)'}:{g:'rgba(32,24,16,.6)',k:'rgba(163,71,11,.702)'},H='rgba(198,40,40,.851)',G='rgba(47,106,74,.851)';
+const mik='<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>';
+const unten=104, rechts=app==='nb'?0:10;
+if(lage==='knopf') document.body.insertAdjacentHTML('beforeend',`<div class="knopf" style="right:${rechts}px;bottom:${unten}px;background:${F.k}">${mik}</div>`);
+else { const hoert=lage==='hoert', text=hoert?'Ich höre zu …':(app==='nb'?'Erinnerung: Jens anrufen · morgen, 09:00 Uhr':'Für Muster-Markt sprechen, z. B. „Mandarinen für 3,99 €“'), antw=hoert||app==='rz'?'':`<div class="antw"><b>Rückgängig</b><span></span><div class="ok" style="background:${G}">✓</div></div>`;
+ document.body.insertAdjacentHTML('beforeend',`<div class="leiste" style="bottom:${unten}px;background:${F.g}"><div class="z" style="width:44px;font-size:18px">✕</div><div class="z" style="width:40px;font-size:22px">–</div><div class="mitte"><div>${text}</div>${antw}</div>${app==='nb'?'<div class="z" style="width:44px;font-size:20px">📷</div>':''}<div class="knopf" style="position:static;background:${hoert?H:F.k}">${mik}</div></div>`); }
+</script></html>

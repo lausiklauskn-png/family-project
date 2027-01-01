@@ -1,0 +1,20 @@
+const { start, dump, scharf } = require('./lib.js');
+(async()=>{
+const { c, p } = await start(__dirname+'/rezeptbuch/profil');
+const D=__dirname+'/rezeptbuch/';
+await p.goto('https://lausiklauskn-png.github.io/Mein-Rezeptbuch/neu/',{waitUntil:'networkidle',timeout:60000}).catch(e=>console.log(e.message));
+await p.waitForTimeout(2000);
+const geh = async (zu)=>{ await p.locator('[data-a=leiste-auf]').click(); await p.waitForTimeout(600); if(zu==='einkauf') await p.screenshot({path:D+'x4-leiste.png'}); await p.locator(`[data-a=geh][data-zu=${zu}]`).click(); await p.waitForTimeout(2000); };
+await geh('einkauf');
+await p.screenshot({path:D+'x4-einkauf.png'}); console.log('--- einkauf'); await dump(p,70);
+await geh('plan');
+await p.screenshot({path:D+'x4-plan.png'}); console.log('--- plan'); await dump(p,70);
+await geh('start');
+await p.locator('[data-a=rezept]', {hasText:'Linsen-Curry'}).first().click(); await p.waitForTimeout(1200);
+await p.locator('[data-a=planen]').click(); await p.waitForTimeout(1200);
+await p.screenshot({path:D+'x4-planen.png'}); console.log('--- planen'); await dump(p,70);
+await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+await p.locator('[data-a=kochen]').click(); await p.waitForTimeout(1500);
+await p.screenshot({path:D+'x4-kochen.png'}); console.log('--- kochen'); await dump(p,70);
+await c.close();
+})();

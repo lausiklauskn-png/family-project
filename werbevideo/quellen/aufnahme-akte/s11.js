@@ -1,0 +1,31 @@
+module.exports=async(p,L)=>{ const S=async n=>{await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(900); await p.screenshot({path:L.D+'/out/'+n+'.png'}); console.log('shot',n);};
+ const vis=s=>p.locator(s).filter({visible:true});
+ const home=async()=>{await p.goto(L.URL,{waitUntil:'networkidle'}); await p.waitForTimeout(2500);};
+ const T=async(name,fn)=>{try{await fn()}catch(e){console.log('ERR',name,e.message.slice(0,300))}};
+ const zuUnterlagen=async(auf)=>{ const offen=await vis('[data-a="echt-knoten"]').count()>0; if(offen!==auf){await p.click('[data-a="ak"]:has-text("Unterlagen")'); await p.waitForTimeout(1200);} };
+ await T('start',async()=>{ await zuUnterlagen(false); await p.evaluate(()=>scrollTo(0,0)); await S('pa-1-start'); });
+ await T('termine',async()=>{ await p.click('[data-a="ak"]:has-text("Termine")'); await p.waitForTimeout(1200); await S('pa-3b-termine-liste'); await p.click('[data-a="ak"]:has-text("Termine")'); await p.waitForTimeout(600); });
+ await T('unterlagen',async()=>{ await zuUnterlagen(true);
+  await p.locator('[data-a="ak"]:has-text("Unterlagen")').evaluate(e=>scrollTo({top:e.getBoundingClientRect().top+scrollY-130,behavior:'instant'}));
+  const k=vis('[data-a="echt-knoten"]:has-text("Versicherungen")').first(); if(!await vis('[data-a="echt-auf"].ezeile').count() || !(await k.getAttribute('class')||'').includes('an')) {} 
+  await S('pa-2-unterlagen');
+  await vis('[data-a="echt-auf"].ezeile').last().click(); await p.waitForTimeout(1200);
+  await vis('[data-a="echt-auf"].ezeile').last().evaluate(e=>scrollTo({top:e.getBoundingClientRect().top+scrollY-135,behavior:'instant'})); await p.waitForTimeout(500);
+  await S('pa-6-unterlage');
+  await vis('[data-a="echt-auf"].ezeile').last().click(); await p.waitForTimeout(600);
+ });
+ await home();
+ await T('suche',async()=>{ for(const q of ['Musterauto','Versicherung']){ await p.fill('input[name=q]',q); await p.click('button:has-text("Finden")'); await p.waitForTimeout(2500);
+   const n=vis('button:has-text("Nein")'); if(await n.count()){await n.first().click(); await p.waitForTimeout(800);}
+   console.log(q,'=>',await p.evaluate(()=>document.body.innerText.slice(0,500).replace(/\n/g,' | '))); await S('pa-5-suche-'+q); } });
+ await home();
+ await T('tresor',async()=>{ await vis('[data-a="export"]').first().click(); await p.waitForTimeout(1500); await S('pa-7-tresor'); });
+ await home();
+ await T('geld',async()=>{ await p.click('[data-a="ak"]:has-text("Portemonnaie")'); await p.waitForTimeout(2500); await p.click('[data-a="pm-monat"] >> nth=0'); await p.waitForTimeout(1000);
+   const m=vis('[data-a="hb-m-zu"]'); if(await m.count()) await m.first().click(); await S('pa-4-portemonnaie');
+   await vis('[data-a="pm-fach"]:has-text("Buchungen")').first().click(); await p.waitForTimeout(1200); await S('pa-4b-buchungen'); });
+ await home();
+ await T('kal',async()=>{ await p.click('[data-a="kalender"]'); await p.waitForTimeout(6000); const fr=p.frames().find(f=>/kalender\/index.html/.test(f.url())&&!/nur=glocke/.test(f.url()));
+   const b=fr.locator('button:has-text("Max Mustermann")').first(); if(await b.count()){await b.click(); await p.waitForTimeout(1500);} await S('pa-3-kalender');
+   console.log(await fr.evaluate(()=>document.body.innerText.replace(/\(function[\s\S]*?\}\)\(\);/g,'').trim().slice(0,600))); });
+};
