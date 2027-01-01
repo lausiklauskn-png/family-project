@@ -1,1 +1,11 @@
+bau/
+snapshots/
+renders/
+node_modules/
+werkzeug/ring-kacheln.png
+assets/geraeusche.wav
+assets/ton.wav
+assets/ton-roh.wav
+extern/
 assets/music.wav
+pruef/
