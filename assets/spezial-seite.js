@@ -12,7 +12,7 @@
     de: {
       feld: "Passkey", pruefen: "Freischalten", vergessen: "Passkey von diesem Gerät entfernen", vergessenFrage: "Den Passkey von diesem Gerät entfernen? Zum Laden brauchst du ihn danach wieder (Link oder QR-Code).", laeuft: "Wird geprüft …",
       ok: "✓ Freigeschaltet für {n}", nichtfrei: "nicht in deinem Passkey", ohne: "Noch keinen Passkey? Du bekommst ihn vom Anbieter als Link oder QR-Code. Ein Tipp darauf öffnet diese Seite freigeschaltet, du musst nichts abtippen.",
-      android: "Android (APK)", windows: "Windows (Installer)", keine: "noch keine Datei", holt: "Link wird geholt …",
+      android: "Android (APK)", windows: "Windows (Installer)", video: "Erklärvideo", kurz: "Kurzfassung", keine: "noch keine Datei", holt: "Link wird geholt …",
       offline: "Der Server antwortet gerade nicht. Bitte später noch einmal.", fassung: "Fassung",
       winHin: "Windows warnt beim ersten Start („Der Computer wurde durch Windows geschützt“), weil der Installer noch nicht signiert ist. Tippe auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.",
       zuTitel: "🔒 Dein Passkey ist mit einem Code verschlossen.", zuHin: "Gib den Code ein, den du getrennt bekommen hast (z. B. am Telefon).",
@@ -29,7 +29,7 @@
     en: {
       feld: "Passkey", pruefen: "Unlock", vergessen: "Remove the passkey from this device", vergessenFrage: "Remove the passkey from this device? You will need it again to download (link or QR code).", laeuft: "Checking …",
       ok: "✓ Unlocked for {n}", nichtfrei: "not in your passkey", ohne: "No passkey yet? You get it from the provider as a link or QR code. Tapping it opens this page unlocked, nothing to type.",
-      android: "Android (APK)", windows: "Windows (installer)", keine: "no file yet", holt: "Fetching link …",
+      android: "Android (APK)", windows: "Windows (installer)", video: "Explainer video (German)", kurz: "Short version", keine: "no file yet", holt: "Fetching link …",
       offline: "The server is not answering right now. Please try again later.", fassung: "Version",
       winHin: "Windows warns on the first start („Windows protected your PC“) because the installer is not signed yet. Choose „More info“ and then „Run anyway“.",
       zuTitel: "🔒 Your passkey is locked with a code.", zuHin: "Enter the code you received separately (e.g. by phone).",
@@ -89,11 +89,19 @@
       }).join("");
       return '<div class="glass listing sp-karte" data-sp-app="' + esc(a.id) + '">' +
         '<div class="body"><h3 translate="no">' + (a.bild ? '<img class="sp-sym" src="' + esc(a.bild) + '" alt="" width="40" height="40" loading="lazy">' : "") + esc(a.name) + "</h3>" +
-        "<p>" + esc(sp() === "en" && a.text_en ? a.text_en : a.text) + "</p>" +
+        "<p>" + esc(sp() === "en" && a.text_en ? a.text_en : a.text) + "</p>" + videoZeile(a.video) +
         '<div class="listing-actions"><div class="listing-foot">' + knoepfe + "</div></div>" +
         (FREI && !frei ? '<p class="sp-hin">🔒 ' + esc(t("nichtfrei")) + "</p>" : "") +
         "</div></div>";
     }).join("");
+  }
+
+  // Erklärvideo auf der Video-Seite (Klaus 2027-01-01): { id, dauer, kurz?: { id, dauer } }. Entwürfe werden nie verlinkt.
+  function videoZeile(v) {
+    var l = [[v, "video"], [v && v.kurz, "kurz"]].filter(function (p) { return p[0] && /^[a-z0-9][a-z0-9-]{1,59}$/.test(p[0].id || "") && !/entwurf/.test(p[0].id); });
+    return !l.length ? "" : '<p class="sp-video">🎬 ' + l.map(function (p) {
+      return '<a href="https://lausiklauskn-png.github.io/Family-Projekt.de-Video/abspielen.html?id=' + p[0].id + '" target="_blank" rel="noopener">' + esc(t(p[1])) + (p[0].dauer ? " " + esc(p[0].dauer) : "") + "</a>";
+    }).join(" · ") + "</p>";
   }
 
   function melde(text, gut) { el.meldung.textContent = text; el.meldung.className = "sp-meldung" + (gut ? " sp-gut" : text ? " sp-schlecht" : ""); }

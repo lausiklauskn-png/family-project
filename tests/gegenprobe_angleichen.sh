@@ -96,15 +96,12 @@ probe "das Video fällt aus der Positivliste" \
       '        video: videoVon(x)' \
       '        video: null'
 probe "ein unsicheres Video wird durchgelassen" \
-      "ohne https-Adresse fällt weg" tools/statische-listen.mjs \
+      "ohne https-Adresse fällt weg" tools/lib/erklaervideo.mjs \
       '  if (!quer) return null;' \
       '  if (!v.quer) return null;'
-probe "das Video lädt schon beim Öffnen der Seite" \
-      "lädt erst auf Tipp" apps/eigen-workflow-pdf/index.html \
-      '<video controls preload="none"' '<video controls preload="auto"'
-probe "hochkant fällt die Hochformat-Fassung weg" \
-      "Hochformat-Fassung" apps/eigen-workflow-pdf/index.html \
-      ' media="(orientation: portrait)"' ''
+probe "die Detailseite verliert den Abspieler" \
+      "verlinkt, nicht kopiert" apps/eigen-workflow-pdf/index.html \
+      'id="video">' 'id="video"></section><section>'
 probe "ein .mp4 kommt in den Vorrat" \
       "kein .mp4 im Service-Worker-Vorrat" sw.js \
       'var ASSET_V = ' '/* https://x.invalid/v.mp4 */ var ASSET_V = '

@@ -68,6 +68,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { videoVon } from "./lib/erklaervideo.mjs";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NUR_PRUEFEN = process.argv.includes("--pruefen");
@@ -179,14 +180,8 @@ export const relFuer = (eigen) => (eigen ? "noopener" : "nofollow ugc noopener n
 
 /* ---- Marktplatz ----------------------------------------------------------- */
 
-/* Ein Video nur mit https-Adressen; alles andere fällt weg, statt halb dazustehen. */
-export function videoVon(x) {
-  const v = x && x.video;
-  if (!v || typeof v !== "object") return null;
-  const quer = safeUrl(v.quer);
-  if (!quer) return null;
-  return { quer, hoch: safeUrl(v.hoch), poster: safeUrl(v.poster), dauer: String(v.dauer || "") };
-}
+/* Die Prüfung des Feldes `video` steht für beide Märkte in tools/lib/erklaervideo.mjs. */
+export { videoVon };
 
 export function markteintraege(listings, wache) {
   /* Dieselbe Vorauswahl wie `neuAufbauen()` in markt.html: ohne gültiges Bild
@@ -259,7 +254,7 @@ export function markteintraege(listings, wache) {
         /* ── Weg zur App und Erklärvideo (Klaus 2026-09-28) ─────────────────
          * `appUrl`: steht eine Vorschau-Seite davor, führt die Detailseite
          * zusätzlich zur App („die Landingpage ist nur eine Vorschau").
-         * `video`: { quer, hoch, poster, dauer } — Adressen auf der Webseite
+         * `video`: { id, dauer, … } von der Video-Seite oder { quer, hoch, poster, dauer } — Adressen auf der Webseite
          * der App, NIE kopiert. Die Karte trägt nur den Hinweis, das Video
          * steht auf der Detailseite. Beide stehen HIER, weil diese Liste
          * beschneidet (siehe `vorstellung` darüber). Rot: kein Weg zur App. */

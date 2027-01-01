@@ -106,11 +106,8 @@ const block = (h) => (h.match(/<section[^>]*id="video"[\s\S]*?<\/section>/) || [
 for (const e of mitVideo) {
   const b = block(seite(e.anchorId));
   ok(!!b, `VIDEO ${e.anchorId}: die Detailseite trägt den Abschnitt #video`);
-  ok(/<video[^>]*preload="none"/.test(b), `VIDEO ${e.anchorId}: lädt erst auf Tipp (preload="none")`);
-  ok(!e.video.poster || b.includes(`poster="${e.video.poster}"`), `VIDEO ${e.anchorId}: trägt das Vorschaubild`);
-  ok(!e.video.hoch || b.includes(`<source src="${e.video.hoch}" type="video/mp4" media="(orientation: portrait)">`),
-     `VIDEO ${e.anchorId}: hochkant läuft die Hochformat-Fassung`);
-  ok(b.includes(`src="${e.video.quer}"`) && !/family-projekt\.de/.test(e.video.quer),
+  /* Was im Abschnitt steht (Tafel, Rahmen, alte mp4-Form), misst tests/smoke_erklaervideo.mjs. */
+  ok(b.includes(e.video.id ? `abspielen.html?id=${e.video.id}"` : `src="${e.video.quer}"`) && !/family-projekt\.de\//.test(e.video.quer || ""),
      `VIDEO ${e.anchorId}: verlinkt, nicht kopiert (fremde Adresse)`);
 }
 ok(ohneVideo.every((e) => !block(seite(e.anchorId))), "keine Detailseite ohne Video trägt den Abschnitt");
