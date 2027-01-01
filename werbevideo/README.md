@@ -28,7 +28,7 @@ Bild aus einer anderen Szene). `werkzeug/zusammenbauen.mjs` fügt deshalb `js/wa
 Szenen mit Videos sind deshalb nicht getaktet (`div.szene`, `#phones`), sichtbar geschaltet
 werden sie in `js/film.js` und `js/apps.js`.
 
-Ein ganzer Render dauert hier ohne Grafikkarte rund 20 Minuten (4 Kerne, WebGL in Software).
+Ein ganzer Render dauert hier ohne Grafikkarte 30 Minuten (gemessen am 01.01.2027: 4 Kerne, WebGL in Software).
 
 ## Bild und Ton sind getrennt
 
@@ -208,6 +208,60 @@ node werkzeug/aufnahme/notizblock-prospekt.mjs    # Prospekt aufs Notizblatt, ma
 node werkzeug/aufnahme/private-akte.mjs daten     # danach: schluss fertig · schluss lang · foto · video
 ```
 
+## Später korrigieren: was dafür da ist
+
+Klaus hat diese Fassung am 01.01.2027 abgenommen. Für spätere Korrekturen gilt:
+
+**Im Depot liegt alles, woraus der Film entsteht** (dieser Ordner, 63 MB): Seite, Skripte, Bilder, Clips,
+Schriften, Werkzeuge. Geprüft an einem frischen Auszug (`git archive`), nicht am Arbeitsordner: die Tonspur
+ist Byte für Byte dieselbe, drei Standbilder stimmen mit dem fertigen Film überein (SSIM 0,98 bis 0,99;
+der Rest ist die Kompression des Films).
+
+**Nicht im Depot, aber neu zu rechnen** (Dauer hier gemessen, 4 Kerne, ohne Grafikkarte):
+
+| Was | Wie | Dauer |
+|---|---|---|
+| das Bild (Master, 530 MB, stumm) | `node werkzeug/zusammenbauen.mjs`, dann `render` in `bau/` | 30 Minuten |
+| die Geräusch-Spur | `node geraeusche.mjs` | 5 Sekunden |
+| die Tonspur | `node werkzeug/ton.mjs extern/musik.mp3` | 15 Sekunden |
+| die drei Fassungen | `werkzeug/kodieren.sh` (siehe Abgabe) | 9 + 8 + 3 Minuten |
+| **nur der Ton neu**, das Bild bleibt | Tonspur neu rechnen, dann je Fassung: `ffmpeg -i alt.mp4 -i assets/ton.wav -map 0:v:0 -c:v copy -map 1:a:0 -af volume=-1dB -c:a aac -b:a 160k -ar 48000 -ac 2 -map_metadata -1 -movflags +faststart -shortest neu.mp4` | Sekunden (ausprobiert: das Bild bleibt Byte für Byte gleich) |
+
+Die fertigen Dateien selbst liegen als Teile auf der Video-Seite (`videos/<kennung>/teil-NN.bin`; hintereinander
+gehängt ergeben sie die Datei, die Prüfsumme steht in `videos.json`).
+
+**Ausgangsstücke, die nicht hier liegen:**
+
+- **Die Musik:** Higgsfield, Auftrag `b93ff1bb-6f20-4e01-aeed-987a49e4c90b`, Datei
+  `hf_20270101_143417_b93ff1bb-6f20-4e01-aeed-987a49e4c90b.mp3`, 3 022 559 Bytes, SHA-256
+  `9a3c5f3e4e1c21f368443eaad37c91899eb1385c3debdd3bec9ba390b06eb617`. Sie gehört nach `extern/musik.mp3`.
+  Die Abruf-Adresse steht absichtlich nicht hier (dieses Depot ist öffentlich, und sie trägt die Kennung des
+  Kontos); das Stück liegt im Higgsfield-Konto unter dem Auftrag.
+- **Die App-Depots für neue Bildschirmfotos:** Notizblock (Stand `5fbb015`, 1.0.3) und Private Akte
+  (`41a431b`, 0.9.86), aufgenommen mit `werkzeug/aufnahme/`.
+  ⚠ **Die Notizblock-Bilder hängen am Datum der Aufnahme.** „Termin am Freitag“ ergab am 01.01.2027
+  „Fr., 8. Jan.“, und genau das steht auch in der gezeichneten Mikrofon-Leiste (`js/mikro.js`). Wer später
+  neu aufnimmt, bekommt ein anderes Datum und muss die Leiste anpassen oder die Uhr des Browsers im Skript
+  festsetzen.
+- **Die Agenten-Filme:** Depot Datei-Organizer (Stand `b28a012`), `app/discovery-*.mp4`; die geschnittenen
+  Stücke liegen hier als `assets/clips/ag-*.mp4`.
+- **Die Sage-Clips:** aus dem Erzeugungs-Verlauf von Sage-Protokol (15./16.11.2026); die verwendeten Fassungen
+  liegen hier als `assets/clips/sage-*.mp4`.
+- **`rezept-*`, `mix-*`, `akte-2` bis `akte-6` und die Clips `rezeptbuch.mp4`, `mixarium.mp4`:** aus dem ersten
+  Entwurf, von den ausgelieferten Web-Apps. Die Dateien liegen hier; ein Aufnahme-Skript dafür gibt es in
+  diesem Ordner nicht.
+
+**Werkzeuge zum Prüfen** (`werkzeug/pruefen/`, Ausgabe nach `pruef/`, das nicht im Depot liegt):
+
+```bash
+bash werkzeug/pruefen/standbilder.sh apps 38.8,41.0,45.8,47.6 4       # Standbilder als Übersicht
+bash werkzeug/pruefen/master-pruefen.sh fassung2-master.mp4           # Maße, schwarze und dunkle Strecken, Übersichten alle 2 s
+python3 werkzeug/pruefen/wisch-messen.py film.mp4 mit.wav ohne.wav    # Scanner-Balken gegen Scanner-Ton an der fertigen Datei
+python3 werkzeug/pruefen/musik-messen.py extern/musik.mp3             # ein Musikstück ausmessen, bevor es eingesetzt wird
+```
+
+Gebaut mit HyperFrames 0.8.111, Node 22, ffmpeg 6.1.1, GSAP 3.14.2, three.js r160.
+
 ## Abgabe (01.01.2027, zweiter Schnitt)
 
 `werkzeug/kodieren.sh` kodiert den gerenderten Master (1920 × 1080, 5 625 Bilder, stumm, 530 MB) in drei
@@ -231,7 +285,7 @@ Die drei Einträge sind auf der Video-Seite eine Familie (eine Karte, Wahl der Q
 | Auslieferungsprüfer | zu sehen 23,47 bis 24,70 s (Bilder 704 bis 741), am schnellsten bei 24,05 s | beginnt 23,441 s, über der Hälfte 23,69 bis 24,38 s, am lautesten 24,05 s, unter 5 % ab 24,78 s |
 
 Der Ton beginnt mit dem Balken (höchstens ein halbes Bild davor) und endet mit ihm; danach klingt nur der
-Hall. Die Tonspur der Datei liegt gegen die Mischung um 0,0 ms verschoben (Übereinstimmung 0,998). Der
+Hall. An der 720p- und der 480p-Datei gemessen: dieselben Zeiten. Die Tonspur der Datei liegt gegen die Mischung um 0,0 ms verschoben (Übereinstimmung 0,998). Der
 Scanner-Ton ist herausgerechnet als Unterschied zweier Mischungen, mit und ohne Scanner
 (`OHNE_SCAN=1 node geraeusche.mjs`); außerhalb der zwei Wische sind die beiden Mischungen gleich.
 
